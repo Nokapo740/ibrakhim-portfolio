@@ -89,8 +89,7 @@ const { lang } = Astro.props;
   }
   .sv__n {
     font-family: var(--display);
-    font-variation-settings: 'SHRP' 100;
-    font-weight: 300;
+    font-weight: 500;
     font-size: clamp(3rem, 2rem + 4vw, 6rem);
     line-height: 0.9;
     letter-spacing: -0.04em;
@@ -120,22 +119,48 @@ const { lang } = Astro.props;
     }
   }
   @media (max-width: 620px) {
-    .sv__list p,
-    .sv__list .sv__k {
+    .sv {
+      padding-block: 52px;
+    }
+    .sv__list {
+      margin-top: 22px;
+    }
+    .sv__list li {
+      padding-block: 16px;
+      row-gap: 4px;
+    }
+    .sv__list h3 {
+      font-size: 1.25rem;
+    }
+    .sv__list p {
       grid-column: 1 / -1;
+    }
+    .sv__list .sv__k {
+      display: none;
+    }
+    .sv__h {
+      margin-top: 56px;
     }
     .sv__steps {
       grid-template-columns: 1fr;
+      row-gap: 0;
+      margin-top: 22px;
     }
     .sv__steps li {
-      grid-template-columns: 64px 1fr;
-      column-gap: 14px;
-    }
-    .sv__steps h3 {
-      margin-top: 6px;
+      grid-template-columns: 44px 1fr;
+      column-gap: 8px;
+      row-gap: 2px;
+      padding-block: 14px 16px;
+      border-top-width: 1px;
+      border-color: var(--rule);
     }
     .sv__n {
       grid-row: span 2;
+      font-size: 2.4rem;
+    }
+    .sv__steps h3 {
+      margin-top: 4px;
+      font-size: 1.2rem;
     }
   }
 </style>

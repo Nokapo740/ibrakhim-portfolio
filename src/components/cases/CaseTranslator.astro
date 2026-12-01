@@ -59,6 +59,9 @@ const notes: [string, string][] = [
       </p>
     </div>
     <figure class="lat">
+      <ul class="lat__key" aria-hidden="true">
+        {seg.map((s, i) => <li class={`c${i}`}>{s}</li>)}
+      </ul>
       {
         rows.map((r) => {
           const total = r.ms.reduce((a, b) => a + b, 0);
@@ -163,7 +166,7 @@ const notes: [string, string][] = [
       </p>
     </div>
     <div class="grid two">
-      <Shot class="two__a" src={windowImg} alt={t('Окно субтитров переводчика', 'Translator subtitle window')} title={t('Окно субтитров', 'Subtitle window')} widths={[480, 900, 1380]} sizes="(max-width: 860px) 92vw, 440px" />
+      <Shot class="two__a" fit src={windowImg} alt={t('Окно субтитров переводчика', 'Translator subtitle window')} title={t('Окно субтитров', 'Subtitle window')} widths={[480, 900, 1380]} sizes="(max-width: 860px) 92vw, 440px" />
       <ul class="two__n">
         {notes.map(([a, b]) => (
           <li>
@@ -215,6 +218,9 @@ const notes: [string, string][] = [
     --c0: #ff7a66;
     --c1: #f5c24b;
     --c2: #46c9ee;
+  }
+  .lat__key {
+    display: none;
   }
   .lat__row {
     display: grid;
@@ -491,6 +497,41 @@ const notes: [string, string][] = [
   }
 
   @media (max-width: 860px) {
+    .rx {
+      padding-block: 48px;
+    }
+    .rx--lat {
+      padding-top: 0;
+    }
+    .rx__head,
+    .rx__row {
+      gap: 12px;
+      row-gap: 12px;
+    }
+    .lat,
+    .arch,
+    .two {
+      margin-top: 30px;
+    }
+    .mx,
+    .rx :global(.pipe) {
+      margin-top: 44px;
+    }
+    .mx {
+      row-gap: 18px;
+    }
+    .two {
+      row-gap: 24px;
+    }
+    .two__n li {
+      padding: 14px 0;
+    }
+    .rx--film video {
+      width: 100vw;
+      margin-inline: calc(var(--gutter) * -1);
+      border-radius: 0;
+      max-width: none;
+    }
     .rx__head {
       justify-items: start;
       text-align: start;
@@ -517,22 +558,50 @@ const notes: [string, string][] = [
       margin-inline-start: 0;
     }
     .lat__track {
-      height: 64px;
+      height: 54px;
+    }
+    .lat__key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+      color: var(--muted);
+    }
+    .lat__key li::before {
+      content: '';
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      margin-inline-end: 7px;
+      border-radius: 2px;
+      background: var(--c0);
+    }
+    .lat__key .c1::before {
+      background: var(--c1);
+    }
+    .lat__key .c2::before {
+      background: var(--c2);
     }
     .lat__track i {
+      justify-content: center;
       padding: 8px 6px;
-      font-size: 0.68rem;
+      font-size: 0.78rem;
+    }
+    .lat__track i span {
+      display: none;
     }
     .lat__track em {
       translate: 8px -50%;
       font-size: 1.4rem;
     }
     .lat__axis u {
-      height: 230px;
+      height: 226px;
     }
     .lat__axis u span {
+      top: auto;
+      bottom: 5px;
       left: auto;
       right: 8px;
+      line-height: 1.2;
     }
     .mx__tb {
       border-spacing: 4px;
@@ -543,14 +612,20 @@ const notes: [string, string][] = [
       padding: 4px 6px;
     }
     .mx__tb th:first-child {
-      width: 62px;
+      width: 50px;
     }
     .mx__tb td {
-      padding: 8px 6px;
-      font-size: 0.76rem;
+      padding: 8px 5px;
+      font-size: clamp(0.66rem, 3.1vw, 0.78rem);
     }
     .arch {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .arch__box {
+      padding: 18px 16px;
+    }
+    .arch__nodes div {
+      min-height: 0;
     }
     .arch__wires {
       grid-template-columns: 1fr 1fr;
@@ -568,7 +643,7 @@ const notes: [string, string][] = [
       inset: 12px 0 auto;
     }
     .arch__srv ol {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       height: auto;
     }
   }

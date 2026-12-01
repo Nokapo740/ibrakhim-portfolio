@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import Arrow from '../Arrow.astro';
 import Facts from '../Facts.astro';
@@ -9,6 +10,7 @@ import web from '../../assets/geopro/web.png';
 import home from '../../assets/geopro/02-home.png';
 import object from '../../assets/geopro/04-object.png';
 import offers from '../../assets/geopro/06-offers.png';
+import order from '../../assets/geopro/08-order.png';
 
 interface Props {
   lang: Lang;
@@ -29,14 +31,14 @@ const ru = lang === 'ru';
         <a class="btn" href={href}>{UI.chapter.open[lang]} <Arrow /></a>
       </div>
     </div>
-    <a class="geo__stage" href={href} tabindex="-1" aria-hidden="true">
+    <a class="geo__stage snap" href={href} aria-label={`${UI.chapter.open[lang]}: ${p.title}`}>
       <div class="screen geo__web">
         <Picture
           src={web}
           formats={['avif']} fallbackFormat="webp"
-          widths={[720, 1080, 1600, 2200]}
-          sizes="(max-width: 860px) 92vw, 1060px"
-          quality={78}
+          widths={[900, 1300, 1900]}
+          sizes="1060px"
+          quality={68}
           alt={ru ? 'Веб-платформа GeoPro: список специалистов и карта' : 'GeoPro web platform: list of specialists and a map'}
         />
       </div>
@@ -45,9 +47,10 @@ const ru = lang === 'ru';
           [object, 'a', ru ? 'Контур участка на карте' : 'Plot outline on the map'],
           [home, 'b', ru ? 'Карта специалистов' : 'Map of specialists'],
           [offers, 'c', ru ? 'Предложения исполнителей' : 'Offers from surveyors'],
+          [order, 'd', ru ? 'Статус заказа' : 'Order status'],
         ].map(([src, k, alt]) => (
           <div class:list={['phone', `geo__${k}`]}>
-            <Picture src={src as ImageMetadata} formats={['avif']} fallbackFormat="webp" widths={[300, 480, 720]} sizes="(max-width: 860px) 46vw, 260px" quality={80} alt={alt as string} />
+            <Picture src={src as ImageMetadata} formats={['avif']} fallbackFormat="webp" widths={[320, 520]} sizes="(max-width: 860px) 62vw, 260px" quality={64} alt={alt as string} />
           </div>
         ))
       }
@@ -86,35 +89,40 @@ const ru = lang === 'ru';
     gap: 24px;
     justify-items: start;
   }
-  .geo__stage {
-    position: relative;
-    display: block;
-    margin-block: clamp(44px, 7vh, 84px) clamp(70px, 10vh, 120px);
+  @media (min-width: 861px) {
+    .geo__stage {
+      position: relative;
+      display: block;
+      margin-block: clamp(44px, 7vh, 84px) clamp(70px, 10vh, 120px);
+    }
+    .geo__web {
+      width: 78%;
+      margin-inline-start: 11%;
+    }
+    .phone {
+      position: absolute;
+      width: 18.6%;
+      transition: translate 0.6s var(--ease);
+    }
+    .geo__a {
+      left: 1.5%;
+      bottom: -7%;
+    }
+    .geo__b {
+      right: 14%;
+      bottom: -13%;
+      width: 20%;
+      z-index: 1;
+    }
+    .geo__c {
+      right: -1%;
+      bottom: 4%;
+    }
+    .geo__d {
+      display: none;
+    }
   }
-  .geo__web {
-    width: 78%;
-    margin-inline-start: 11%;
-  }
-  .phone {
-    position: absolute;
-    width: 18.6%;
-    transition: translate 0.6s var(--ease);
-  }
-  .geo__a {
-    left: 1.5%;
-    bottom: -7%;
-  }
-  .geo__b {
-    right: 14%;
-    bottom: -13%;
-    width: 20%;
-    z-index: 1;
-  }
-  .geo__c {
-    right: -1%;
-    bottom: 4%;
-  }
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 861px) {
     .geo__stage:hover .geo__a {
       translate: 0 -14px;
     }
@@ -126,28 +134,30 @@ const ru = lang === 'ru';
     }
   }
   @media (max-width: 860px) {
-    .geo__head h2,
+    .geo {
+      padding-block: 0 48px;
+    }
+    .geo__head {
+      row-gap: 16px;
+    }
+    .geo__head h2 {
+      grid-column: 1 / -1;
+      font-size: clamp(3.6rem, 19vw, 6rem);
+    }
     .geo__sum {
       grid-column: 1 / -1;
     }
     .geo__stage {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 56px;
+      margin-top: 28px;
     }
     .geo__web {
-      grid-column: 1 / -1;
-      width: auto;
-      margin: 0 calc(var(--gutter) * -0.4);
-    }
-    .phone,
-    .geo__b {
-      position: static;
-      width: auto;
-    }
-    .geo__c {
       display: none;
+    }
+    .phone {
+      width: min(62vw, 270px);
+    }
+    .geo__b {
+      order: -1;
     }
   }
 </style>

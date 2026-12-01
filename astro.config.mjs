@@ -11,7 +11,7 @@ export default defineConfig({
   site,
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'ignore',
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'always' },
   integrations: [sitemap({ i18n: { defaultLocale: 'ru', locales: { ru: 'ru', en: 'en' } } })],
   image: { responsiveStyles: false },
   devToolbar: { enabled: false },

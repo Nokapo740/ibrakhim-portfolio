@@ -9,18 +9,21 @@ interface Props {
   text?: string;
   phone?: boolean;
   bare?: boolean;
+  /** на телефоне уменьшить до ширины экрана вместо прокрутки вбок */
+  fit?: boolean;
   widths?: number[];
   sizes?: string;
   quality?: number;
   class?: string;
 }
-const { src, alt, title, text, phone, bare, quality = 80, class: cls } = Astro.props;
-const widths = Astro.props.widths ?? (phone ? [300, 480, 720] : [720, 1200, 1800]);
-const sizes = Astro.props.sizes ?? (phone ? '(max-width: 860px) 44vw, 290px' : '(max-width: 860px) 92vw, 1200px');
+const { src, alt, title, text, phone, bare, fit, quality = 68, class: cls } = Astro.props;
+const pan = !phone && !bare && !fit;
+const widths = Astro.props.widths ?? (phone ? [320, 520] : [900, 1300, 1900]);
+const sizes = Astro.props.sizes ?? (phone ? '(max-width: 860px) 58vw, 290px' : '(max-width: 860px) 780px, 1200px');
 ---
 
 <figure class:list={['shot', cls]}>
-  <div class:list={[bare ? 'shot__bare' : phone ? 'phone' : 'screen']}>
+  <div class:list={[bare ? 'shot__bare' : phone ? 'phone' : 'screen', { shot__pan: pan }]} {...(pan ? { tabindex: 0, role: 'group', 'aria-label': alt } : {})}>
     <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={widths.filter((w) => w <= src.width)} sizes={sizes} quality={quality} alt={alt} />
   </div>
   {(title || text) && (
@@ -48,6 +51,22 @@ const sizes = Astro.props.sizes ?? (phone ? '(max-width: 860px) 44vw, 290px' : '
   figcaption span {
     color: var(--muted);
     max-width: 44em;
+  }
+  @media (max-width: 860px) {
+    .shot {
+      gap: 12px;
+    }
+    .shot__pan {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      margin-inline-end: calc(var(--gutter) * -1);
+      border-radius: 10px 0 0 10px;
+      scrollbar-width: none;
+    }
+    .shot__pan :global(img) {
+      width: 780px;
+      max-width: none;
+    }
   }
   .shot__bare :global(img) {
     width: 100%;

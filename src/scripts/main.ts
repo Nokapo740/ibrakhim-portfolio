@@ -1,38 +1,60 @@
-import { LineField } from './lines/engine';
 import type { FigureName } from './lines/types';
 
 const root = document.documentElement;
-root.classList.add('js');
 
-/* ------------------------------------------------------------------- сцены */
+/* ------------------------------------------------------------------- шапка */
 
+const header = document.querySelector<HTMLElement>('.top');
 const metaColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-let colorTimer = 0;
-function paintChrome() {
-  clearTimeout(colorTimer);
-  colorTimer = window.setTimeout(() => {
-    if (metaColor) metaColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
-  }, 820);
-}
 
-const scenes = [...document.querySelectorAll<HTMLElement>('section[data-scene]')];
-if (scenes.length) {
-  const io = new IntersectionObserver(
-    (list) => {
-      for (const e of list) {
-        if (!e.isIntersecting) continue;
-        const name = (e.target as HTMLElement).dataset.scene!;
-        if (root.dataset.scene !== name) {
-          root.dataset.scene = name;
-          paintChrome();
-        }
-      }
-    },
-    { rootMargin: '-46% 0px -54% 0px' },
-  );
-  scenes.forEach((s) => io.observe(s));
+/** Красится только шапка и панель браузера: у секций свой постоянный фон. */
+function tint() {
+  if (!header) return;
+  if (metaColor) metaColor.content = getComputedStyle(header).getPropertyValue('--bg').trim();
 }
-paintChrome();
+const scenes = [...document.querySelectorAll<HTMLElement>('section[data-scene]')];
+if (header && scenes.length) {
+  const set = () => {
+    const h = header.offsetHeight;
+    const io = new IntersectionObserver(
+      (list) => {
+        for (const e of list) {
+          if (!e.isIntersecting) continue;
+          header.dataset.scene = (e.target as HTMLElement).dataset.scene!;
+          tint();
+        }
+      },
+      { rootMargin: `-${h}px 0px -${Math.max(0, innerHeight - h - 2)}px 0px` },
+    );
+    scenes.forEach((s) => io.observe(s));
+    return io;
+  };
+  let io = set();
+  let w = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === w) return;
+    w = innerWidth;
+    io.disconnect();
+    io = set();
+  });
+}
+tint();
+
+/* на телефоне шапка прячется при прокрутке вниз и возвращается при прокрутке вверх */
+if (header) {
+  let last = scrollY;
+  const phone = matchMedia('(max-width: 860px)');
+  addEventListener(
+    'scroll',
+    () => {
+      const y = scrollY;
+      if (Math.abs(y - last) < 8) return;
+      header.classList.toggle('is-hidden', phone.matches && y > last && y > 160);
+      last = y;
+    },
+    { passive: true },
+  );
+}
 
 /* -------------------------------------------------------------------- тема */
 
@@ -44,7 +66,7 @@ document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
     try {
       localStorage.setItem('theme', next);
     } catch {}
-    paintChrome();
+    tint();
   }),
 );
 
@@ -59,12 +81,14 @@ if (menu) {
 /* ------------------------------------------------- где мы сейчас в навигации */
 
 const links = [...document.querySelectorAll<HTMLAnchorElement>('.top__nav a[href^="#"]')];
-if (links.length) {
+if (links.length && matchMedia('(min-width: 861px)').matches) {
   const spy = new IntersectionObserver(
     (list) => {
       for (const e of list) {
         const l = links.find((a) => a.hash === `#${(e.target as HTMLElement).id}`);
-        if (l) l.toggleAttribute('aria-current', e.isIntersecting), e.isIntersecting && l.setAttribute('aria-current', 'true');
+        if (!l) continue;
+        if (e.isIntersecting) l.setAttribute('aria-current', 'true');
+        else l.removeAttribute('aria-current');
       }
     },
     { rootMargin: '-45% 0px -54% 0px' },
@@ -75,17 +99,25 @@ if (links.length) {
   });
 }
 
-/* -------------------------------------------------------------- поле линий */
+/* ------------------------------------------------------------------- линии */
 
 const canvas = document.getElementById('lines') as HTMLCanvasElement | null;
-if (canvas) {
+const base = root.dataset.base ?? '/';
+const lite = matchMedia('(max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce)').matches;
+
+async function lines() {
+  if (lite) {
+    root.classList.add('lite');
+    (await import('./lines/static')).mountStatic(base);
+    return;
+  }
+  if (!canvas) return;
+  const { LineField } = await import('./lines/engine');
   const field = new LineField(canvas);
   void field.start();
-
   // список проектов на первом экране показывает их фигуры
-  const items = document.querySelectorAll<HTMLElement>('[data-preview]');
   let off = 0;
-  items.forEach((el) => {
+  document.querySelectorAll<HTMLElement>('[data-preview]').forEach((el) => {
     const on = () => {
       clearTimeout(off);
       field.show(el.dataset.preview as FigureName);
@@ -100,3 +132,7 @@ if (canvas) {
     el.addEventListener('blur', out);
   });
 }
+// сначала страница, потом рисунок
+const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
+if (idle) idle(() => void lines(), { timeout: 800 });
+else setTimeout(() => void lines(), 120);

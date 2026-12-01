@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import Arrow from '../Arrow.astro';
 import Facts from '../Facts.astro';
@@ -7,6 +8,8 @@ import { bySlug } from '../../content/projects';
 import { tx, url, type Lang } from '../../content/i18n';
 import desktop from '../../assets/gf/home.png';
 import mobile from '../../assets/gf/m-home.png';
+import usa from '../../assets/gf/m-usa.png';
+import uk from '../../assets/gf/m-uk.png';
 
 interface Props {
   lang: Lang;
@@ -30,20 +33,28 @@ const href = url('/work/global-friends', lang);
         </div>
       </div>
     </div>
-    <a class="gf__stage" href={href} tabindex="-1" aria-hidden="true">
-      <div class="screen">
+    <a class="gf__stage snap" href={href} aria-label={`${UI.chapter.open[lang]}: ${p.title}`}>
+      <div class="screen gf__web">
         <Picture
           src={desktop}
           formats={['avif']} fallbackFormat="webp"
-          widths={[720, 1080, 1600, 2200]}
-          sizes="(max-width: 860px) 92vw, 1000px"
-          quality={80}
+          widths={[900, 1300, 1900]}
+          sizes="1000px"
+          quality={70}
           alt={ru ? 'Главная страница Global Friends: визы под ключ в Казахстане' : 'Global Friends home page: turnkey visas in Kazakhstan'}
         />
       </div>
-      <div class="phone">
-        <Picture src={mobile} formats={['avif']} fallbackFormat="webp" widths={[300, 480, 720]} sizes="(max-width: 860px) 40vw, 250px" quality={80} alt={ru ? 'Global Friends на телефоне' : 'Global Friends on a phone'} />
-      </div>
+      {
+        [
+          [mobile, ru ? 'Главная на телефоне' : 'Home page on a phone'],
+          [usa, ru ? 'Виза в США на телефоне' : 'US visa page on a phone'],
+          [uk, ru ? 'Виза в Великобританию на телефоне' : 'UK visa page on a phone'],
+        ].map(([src, alt], i) => (
+          <div class:list={['phone', { extra: i > 0 }]}>
+            <Picture src={src as ImageMetadata} formats={['avif']} fallbackFormat="webp" widths={[320, 520]} sizes="(max-width: 860px) 62vw, 250px" quality={64} alt={alt as string} />
+          </div>
+        ))
+      }
     </a>
     <Facts project={p} lang={lang} row />
   </div>
@@ -89,51 +100,55 @@ const href = url('/work/global-friends', lang);
     align-items: center;
     gap: 14px 24px;
   }
-  .gf__stage {
-    position: relative;
-    display: block;
-    margin-block: clamp(48px, 8vh, 96px) clamp(90px, 14vh, 150px);
+  @media (min-width: 861px) {
+    .gf__stage {
+      position: relative;
+      display: block;
+      margin-block: clamp(48px, 8vh, 96px) clamp(90px, 14vh, 150px);
+    }
+    .gf__web {
+      width: 82%;
+    }
+    .phone {
+      position: absolute;
+      right: 5%;
+      bottom: -11%;
+      width: 21%;
+      transition: translate 0.6s var(--ease);
+    }
+    .extra {
+      display: none;
+    }
   }
-  .screen {
-    width: 82%;
-  }
-  .phone {
-    position: absolute;
-    right: 5%;
-    bottom: -11%;
-    width: 21%;
-    transition: translate 0.6s var(--ease);
-  }
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 861px) {
     .gf__stage:hover .phone {
       translate: 0 -18px;
     }
   }
   @media (max-width: 860px) {
-    .figure {
-      width: 118vw;
-      height: 118vw;
-      translate: 24% 0;
-      --figure-alpha: 0.6;
-    }
-    .gf__top h2,
-    .gf__text {
-      grid-column: 1 / -1;
+    .gf {
+      padding-block: 0 48px;
     }
     .gf__top {
-      min-height: 110vw;
+      min-height: 0;
+      row-gap: 16px;
     }
-    .screen {
-      width: auto;
-      margin-inline: calc(var(--gutter) * -0.4);
+    .gf__top h2 {
+      grid-column: 1 / -1;
+      font-size: clamp(3.3rem, 17.4vw, 5.6rem);
     }
-    .phone {
-      width: 44%;
-      right: 0;
-      bottom: -34%;
+    .gf__text {
+      grid-column: 1 / -1;
+      gap: 18px;
     }
     .gf__stage {
-      margin-bottom: 46vw;
+      margin-top: 28px;
+    }
+    .gf__web {
+      display: none;
+    }
+    .phone {
+      width: min(62vw, 270px);
     }
   }
 </style>

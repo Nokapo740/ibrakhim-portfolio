@@ -131,6 +131,7 @@ export function mountLive(root: HTMLElement) {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const w = c.clientWidth;
     const h = c.clientHeight;
+    if (!w || !h) return;
     if (c.width !== Math.round(w * dpr)) {
       c.width = Math.round(w * dpr);
       c.height = Math.round(h * dpr);
@@ -161,7 +162,7 @@ export function mountLive(root: HTMLElement) {
     lo += (outLevel - lo) * 0.12;
     bar(vuIn, still ? 0.8 : li, hueIn, still ? 2.2 : t);
     bar(vuOut, still ? 0.8 : lo, hueOut, still ? 3.1 : t);
-    if (visible && !still) requestAnimationFrame(paint);
+    if (visible && !still && vuIn.clientWidth) requestAnimationFrame(paint);
   }
 
   dirs.forEach((b, i) => b.addEventListener('click', () => void play(i)));

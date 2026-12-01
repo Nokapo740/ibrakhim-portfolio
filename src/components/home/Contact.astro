@@ -211,7 +211,6 @@ const direct = [
   .ct__big {
     justify-self: start;
     font-family: var(--display);
-    font-variation-settings: 'SHRP' 100;
     font-weight: 600;
     font-size: clamp(1.5rem, 0.8rem + 3.6vw, 4.4rem);
     letter-spacing: -0.035em;
@@ -254,9 +253,44 @@ const direct = [
       margin-inline: auto;
     }
   }
-  @media (max-width: 520px) {
-    .ct__cta .btn {
-      width: 100%;
+  @media (max-width: 720px) {
+    .ct {
+      padding-block: 40px 40px;
+    }
+    .ct__head {
+      gap: 14px;
+    }
+    .figure {
+      order: -1;
+      width: 62vw;
+      max-width: 260px;
+      margin: 0 0 0 -8vw;
+    }
+    .ct__form {
+      margin-top: 28px;
+      gap: 22px;
+    }
+    legend,
+    .ct__note > span,
+    .ct__msgt {
+      margin-bottom: 8px;
+    }
+    .ct__chips span {
+      min-height: 44px;
+      padding: 0 14px;
+    }
+    textarea {
+      font-size: 16px;
+    }
+    .ct__cta {
+      display: grid;
+    }
+    .ct__direct {
+      margin-top: 48px;
+      gap: 10px;
+    }
+    .ct__big {
+      font-size: 1.7rem;
     }
   }
 </style>

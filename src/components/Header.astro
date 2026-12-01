@@ -6,8 +6,9 @@ interface Props {
   lang: Lang;
   path: string;
   home?: boolean;
+  scene?: string;
 }
-const { lang, path, home } = Astro.props;
+const { lang, path, home, scene = 'base' } = Astro.props;
 const at = (id: string) => (home ? `#${id}` : url(`/#${id}`, lang));
 const items = [
   ['work', UI.nav.work],
@@ -18,7 +19,7 @@ const items = [
 const other: Lang = lang === 'ru' ? 'en' : 'ru';
 ---
 
-<header class="top">
+<header class="top" data-scene={scene}>
   <div class="wrap top__row">
     <a class="top__name" href={home ? '#top' : url('/', lang)}>{tx(PERSON.name, lang)}</a>
     <nav class="top__nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
@@ -61,9 +62,12 @@ const other: Lang = lang === 'ru' ? 'en' : 'ru';
     position: sticky;
     top: 0;
     z-index: 20;
-    background: color-mix(in srgb, var(--bg) 84%, transparent);
-    backdrop-filter: blur(14px) saturate(1.2);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    background: var(--bg);
+    color: var(--fg);
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      transform 0.3s var(--ease);
   }
   .top__row {
     height: var(--header);
@@ -73,7 +77,6 @@ const other: Lang = lang === 'ru' ? 'en' : 'ru';
   }
   .top__name {
     font-family: var(--display);
-    font-variation-settings: 'SHRP' 100;
     font-weight: 600;
     font-size: 1.06rem;
     letter-spacing: -0.015em;
@@ -161,7 +164,6 @@ const other: Lang = lang === 'ru' ? 'en' : 'ru';
   }
   .menu nav a {
     font-family: var(--display);
-    font-variation-settings: 'SHRP' 100;
     font-weight: 700;
     font-size: clamp(2.4rem, 12vw, 4rem);
     line-height: 1.22;
@@ -173,7 +175,10 @@ const other: Lang = lang === 'ru' ? 'en' : 'ru';
   }
   @media (max-width: 860px) {
     :global(:root) {
-      --header: 60px;
+      --header: 56px;
+    }
+    .top.is-hidden {
+      transform: translateY(-101%);
     }
     .top__nav {
       display: none;
@@ -183,6 +188,17 @@ const other: Lang = lang === 'ru' ? 'en' : 'ru';
     }
     .top__burger {
       display: grid;
+    }
+  }
+  @media (max-width: 359px) {
+    .top__row {
+      gap: 8px;
+    }
+    .top__tools {
+      gap: 0;
+    }
+    .top__name {
+      font-size: 1rem;
     }
   }
 </style>

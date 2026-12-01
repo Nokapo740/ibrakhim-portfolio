@@ -6,16 +6,28 @@ import { UI } from '../../content/site';
 import type { Lang } from '../../content/i18n';
 import shD from '../../assets/sites/shekara-d.webp';
 import shM from '../../assets/sites/shekara-m.webp';
+import shC from '../../assets/sites/shekara-card.webp';
+import shP from '../../assets/sites/shekara-phone.webp';
 import saD from '../../assets/sites/samga-d.webp';
 import saM from '../../assets/sites/samga-m.webp';
+import saC from '../../assets/sites/samga-card.webp';
+import saP from '../../assets/sites/samga-phone.webp';
 import paD from '../../assets/sites/parallel-d.webp';
 import paM from '../../assets/sites/parallel-m.webp';
+import paC from '../../assets/sites/parallel-card.webp';
+import paP from '../../assets/sites/parallel-phone.webp';
 import diD from '../../assets/sites/dialekt-d.webp';
 import diM from '../../assets/sites/dialekt-m.webp';
+import diC from '../../assets/sites/dialekt-card.webp';
+import diP from '../../assets/sites/dialekt-phone.webp';
 import peD from '../../assets/sites/pena-d.webp';
 import peM from '../../assets/sites/pena-m.webp';
+import peC from '../../assets/sites/pena-card.webp';
+import peP from '../../assets/sites/pena-phone.webp';
 import poD from '../../assets/sites/polden-d.webp';
 import poM from '../../assets/sites/polden-m.webp';
+import poC from '../../assets/sites/polden-card.webp';
+import poP from '../../assets/sites/polden-phone.webp';
 
 interface Props {
   lang: Lang;
@@ -28,6 +40,8 @@ const S = UI.sites;
 interface Item {
   d: ImageMetadata;
   m: ImageMetadata;
+  c: ImageMetadata;
+  p: ImageMetadata;
   name: string;
   text: string;
   bg: string;
@@ -41,8 +55,8 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
       'A client asks two things: what it costs and when the next slot is. The answers are on the first screen, documents and terms follow.',
     ),
     items: [
-      { d: shD, m: shM, bg: '#ffc800', name: 'Шекара', text: t('Визовый центр. Табло стран с записью и ценой, калькулятор, список документов по роду занятий.', 'Visa centre. A country board with slots and prices, a calculator, documents by occupation.') },
-      { d: saD, m: saM, bg: '#8ec8f2', name: 'Samga', text: t('Визы и поездки. Направления в иллюминаторах, папка поездки, сравнение пакетов.', 'Visas and trips. Destinations in plane windows, a trip folder, package comparison.') },
+      { d: shD, m: shM, c: shC, p: shP, bg: '#ffc800', name: 'Шекара', text: t('Визовый центр. Табло стран с записью и ценой, калькулятор, список документов по роду занятий.', 'Visa centre. A country board with slots and prices, a calculator, documents by occupation.') },
+      { d: saD, m: saM, c: saC, p: saP, bg: '#8ec8f2', name: 'Samga', text: t('Визы и поездки. Направления в иллюминаторах, папка поездки, сравнение пакетов.', 'Visas and trips. Destinations in plane windows, a trip folder, package comparison.') },
     ],
   },
   {
@@ -53,8 +67,8 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
       'Two people decide: the student checks whether it is interesting, the parent whether it works. So the page has a sample task and a weekly report.',
     ),
     items: [
-      { d: paD, m: paM, bg: '#2b3dff', name: 'Параллель', text: t('Подготовка к ЕНТ. План до нужного балла, расписание недели, отчёты родителям.', 'Exam preparation. A plan to the target score, a weekly timetable, reports for parents.') },
-      { d: diD, m: diM, bg: '#ded3ff', name: 'Диалект', text: t('Языковой центр. Уровни через реальные навыки, тест за семь минут, места в группах.', 'Language centre. Levels through real skills, a seven-minute test, seats in groups.') },
+      { d: paD, m: paM, c: paC, p: paP, bg: '#2b3dff', name: 'Параллель', text: t('Подготовка к ЕНТ. План до нужного балла, расписание недели, отчёты родителям.', 'Exam preparation. A plan to the target score, a weekly timetable, reports for parents.') },
+      { d: diD, m: diM, c: diC, p: diP, bg: '#ded3ff', name: 'Диалект', text: t('Языковой центр. Уровни через реальные навыки, тест за семь минут, места в группах.', 'Language centre. Levels through real skills, a seven-minute test, seats in groups.') },
     ],
   },
   {
@@ -65,8 +79,8 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
       'Cleaning is ordered fast and compared by price. The estimate sits next to the headline, a checklist and a photo report add trust.',
     ),
     items: [
-      { d: peD, m: peM, bg: '#9fe1e3', name: 'Пена', text: t('Уборка квартир. Цена считается в первом экране, чек-лист разложен по комнатам.', 'Home cleaning. The price is counted on the first screen, the checklist goes room by room.') },
-      { d: poD, m: poM, bg: '#ffd02e', name: 'Полдень', text: t('Клининг для офисов. Смены на часах, регламент таблицей, тариф за метр.', 'Office cleaning. Shifts on a clock, a schedule table, a rate per square metre.') },
+      { d: peD, m: peM, c: peC, p: peP, bg: '#9fe1e3', name: 'Пена', text: t('Уборка квартир. Цена считается в первом экране, чек-лист разложен по комнатам.', 'Home cleaning. The price is counted on the first screen, the checklist goes room by room.') },
+      { d: poD, m: poM, c: poC, p: poP, bg: '#ffd02e', name: 'Полдень', text: t('Клининг для офисов. Смены на часах, регламент таблицей, тариф за метр.', 'Office cleaning. Shifts on a clock, a schedule table, a rate per square metre.') },
     ],
   },
 ];
@@ -86,11 +100,13 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
             <h3>{g.title}</h3>
             <p>{g.text}</p>
           </div>
+          <div class="st__row snap">
           {g.items.map((i, k) => (
             <div class:list={['st__item', k ? 'b' : 'a']}>
               <button class="st__card" type="button" data-full data-d={i.d.src} data-m={i.m.src} data-name={i.name} style={`--c:${i.bg}`} aria-label={`${S.open[lang]}: ${i.name}`}>
                 <span class="st__view">
-                  <Picture src={i.d} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 800px" quality={74} alt={`${i.name}, ${S.rebuilt[lang]}`} />
+                  <span class="st__big"><Picture src={i.c} formats={['avif']} fallbackFormat="webp" widths={[700, 1000]} sizes="720px" quality={62} alt={`${i.name}, ${S.rebuilt[lang]}`} /></span>
+                  <span class="st__small"><Picture src={i.p} formats={['avif']} fallbackFormat="webp" widths={[390, 585]} sizes="66vw" quality={60} alt={`${i.name}, ${S.rebuilt[lang]}`} /></span>
                 </span>
                 <span class="st__open" aria-hidden="true">{S.open[lang]}</span>
               </button>
@@ -100,6 +116,7 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
               </p>
             </div>
           ))}
+          </div>
         </div>
       ))
     }
@@ -203,6 +220,10 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
   .st__view :global(img) {
     width: 100%;
     transition: translate 1s var(--ease);
+  }
+  .st__big,
+  .st__small {
+    display: block;
   }
   .st__open {
     position: absolute;
@@ -330,7 +351,21 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
     width: min(100%, 420px);
     margin-inline: auto;
   }
-  @media (max-width: 900px) {
+  @media (min-width: 861px) {
+    .st__row {
+      display: contents;
+    }
+    .st__small {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .st {
+      padding-block: 52px 8px;
+    }
+    .st__head {
+      row-gap: 18px;
+    }
     .st__head h2,
     .st__head p,
     .figure,
@@ -338,19 +373,58 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
     .st__gt p {
       grid-column: 1 / -1;
     }
-    .st__item.a,
-    .st__item.b,
-    .flip .st__item.a,
-    .flip .st__item.b {
+    .figure {
+      order: -1;
+      margin-inline: calc(var(--gutter) * -0.4);
+    }
+    .st__group {
+      margin-top: 40px;
+      row-gap: 18px;
+    }
+    .st__gt {
+      padding-top: 14px;
+      row-gap: 6px;
+    }
+    .st__row {
       grid-column: 1 / -1;
-      grid-row: auto;
+      min-width: 0;
+      padding-bottom: 8px;
+    }
+    .st__item {
+      width: min(70vw, 300px);
+    }
+    @media (min-width: 600px) {
+      .st__item {
+        width: calc(50% - 7px);
+      }
+    }
+    .st__big {
+      display: none;
     }
     .st__card {
-      height: clamp(330px, 92vw, 560px);
+      height: min(104vw, 440px);
+      padding: 14px 14px 0;
+    }
+    .st__view {
+      box-shadow: 0 10px 24px -8px rgb(5 12 10 / 0.4);
+    }
+    .st__open {
+      display: none;
+    }
+    .st__cap {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .st__box {
+      width: 100vw;
+      height: 100dvh;
+      border-radius: 0;
     }
     .st__bar {
       grid-template-columns: 1fr auto;
-      padding-inline-start: 14px;
+      padding: 6px 6px 10px 20px;
+      gap: 4px 10px;
     }
     .st__bar p span {
       display: none;
@@ -358,9 +432,32 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
     .st__seg {
       grid-row: 2;
       grid-column: 1 / -1;
+      margin-inline-end: 14px;
     }
     .st__seg button {
       flex: 1;
+    }
+    /* страница для компьютера на телефоне: листается в обе стороны, а не сжимается */
+    .st__box[data-mode='d'] img {
+      width: 900px;
+      max-width: none;
+    }
+  }
+  .st__scroll.is-loading {
+    background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 9%, transparent), transparent);
+    background-size: 60% 100%;
+    background-repeat: no-repeat;
+    animation: load 1.1s linear infinite;
+  }
+  .st__scroll.is-loading img {
+    opacity: 0;
+  }
+  @keyframes load {
+    from {
+      background-position: -80% 0;
+    }
+    to {
+      background-position: 180% 0;
     }
   }
 </style>
@@ -379,10 +476,13 @@ const groups: { id: string; title: string; text: string; items: Item[] }[] = [
     const show = () => {
       const c = cards[cur];
       box.dataset.mode = mode;
+      scroll.classList.add('is-loading');
+      img.onload = img.onerror = () => scroll.classList.remove('is-loading');
       img.src = c.dataset[mode]!;
+      if (img.complete) scroll.classList.remove('is-loading');
       img.alt = c.dataset.name!;
       name.textContent = c.dataset.name!;
-      scroll.scrollTop = 0;
+      scroll.scrollTo(0, 0);
       modes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     };
     const go = (n: number) => {

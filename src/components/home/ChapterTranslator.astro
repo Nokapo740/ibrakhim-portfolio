@@ -66,10 +66,27 @@ const p = bySlug('translator');
   .rt__foot :global(.facts) {
     width: 100%;
   }
-  @media (max-width: 720px) {
+  @media (max-width: 860px) {
+    .rt {
+      padding-block: 0 48px;
+    }
+    .rt .figure {
+      margin: 0;
+    }
     .rt__head {
       justify-items: start;
       text-align: start;
+      gap: 16px;
+    }
+    .rt__head h2 {
+      font-size: clamp(2.9rem, 15.4vw, 5rem);
+    }
+    .rt__foot {
+      margin-top: 22px;
+      gap: 24px;
+    }
+    .rt__foot .btn {
+      order: -1;
     }
   }
 </style>

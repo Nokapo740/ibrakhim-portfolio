@@ -82,16 +82,16 @@ const alts = [t('Сравнение предложений', 'Comparing offers')
         <div class="phone">
           <div class="flow__deck">
             {flow.map(([src, title], i) => (
-              <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[400, 720]} sizes="380px" quality={80} alt="" pictureAttributes={{ class: i ? '' : 'on' }} />
+              <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[400, 760]} sizes="380px" quality={68} alt="" pictureAttributes={{ class: i ? '' : 'on' }} />
             ))}
           </div>
         </div>
       </div>
-      <ol class="flow__steps">
+      <ol class="flow__steps snap" tabindex="0" aria-label={t('Восемь экранов заказчика', 'Eight client screens')}>
         {flow.map(([src, title, text], i) => (
           <li data-step class:list={[{ on: i === 0 }]}>
             <div class="phone flow__inline">
-              <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[400, 720]} sizes="70vw" quality={80} alt={title} />
+              <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[320, 520]} sizes="66vw" quality={62} alt={title} />
             </div>
             <h3>{title}</h3>
             <p>{text}</p>
@@ -132,7 +132,7 @@ const alts = [t('Сравнение предложений', 'Comparing offers')
           <div class="th__phones">
             {th.shots.map((src, i) => (
               <div class="phone">
-                <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[300, 480, 720]} sizes="(max-width: 860px) 60vw, 300px" quality={80} alt={th.k === 'light' ? alts[i] : ''} />
+                <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[320, 520]} sizes="(max-width: 860px) 60vw, 300px" quality={64} alt={th.k === 'light' ? alts[i] : ''} />
               </div>
             ))}
           </div>
@@ -169,6 +169,7 @@ const alts = [t('Сравнение предложений', 'Comparing offers')
 <style>
   .gx,
   .gw {
+    overflow-x: clip;
     padding-block: clamp(84px, 13vh, 160px);
   }
   .gx__head {
@@ -374,6 +375,14 @@ const alts = [t('Сравнение предложений', 'Comparing offers')
   }
 
   @media (max-width: 860px) {
+    .gx,
+    .gw {
+      padding-block: 48px;
+    }
+    .gx__head,
+    .gw .grid {
+      row-gap: 12px;
+    }
     .gx__head h2,
     .gx__head p,
     .gw h2,
@@ -383,57 +392,87 @@ const alts = [t('Сравнение предложений', 'Comparing offers')
     }
     .gx__et {
       position: static;
+      gap: 12px;
+    }
+    .gx__exec {
+      margin-top: 44px;
+      row-gap: 24px;
     }
     .gx :global(.gx__e1) {
       grid-column: 1 / span 6;
     }
     .gx :global(.gx__e2) {
       grid-column: 7 / span 6;
+      margin-top: 0;
     }
     .flow {
       display: block;
-      margin-top: 40px;
+      margin-top: 24px;
     }
     .flow__stage {
       display: none;
     }
     .flow__inline {
       display: block;
-      width: min(74%, 300px);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
     .flow__steps {
-      padding: 0;
-      display: grid;
-      gap: 56px;
+      padding-block: 6px 10px;
     }
     .flow__steps li,
     :global(.js) .flow__steps li {
+      width: min(66vw, 280px);
       min-height: 0;
+      align-content: start;
+      gap: 6px;
       color: var(--fg);
       translate: none;
     }
     .flow__steps h3 {
-      font-size: var(--s2);
+      font-size: 1.35rem;
     }
     .flow__steps p {
-      font-size: var(--s0);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .th__layer {
+      padding-block: 48px;
+    }
+    .th__head {
+      gap: 12px;
     }
     .th__phones {
-      grid-template-columns: minmax(0, 270px);
+      grid-template-columns: minmax(0, 250px);
       justify-content: center;
+      margin-block: 28px;
     }
     .th__phones .phone:nth-child(n + 2) {
       display: none;
     }
     .th__tokens {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 10px;
     }
     .th__tokens li {
       font-size: 0.75rem;
     }
     .th__tokens i {
-      height: 52px;
+      height: 44px;
+      margin-bottom: 5px;
+    }
+    /* на телефоне тянется только ручка, страница прокручивается свободно */
+    .th__range {
+      pointer-events: none;
+    }
+    .th__bar {
+      z-index: 4;
+    }
+    .th__bar i {
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .gw__in {
+      gap: 36px;
     }
   }
 </style>
@@ -441,6 +480,7 @@ const alts = [t('Сравнение предложений', 'Comparing offers')
 <script>
   // экран телефона меняется вслед за шагом
   document.querySelectorAll<HTMLElement>('[data-flow]').forEach((root) => {
+    if (matchMedia('(max-width: 860px)').matches) return;
     const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
     const pics = [...root.querySelectorAll<HTMLElement>('.flow__deck picture')];
     const io = new IntersectionObserver(
@@ -460,5 +500,17 @@ const alts = [t('Сравнение предложений', 'Comparing offers')
   document.querySelectorAll<HTMLElement>('[data-theme-split]').forEach((root) => {
     const r = root.querySelector<HTMLInputElement>('input[type=range]')!;
     r.addEventListener('input', () => root.style.setProperty('--p', `${r.value}%`));
+    const knob = root.querySelector<HTMLElement>('.th__bar i')!;
+    knob.addEventListener('pointerdown', (e) => {
+      knob.setPointerCapture(e.pointerId);
+      const move = (m: PointerEvent) => {
+        const b = root.getBoundingClientRect();
+        const v = Math.min(96, Math.max(4, ((m.clientX - b.left) / b.width) * 100));
+        r.value = String(v);
+        root.style.setProperty('--p', `${v.toFixed(1)}%`);
+      };
+      knob.addEventListener('pointermove', move);
+      knob.addEventListener('lostpointercapture', () => knob.removeEventListener('pointermove', move), { once: true });
+    });
   });
 </script>

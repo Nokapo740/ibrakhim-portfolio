@@ -8,7 +8,7 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const still = `--still:url('${asset('lines/portrait-still.webp')}');--still-dark:url('${asset('lines/portrait-still-dark.webp')}')`;
+const still = `--still:url('${asset('lines/portrait.webp')}');--still-dark:url('${asset('lines/portrait-dark.webp')}')`;
 const index = [
   ...PROJECTS.map((p) => ({ href: `#${p.slug}`, fig: p.figure, t: p.title, d: tx(p.kind, lang) })),
   { href: '#sites', fig: 'wire', t: UI.sites.title[lang], d: lang === 'ru' ? 'Визы, обучение, клининг' : 'Visas, education, cleaning' },
@@ -89,6 +89,7 @@ const index = [
   .hero__in {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr auto;
   }
   .hero__text {
@@ -134,7 +135,6 @@ const index = [
     align-items: baseline;
     gap: 10px;
     font-family: var(--display);
-    font-variation-settings: 'SHRP' 100;
     font-weight: 600;
     font-size: clamp(1rem, 0.85rem + 0.5vw, 1.3rem);
     line-height: 1.15;
@@ -180,6 +180,14 @@ const index = [
       padding-bottom: 18px;
     }
   }
+  @media (min-width: 721px) and (max-width: 1080px) {
+    .hero__figure {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 34%), linear-gradient(transparent, #000 16%);
+      mask-image: linear-gradient(to right, transparent, #000 34%), linear-gradient(transparent, #000 16%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+  }
   /* планшет вертикально: текст над портретом */
   @media (max-width: 1080px) and (min-height: 880px) {
     .hero__text {
@@ -194,43 +202,49 @@ const index = [
     .hero__stage {
       position: relative;
       inset: auto;
-      height: 86vw;
-      max-height: 400px;
       order: -1;
+      height: min(82vw, 44svh);
+      min-height: 250px;
+      overflow: hidden;
     }
     .hero__figure {
+      left: 0;
       right: auto;
-      left: 50%;
-      width: auto;
-      height: 100%;
-      bottom: 0;
-      translate: -46% 0;
-    }
-    .hero__text {
-      padding-block: 18px 34px;
-      max-width: none;
-    }
-    .hero__figure {
+      top: 0;
+      bottom: auto;
+      width: 100%;
+      height: auto;
       max-height: none;
     }
+    .hero__text {
+      padding-block: 20px 44px;
+      max-width: none;
+    }
     h1 {
-      font-size: clamp(3.4rem, 17.4vw, 5.4rem);
-      line-height: 0.88;
+      font-size: clamp(3.2rem, 17.2vw, 5.4rem);
+      line-height: 0.9;
+    }
+    .lead {
+      margin-top: 16px;
     }
     .hero__cta {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
     }
+    .hero__cta .btn {
+      padding: 0 8px;
+      font-size: 0.97rem;
+    }
+    @media (max-width: 345px) {
+      .hero__cta {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* проекты начинаются сразу ниже, отдельный список не нужен */
     .hero__index {
-      grid-template-columns: 1fr;
-    }
-    .hero__index a {
-      padding: 13px 0;
-      border-top: 1px solid var(--rule);
-    }
-    .hero__t :global(svg) {
-      opacity: 1;
-      transform: none;
+      display: none;
     }
   }
 </style>

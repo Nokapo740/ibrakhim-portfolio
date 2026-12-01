@@ -73,11 +73,10 @@ const t = {
     width: min(100%, 980px);
     margin: clamp(36px, 6vh, 72px) auto 0;
     border-radius: 18px;
-    background: rgb(16 24 48 / 0.86);
+    background: #10182f;
     box-shadow:
       inset 0 0 0 1px rgb(160 180 240 / 0.16),
       0 50px 110px -30px rgb(0 0 0 / 0.8);
-    backdrop-filter: blur(10px);
     color: #eef2ff;
     text-align: start;
   }
@@ -155,7 +154,6 @@ const t = {
   .live__src,
   .live__dst {
     font-family: var(--display);
-    font-variation-settings: 'SHRP' 100;
     font-weight: 500;
     font-size: clamp(1.15rem, 0.9rem + 1.5vw, 2.1rem);
     line-height: 1.22;
@@ -220,18 +218,45 @@ const t = {
     font-size: var(--s-1);
     color: var(--muted);
   }
-  @media (max-width: 640px) {
-    .live__body {
-      grid-template-columns: 1fr 1fr;
+  @media (max-width: 720px) {
+    .live {
+      margin-top: 26px;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1px rgb(160 180 240 / 0.18);
     }
-    .live__text {
-      grid-column: 1 / -1;
-      order: 1;
+    .live__bar {
+      padding: 10px 14px;
+    }
+    .live__dirs button {
+      min-height: 44px;
+      padding: 0 11px;
+      white-space: nowrap;
+    }
+    @media (max-width: 359px) {
+      .live__dirs {
+        gap: 0;
+      }
+      .live__dirs button {
+        padding: 0 8px;
+      }
+    }
+    .live__body {
+      grid-template-columns: 1fr;
+      padding: 18px 16px 20px;
     }
     .live__vu {
-      min-height: 0;
-      height: 64px;
-      order: 2;
+      display: none;
+    }
+    .live__text {
+      gap: 18px;
+    }
+    .live__src,
+    .live__dst {
+      font-size: 1.3rem;
+      min-height: 3.7em;
+    }
+    .live__lat {
+      padding: 14px 16px 18px;
     }
   }
 </style>

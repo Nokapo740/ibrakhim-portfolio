@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
-import geoCyr from '@fontsource-variable/geologica/files/geologica-cyrillic-shrp-normal.woff2?url';
-import geoLat from '@fontsource-variable/geologica/files/geologica-latin-shrp-normal.woff2?url';
-import txtCyr from '@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2?url';
-import txtLat from '@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2?url';
+import geoCyr from '../fonts/geologica-cyrillic.woff2?url';
+import geoLat from '../fonts/geologica-latin.woff2?url';
+import txtCyr from '../fonts/golos-cyrillic.woff2?url';
+import txtLat from '../fonts/golos-latin.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { UI, PERSON } from '../content/site';
@@ -16,10 +16,12 @@ interface Props {
   /** путь без языка: '/', '/work/geopro' */
   path: string;
   scene?: string;
+  /** цвет подвала: как у последней секции */
+  foot?: string;
   og?: string;
   home?: boolean;
 }
-const { lang, title, description, path, scene = 'base', og = 'og/home', home = false } = Astro.props;
+const { lang, title, description, path, scene = 'base', foot = 'base', og = 'og/home', home = false } = Astro.props;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const image = abs(asset(`${og}-${lang}.png`));
 const person = {
@@ -33,7 +35,7 @@ const person = {
 ---
 
 <!doctype html>
-<html lang={lang} data-scene={scene} data-base={asset('')}>
+<html lang={lang} data-base={asset('')}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -58,6 +60,14 @@ const person = {
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <link rel="preload" href={lang === 'ru' ? geoCyr : geoLat} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={lang === 'ru' ? txtCyr : txtLat} as="font" type="font/woff2" crossorigin />
+    {
+      home && (
+        <>
+          <link rel="preload" as="image" href={asset('lines/portrait.webp')} media="(prefers-color-scheme: light)" fetchpriority="high" />
+          <link rel="preload" as="image" href={asset('lines/portrait-dark.webp')} media="(prefers-color-scheme: dark)" fetchpriority="high" />
+        </>
+      )
+    }
     <script is:inline>
       document.documentElement.classList.add('js');
       try {
@@ -70,11 +80,11 @@ const person = {
   <body>
     <a class="skip" href="#main">{UI.skip[lang]}</a>
     <canvas class="lines" id="lines" aria-hidden="true"></canvas>
-    <Header lang={lang} path={path} home={home} />
+    <Header lang={lang} path={path} home={home} scene={scene} />
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} scene={foot} />
     <script>
       import '../scripts/main';
     </script>

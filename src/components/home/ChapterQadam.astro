@@ -36,16 +36,16 @@ const steps: [ImageMetadata, string, string][] = [
           <a class="btn" href={href}>{UI.chapter.open[lang]} <Arrow /></a>
           {p.links.map((l) => <a class="link" href={l.href} target="_blank" rel="noopener">{tx(l.label, lang)} <Arrow out /></a>)}
         </div>
-        <Facts project={p} lang={lang} />
+        <div class="qd__facts"><Facts project={p} lang={lang} /></div>
       </div>
       <div class="qd__stage">
         <div class="figure" data-figure="steps"></div>
-        <ol class="qd__stairs">
+        <ol class="qd__stairs snap" tabindex="0" aria-label={ru ? 'Четыре шага подбора' : 'Four matching steps'}>
           {
             steps.map(([src, label, alt], i) => (
               <li style={`--i:${i}`}>
                 <div class="phone">
-                  <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[260, 400, 600]} sizes="(max-width: 860px) 44vw, 190px" quality={80} alt={alt} />
+                  <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[320, 520]} sizes="(max-width: 860px) 62vw, 190px" quality={62} alt={alt} />
                 </div>
                 <span>
                   {i + 1}. {label}
@@ -100,18 +100,11 @@ const steps: [ImageMetadata, string, string][] = [
   }
   .qd__stairs {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(10px, 1.5vw, 24px);
-    height: 100%;
-    align-items: end;
-    --rise: clamp(54px, 7.2vw, 118px);
-    padding-top: calc(var(--rise) * 1.2);
   }
   .qd__stairs li {
     display: grid;
     gap: 12px;
-    translate: 0 calc(var(--rise) * -1 * var(--i));
+    align-content: start;
   }
   .qd__stairs span {
     font-weight: 500;
@@ -121,10 +114,24 @@ const steps: [ImageMetadata, string, string][] = [
     padding: 4px 10px 5px;
     border-radius: 3px;
   }
-  .phone {
-    transition: translate 0.5s var(--ease);
+  @media (min-width: 861px) {
+    .qd__stairs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 1.5vw, 24px);
+      height: 100%;
+      align-items: end;
+      --rise: clamp(54px, 7.2vw, 118px);
+      padding-top: calc(var(--rise) * 1.2);
+    }
+    .qd__stairs li {
+      translate: 0 calc(var(--rise) * -1 * var(--i));
+    }
+    .phone {
+      transition: translate 0.5s var(--ease);
+    }
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 861px) {
     .qd__stairs li:hover .phone {
       translate: 0 -10px;
     }
@@ -140,18 +147,28 @@ const steps: [ImageMetadata, string, string][] = [
       padding: 0;
     }
   }
-  @media (max-width: 720px) {
-    .qd__stairs {
-      grid-template-columns: 1fr 1fr;
-      gap: 26px 14px;
-      padding-top: 0;
-      --rise: 0px;
+  @media (max-width: 860px) {
+    .qd {
+      padding-block: 52px 48px;
     }
-    .qd__stairs li:nth-child(even) {
-      translate: 0 -34px;
+    .qd__text {
+      gap: 18px;
     }
-    .qd__stairs {
-      padding-top: 34px;
+    .qd__text h2 {
+      font-size: clamp(3.6rem, 19vw, 6rem);
+    }
+    .qd__stage {
+      margin-top: 24px;
+    }
+    .figure {
+      left: calc(var(--gutter) * -1);
+      right: calc(var(--gutter) * -1);
+      top: 12%;
+      bottom: 4%;
+      height: auto;
+    }
+    .qd__stairs li {
+      width: min(62vw, 270px);
     }
   }
 </style>

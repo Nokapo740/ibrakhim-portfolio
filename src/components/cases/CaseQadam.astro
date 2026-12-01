@@ -117,7 +117,7 @@ const pairs: [string, string, string][] = [
         {t('Маме сказали: задержка речи. Она не знает, к кому идти, кому верить и сколько это стоит. Поэтому путь начинается с простых вопросов, а каталог ждёт в конце.', 'A mother hears: speech delay. She does not know whom to see, whom to trust and what it costs. So the path starts with simple questions, the catalogue comes last.')}
       </p>
     </div>
-    <ol class="qx__quiz">
+    <ol class="qx__quiz snap" tabindex="0" aria-label={t('Четыре вопроса', 'Four questions')}>
       {quiz.map(([src, title, text]) => (
         <li><Shot src={src} phone alt={title} title={title} text={text} /></li>
       ))}
@@ -202,7 +202,7 @@ const pairs: [string, string, string][] = [
       <Shot src={dHome} alt={t('Главная страница Qadam на компьютере', 'Qadam home page on desktop')} title={t('Сайт', 'Website')} text={t('Подбор начинается прямо в первом экране, с возраста.', 'Matching starts on the first screen, with the age.')} widths={[720, 1200, 1800]} />
       <Shot src={dMatch} alt={t('Результат подбора', 'Matching result')} title={t('Результат', 'Result')} text={t('Рядом с подборкой написано, к кому обычно идут сначала и зачем.', 'Next to the matches it says whom to see first and why.')} widths={[720, 1200, 1800]} />
     </div>
-    <div class="qx__phones">
+    <div class="qx__phones snap" tabindex="0" role="group" aria-label={t('Экраны Qadam', 'Qadam screens')}>
       <Shot src={mSpec} phone alt={t('Свободное время специалиста', 'Free time slots')} title={t('Время', 'Time')} text={t('Пока один родитель оформляет запись, второй видит, что слот занят.', 'While one parent is booking, another sees the slot is taken.')} />
       <Shot src={mClubs} phone alt={t('Клубы родителей', 'Parent clubs')} title={t('Клубы', 'Clubs')} text={t('Можно спросить анонимно.', 'You can ask anonymously.')} />
       <Shot src={mDark} phone alt={t('Тёмная тема', 'Dark theme')} title={t('Тёмная тема', 'Dark theme')} />
@@ -534,14 +534,6 @@ const pairs: [string, string, string][] = [
     .calc__card small {
       display: none;
     }
-    .qx__quiz {
-      grid-template-columns: 1fr 1fr;
-      row-gap: 36px;
-    }
-    .qx__phones {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 36px;
-    }
     .qx__tk ul {
       grid-template-columns: 1fr 1fr 1fr;
     }
@@ -562,6 +554,62 @@ const pairs: [string, string, string][] = [
     }
     .qx__words td:last-child {
       font-size: var(--s0);
+    }
+  }
+  @media (max-width: 860px) {
+    .qx {
+      padding-block: 48px;
+    }
+    .qx__row {
+      row-gap: 12px;
+    }
+    .qx__quiz,
+    .qx__phones {
+      display: flex;
+      gap: 14px;
+      margin-top: 26px;
+      padding-bottom: 6px;
+    }
+    .qx__quiz li,
+    .qx__phones > :global(*) {
+      width: min(60vw, 260px);
+    }
+    .qx__words {
+      margin-top: 24px;
+    }
+    .qx__words td {
+      padding: 12px 14px 12px 0;
+    }
+    .qx__words td:first-child {
+      font-size: 1.08rem;
+      line-height: 1.25;
+    }
+    .calc {
+      margin-top: 26px;
+      row-gap: 18px;
+    }
+    .calc__card {
+      top: 8px;
+      border-radius: 18px;
+    }
+    :global(:root:has(.top:not(.is-hidden))) .calc__card {
+      top: 64px;
+    }
+    .qx__wide {
+      gap: 32px;
+      margin-top: 28px;
+    }
+    .qx__tk {
+      margin-top: 44px;
+    }
+    .qx__tk b {
+      margin-bottom: 14px;
+    }
+    .qx--film video {
+      width: 100vw;
+      margin-inline: calc(var(--gutter) * -1);
+      border-radius: 0;
+      max-width: none;
     }
   }
 </style>

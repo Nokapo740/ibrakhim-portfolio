@@ -4,11 +4,12 @@ import { tx, type Lang } from '../content/i18n';
 
 interface Props {
   lang: Lang;
+  scene?: string;
 }
-const { lang } = Astro.props;
+const { lang, scene = 'base' } = Astro.props;
 ---
 
-<footer class="foot">
+<footer class="foot" data-scene={scene}>
   <div class="wrap foot__row">
     <p>© {new Date().getFullYear()} {tx(PERSON.name, lang)}, {tx(PERSON.city, lang)}</p>
     <p class="foot__made">{UI.footer.made[lang]}</p>
@@ -18,8 +19,6 @@ const { lang } = Astro.props;
 
 <style>
   .foot {
-    position: relative;
-    z-index: 1;
     padding-block: 28px max(28px, env(safe-area-inset-bottom));
     font-size: var(--s-1);
     color: var(--muted);
@@ -34,6 +33,14 @@ const { lang } = Astro.props;
   }
   .foot__made {
     margin-inline-end: auto;
+  }
+  @media (max-width: 720px) {
+    .foot__made {
+      display: none;
+    }
+    .foot .link {
+      margin-inline-start: auto;
+    }
   }
   .foot .link {
     color: var(--fg);

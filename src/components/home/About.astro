@@ -128,7 +128,6 @@ const head = [60, 45, 25];
   }
   .ab__route b {
     font-family: var(--display);
-    font-variation-settings: 'SHRP' 100;
     font-size: var(--s1);
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -189,28 +188,39 @@ const head = [60, 45, 25];
     }
   }
   @media (max-width: 720px) {
+    .ab {
+      padding-block: 8px 52px;
+    }
+    .ab__p {
+      gap: 0.8em;
+    }
     .ab__route {
-      height: 560px;
-      margin-top: 24px;
+      height: auto;
+      margin-top: 28px;
+      display: grid;
     }
     .ab__route .figure {
-      inset: 45% 0 0;
+      position: relative;
+      inset: auto;
+      height: 46vw;
+      max-height: 260px;
+      order: 2;
+      margin-top: 8px;
     }
     .ab__route ol {
       position: relative;
       inset: auto;
       display: grid;
-      gap: 14px;
-      width: min(100% - 2 * var(--gutter), var(--wrap));
+      width: calc(100% - 2 * var(--gutter));
       margin-inline: auto;
     }
     .ab__route li,
     .ab__route li.last {
       position: static;
       height: auto;
-      padding-inline: 14px 0;
-      border-inline: 1.5px solid var(--fg);
-      border-inline-end: 0;
+      padding: 10px 0;
+      border: 0;
+      border-top: 1px solid var(--rule);
       text-align: start;
       grid-template-columns: 1fr auto;
       column-gap: 12px;
@@ -219,9 +229,23 @@ const head = [60, 45, 25];
       margin: 0;
       align-self: end;
     }
+    .ab__cols {
+      margin-top: 36px;
+      row-gap: 34px;
+    }
+    .ab__col h3 {
+      padding-bottom: 8px;
+    }
+    .ab__col li {
+      padding: 11px 0;
+      gap: 0;
+    }
     .ab__col--jobs,
     .ab__col--prizes {
       grid-column: 1 / -1;
+    }
+    .ab__col--tools p + h3 {
+      margin-top: 22px;
     }
   }
 </style>

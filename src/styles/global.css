@@ -5,78 +5,65 @@
 
 @font-face {
   font-family: 'Geologica';
-  font-style: normal;
-  font-weight: 100 900;
+  font-weight: 500 800;
   font-display: swap;
-  src: url('@fontsource-variable/geologica/files/geologica-cyrillic-ext-shrp-normal.woff2') format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  src: url('../fonts/geologica-latin.woff2') format('woff2');
+  unicode-range: U+0020-007F, U+00A0, U+00A9, U+00AB, U+00B0, U+00B7, U+00BB, U+00D7, U+00E7, U+2013-2014, U+2018-2019, U+201C-201E, U+2026, U+20AC, U+00A3, U+2190-2193, U+2197, U+2212;
 }
 @font-face {
   font-family: 'Geologica';
-  font-style: normal;
-  font-weight: 100 900;
+  font-weight: 500 800;
   font-display: swap;
-  src: url('@fontsource-variable/geologica/files/geologica-cyrillic-shrp-normal.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  src: url('../fonts/geologica-cyrillic.woff2') format('woff2');
+  unicode-range: U+0401, U+0410-044F, U+0451, U+2116;
 }
 @font-face {
   font-family: 'Geologica';
-  font-style: normal;
-  font-weight: 100 900;
+  font-weight: 500 800;
   font-display: swap;
-  src: url('@fontsource-variable/geologica/files/geologica-latin-shrp-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
-    U+20AC, U+20B8, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('../fonts/geologica-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0406, U+0456, U+0492-0493, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9, U+20B8;
 }
 @font-face {
   font-family: 'Golos';
-  font-style: normal;
-  font-weight: 400 900;
+  font-weight: 400 600;
   font-display: swap;
-  src: url('@fontsource-variable/golos-text/files/golos-text-cyrillic-ext-wght-normal.woff2') format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  src: url('../fonts/golos-latin.woff2') format('woff2');
+  unicode-range: U+0020-007F, U+00A0, U+00A9, U+00AB, U+00B0, U+00B7, U+00BB, U+00D7, U+00E7, U+2013-2014, U+2018-2019, U+201C-201E, U+2026, U+20AC, U+00A3, U+2190-2193, U+2197, U+2212;
 }
 @font-face {
   font-family: 'Golos';
-  font-style: normal;
-  font-weight: 400 900;
+  font-weight: 400 600;
   font-display: swap;
-  src: url('@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  src: url('../fonts/golos-cyrillic.woff2') format('woff2');
+  unicode-range: U+0401, U+0410-044F, U+0451, U+2116;
 }
 @font-face {
   font-family: 'Golos';
-  font-style: normal;
-  font-weight: 400 900;
+  font-weight: 400 600;
   font-display: swap;
-  src: url('@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
-    U+20AC, U+20B8, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('../fonts/golos-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0406, U+0456, U+0492-0493, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9, U+20B8;
+}
+/* запасные шрифты той же ширины, чтобы текст не прыгал, пока грузятся основные */
+@font-face {
+  font-family: 'Geologica F';
+  src: local('Arial');
+  size-adjust: 108%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Golos F';
+  src: local('Arial');
+  size-adjust: 106%;
 }
 
-@property --bg {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #e8edeb;
-}
-@property --fg {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #0c1310;
-}
-@property --muted {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #4a5550;
-}
-@property --rule {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #c3ccc8;
-}
-
-@view-transition {
-  navigation: auto;
+@media (min-width: 901px) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 @layer tokens, base, layout, parts, states;
@@ -98,8 +85,8 @@
     --muted: var(--paper-muted);
     --rule: var(--paper-rule);
 
-    --display: 'Geologica', 'Golos', system-ui, sans-serif;
-    --text: 'Golos', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --display: 'Geologica', 'Geologica F', system-ui, sans-serif;
+    --text: 'Golos', 'Golos F', system-ui, sans-serif;
 
     --gutter: max(clamp(18px, 4.4vw, 72px), env(safe-area-inset-left, 0px));
     --wrap: 1392px;
@@ -140,79 +127,72 @@
     --night-rule: #bcc7c2;
   }
 
-  /* Сцены. С JS сцену держит :root, без JS каждая секция красит себя сама. */
-  :root[data-scene='geopro'],
-  html:not(.js) [data-scene='geopro'] {
+  /* Сцены: у каждой секции свой постоянный фон. Ничего не перекрашивается при прокрутке. */
+  [data-scene] {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  [data-scene='geopro'] {
     --bg: #ff5b1f;
     --fg: #0f1a24;
     --muted: #2b2320;
     --rule: #c9410f;
   }
-  :root[data-scene='translator'],
-  html:not(.js) [data-scene='translator'] {
+  [data-scene='translator'] {
     --bg: #070b1a;
     --fg: #eef2ff;
     --muted: #9aa6c6;
     --rule: #222b49;
   }
-  :root[data-scene='qadam'],
-  html:not(.js) [data-scene='qadam'] {
+  [data-scene='qadam'] {
     --bg: #f6ecdf;
     --fg: #1f1712;
     --muted: #655549;
     --rule: #ddcbb8;
   }
-  :root[data-scene='gf'],
-  html:not(.js) [data-scene='gf'] {
+  [data-scene='gf'] {
     --bg: #22352a;
     --fg: #f1f5ef;
     --muted: #b1c4b6;
     --rule: #3d5546;
   }
-  :root[data-scene='geopaper'],
-  html:not(.js) [data-scene='geopaper'] {
+  [data-scene='geopaper'] {
     --bg: #f4f2ec;
     --fg: #0f1a24;
     --muted: #56616d;
     --rule: #dcd6c8;
   }
-  :root[data-scene='geonight'],
-  html:not(.js) [data-scene='geonight'] {
+  [data-scene='geonight'] {
     --bg: #0b1219;
     --fg: #f2f0ea;
     --muted: #a3adb8;
     --rule: #26323e;
   }
-  :root[data-scene='translator2'],
-  html:not(.js) [data-scene='translator2'] {
+  [data-scene='translator2'] {
     --bg: #0e1633;
     --fg: #eef2ff;
     --muted: #a2aecd;
     --rule: #2a365f;
   }
-  :root[data-scene='terra'],
-  html:not(.js) [data-scene='terra'] {
+  [data-scene='terra'] {
     --bg: #b94e1d;
     --fg: #ffffff;
     --muted: #fff0e6;
     --rule: #d97b4d;
   }
-  :root[data-scene='sage'],
-  html:not(.js) [data-scene='sage'] {
+  [data-scene='sage'] {
     --bg: #e7f0e9;
     --fg: #1e2a22;
     --muted: #4b5c50;
     --rule: #c6d7cb;
   }
-  :root[data-scene='gfpale'],
-  html:not(.js) [data-scene='gfpale'] {
+  [data-scene='gfpale'] {
     --bg: #eaf1ec;
     --fg: #17241c;
     --muted: #52645a;
     --rule: #c8d6cd;
   }
-  :root[data-scene='night'],
-  html:not(.js) [data-scene='night'] {
+  [data-scene='night'] {
     --bg: var(--night);
     --fg: var(--night-fg);
     --muted: var(--night-muted);
@@ -233,11 +213,6 @@
     scroll-padding-top: calc(var(--header) + 12px);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    transition:
-      --bg 0.75s var(--ease),
-      --fg 0.45s var(--ease),
-      --muted 0.45s var(--ease),
-      --rule 0.45s var(--ease);
   }
   body {
     margin: 0;
@@ -247,10 +222,6 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     min-height: 100svh;
-  }
-  html:not(.js) [data-scene] {
-    background: var(--bg);
-    color: var(--fg);
   }
   h1,
   h2,
@@ -275,7 +246,6 @@
   h3 {
     font-family: var(--display);
     font-weight: 700;
-    font-variation-settings: 'SHRP' 100;
     text-wrap: balance;
     letter-spacing: -0.028em;
     line-height: 0.98;
@@ -330,18 +300,28 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: clamp(14px, 1.7vw, 28px);
   }
-  main {
-    position: relative;
-    z-index: 1;
-  }
   .lines {
     position: fixed;
     inset: 0;
-    z-index: 0;
+    z-index: 1;
     pointer-events: none;
+  }
+  .lite .lines {
+    display: none;
   }
   section[data-scene] {
     position: relative;
+  }
+  /* фон секции под линиями, содержимое над ними */
+  section[data-scene] > :not(.figure-track, dialog) {
+    position: relative;
+    z-index: 2;
+  }
+  [data-figure] > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
   /* Якорь фигуры: липкий прямоугольник, за которым следит поле линий */
   .figure-track {
@@ -381,7 +361,6 @@
 @layer parts {
   .display {
     font-family: var(--display);
-    font-variation-settings: 'SHRP' 100;
   }
   .h2 {
     font-size: var(--s3);
@@ -486,11 +465,9 @@
   /* Гало вокруг букв, как у подписей на картах: линии не мешают читать */
   .halo {
     text-shadow:
-      0 0 3px var(--bg),
-      0 0 6px var(--bg),
+      0 0 4px var(--bg),
       0 0 9px var(--bg),
-      0 0 14px var(--bg),
-      0 0 20px var(--bg);
+      0 0 16px var(--bg);
   }
   .screen {
     border-radius: clamp(8px, 0.9vw, 14px);
@@ -524,5 +501,80 @@
     .skip {
       display: none;
     }
+  }
+}
+
+/* ------------------------------------------------------------- телефон */
+@media (max-width: 860px) {
+  :root {
+    --s3: clamp(2rem, 1.4rem + 2.9vw, 3rem);
+    --s1: 1.125rem;
+    --s0: 1rem;
+    --s-1: 0.875rem;
+    --gutter: max(20px, env(safe-area-inset-left, 0px));
+  }
+  main .halo {
+    text-shadow: none;
+  }
+  .btn {
+    min-height: 52px;
+    padding: 0 22px;
+  }
+  main .facts {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+  }
+  main .facts > div {
+    grid-template-columns: 1fr;
+    gap: 1px;
+    padding: 12px 0;
+    align-content: start;
+    line-height: 1.35;
+  }
+  /* фигура стоит отдельной полосой над текстом, а не под ним */
+  main .figure-track {
+    position: relative;
+    inset: auto;
+  }
+  main .figure-track > .figure {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 60vw;
+    max-height: 340px;
+    margin: 0 0 18px;
+    translate: none;
+    --figure-alpha: 1;
+  }
+  main .figure-track canvas {
+    -webkit-mask-image: linear-gradient(#000 74%, transparent 99%);
+    mask-image: linear-gradient(#000 74%, transparent 99%);
+  }
+  /* лента с прокруткой вбок */
+  main .snap {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 6px var(--gutter) 30px;
+    scrollbar-width: none;
+  }
+  .snap::-webkit-scrollbar {
+    display: none;
+  }
+  main .snap > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+  main .phone picture {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.14),
+      0 14px 26px -12px rgb(5 12 10 / 0.5);
+  }
+  main .screen {
+    box-shadow: 0 0 0 1px rgb(5 12 10 / 0.1);
   }
 }

@@ -65,16 +65,16 @@ const strips = ['0%', '50%', '100%'];
         <div class="fx__strips" tabindex="0" role="group" aria-label={t('Главная страница целиком', 'The whole home page')}>
           {strips.map((y) => (
             <div class="screen">
-              <Picture src={full} formats={['avif']} fallbackFormat="webp" widths={[600, 900, 1300]} sizes="(max-width: 860px) 92vw, 440px" quality={78} alt={t('Главная страница Global Friends, часть', 'Global Friends home page, part')} style={`object-position:50% ${y}`} />
+              <Picture src={full} formats={['avif']} fallbackFormat="webp" widths={[500, 900]} sizes="(max-width: 860px) 78vw, 440px" quality={64} alt={t('Главная страница Global Friends, часть', 'Global Friends home page, part')} style={`object-position:50% ${y}`} />
             </div>
           ))}
         </div>
         <p><b>{t('Главная', 'Home')}</b> <span>{t('все визы и цены, как проходит оформление, основатель', 'all visas and prices, how it works, the founder')}</span></p>
       </div>
-      <ul class="fx__pages">
+      <ul class="fx__pages snap" tabindex="0" aria-label={t('Страницы виз', 'Visa pages')}>
         {pages.map(([src, title, price]) => (
           <li>
-            <div class="screen"><Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[400, 720]} sizes="(max-width: 860px) 44vw, 260px" quality={78} alt={title} /></div>
+            <div class="screen"><Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[520, 780]} sizes="(max-width: 860px) 78vw, 260px" quality={64} alt={title} /></div>
             <b>{title}</b>
             <span>{price}</span>
           </li>
@@ -132,7 +132,7 @@ const strips = ['0%', '50%', '100%'];
         <p class="cl__sum"><b data-out>150 000 ₸</b><span>{t('полная цена', 'full price')} <i data-fee-out>150 000 ₸</i></span></p>
       </div>
     </div>
-    <div class="fx__phones">
+    <div class="fx__phones snap" tabindex="0" role="group" aria-label={t('Сайт на телефоне', 'The site on a phone')}>
       <Shot src={m1} phone alt={t('Главная на телефоне', 'Home on a phone')} title={t('Главная', 'Home')} text={t('Кнопка во всю ширину, карта с маршрутом под ней.', 'A full-width button with the route map below.')} />
       <Shot src={m2} phone alt={t('Шенген на телефоне', 'Schengen on a phone')} title={t('Шенген', 'Schengen')} />
       <Shot src={m3} phone alt={t('США на телефоне', 'USA on a phone')} title={t('США', 'USA')} text={t('Маршрут на карте свой у каждой страны.', 'Each country has its own route.')} />
@@ -346,32 +346,72 @@ const strips = ['0%', '50%', '100%'];
     margin-top: clamp(64px, 11vh, 130px);
   }
   @media (max-width: 860px) {
+    .fx {
+      padding-block: 48px;
+    }
+    .fx__row {
+      row-gap: 12px;
+    }
     .fx__row h2,
     .fx__row p,
     .ms__l,
     .ms__stage {
       grid-column: 1 / -1;
     }
-    .fx__pages {
-      grid-template-columns: 1fr 1fr;
-      row-gap: 28px;
+    .fx__map {
+      margin-top: 26px;
+      gap: 26px;
     }
     .fx__strips {
       grid-template-columns: repeat(3, 78%);
       overflow-x: auto;
+      overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
       margin-inline: calc(var(--gutter) * -1);
-      padding: 0 var(--gutter) 24px;
+      padding: 2px var(--gutter) 8px;
+      scrollbar-width: none;
     }
     .fx__strips > * {
-      scroll-snap-align: center;
+      scroll-snap-align: start;
+    }
+    .fx__home p {
+      margin-top: 8px;
+    }
+    .fx__pages,
+    .fx__phones {
+      display: flex;
+      gap: 14px;
+      padding-bottom: 6px;
+    }
+    .fx__pages li {
+      width: 78vw;
+    }
+    .ms {
+      row-gap: 22px;
+    }
+    .ms__l {
+      gap: 14px;
+    }
+    .ms__pose p {
+      padding: 16px 18px;
+      min-height: 8.4em;
+    }
+    .ms__pose :global(img) {
+      width: min(72vw, 300px);
     }
     .cl {
       grid-template-columns: 1fr;
+      margin-top: 26px;
+    }
+    .cl__opts button {
+      padding: 0 14px;
     }
     .fx__phones {
-      grid-template-columns: 1fr 1fr;
-      row-gap: 36px;
+      margin-top: 40px;
+    }
+    .fx__phones > :global(*) {
+      width: min(60vw, 260px);
     }
   }
 </style>

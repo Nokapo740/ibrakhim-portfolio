@@ -1,6 +1,7 @@
 import { FORMATIONS, TINTS } from './formations';
+import { parseColor } from './color';
 import { loadMap, wireMap } from './maps';
-import type { Buffers, Env, FigureName, Palette, Rect, RGB } from './types';
+import type { Buffers, Env, FigureName, Palette, Rect } from './types';
 
 interface Anchor {
   el: HTMLElement;
@@ -11,21 +12,6 @@ interface Anchor {
 
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
-
-function parseColor(v: string, fallback: RGB): RGB {
-  const s = v.trim();
-  const m = /^#([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(s);
-  if (m) {
-    const h = m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1];
-    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-  }
-  const n = /rgba?\(([^)]+)\)/.exec(s);
-  if (n) {
-    const p = n[1].split(/[\s,/]+/).map(Number);
-    return [p[0], p[1], p[2]];
-  }
-  return fallback;
-}
 
 const makeBuffers = (N: number, M: number): Buffers => ({
   x: new Float32Array(N * M),
@@ -53,6 +39,7 @@ export class LineField {
   private raf = 0;
   private t0 = performance.now();
   private last = 0;
+  private active = 0;
   private avg = 16;
   private frames = 0;
   private quality = 0;
@@ -82,7 +69,14 @@ export class LineField {
     if (!this.anchors.length) return;
     this.resize();
     addEventListener('resize', () => this.resize(), { passive: true });
-    addEventListener('scroll', () => this.kick(), { passive: true });
+    addEventListener(
+      'scroll',
+      () => {
+        this.active = performance.now();
+        this.kick();
+      },
+      { passive: true },
+    );
     document.addEventListener('visibilitychange', () => this.kick());
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
       this.still = e.matches;
@@ -95,6 +89,7 @@ export class LineField {
           this.px = e.clientX;
           this.py = e.clientY;
           this.pkTarget = 1;
+          this.active = performance.now();
           this.kick();
         },
         { passive: true },
@@ -162,9 +157,13 @@ export class LineField {
   }
 
   private resize() {
+    if (this.vw === document.documentElement.clientWidth && this.vh === innerHeight && this.canvas.width) {
+      const same = Math.min(devicePixelRatio || 1, [1.5, 1.25, 1][this.quality]) === this.dpr;
+      if (same) return;
+    }
     this.vw = document.documentElement.clientWidth;
     this.vh = innerHeight;
-    const cap = [2, 1.5, 1][this.quality];
+    const cap = [1.5, 1.25, 1][this.quality];
     this.dpr = Math.min(devicePixelRatio || 1, cap);
     this.canvas.width = Math.round(this.vw * this.dpr);
     this.canvas.height = Math.round(this.vh * this.dpr);
@@ -187,6 +186,11 @@ export class LineField {
   private frame = (now: number) => {
     this.raf = 0;
     if (document.hidden) return;
+    // в покое хватает 24 кадров: рисунок дышит, а ноутбук не греется
+    if (now - this.active > 500 && this.previewK === 0 && !this.preview && this.last && now - this.last < 40) {
+      this.kick();
+      return;
+    }
     const dt = this.last ? now - this.last : 16;
     this.last = now;
     this.env.t = this.still ? 6 : (now - this.t0) / 1000 + 6;
@@ -201,7 +205,7 @@ export class LineField {
 
   /** Если кадры стабильно долгие, снижаем плотность пикселей, затем число точек. */
   private watch(dt: number) {
-    if (dt > 120) return;
+    if (dt > 120 || performance.now() - this.active > 400) return;
     this.avg += (dt - this.avg) * 0.04;
     this.frames++;
     if (this.frames > 90 && this.avg > 25 && this.quality < 2) {
