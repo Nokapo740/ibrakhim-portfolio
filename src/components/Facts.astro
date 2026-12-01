@@ -1,0 +1,40 @@
+---
+import { UI } from '../content/site';
+import { tx, type Lang } from '../content/i18n';
+import type { Project } from '../content/projects';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  row?: boolean;
+}
+const { project, lang, row } = Astro.props;
+---
+
+<dl class:list={['facts', 'halo', { 'facts--row': row }]}>
+  {
+    project.facts.map((f) => (
+      <div>
+        <dt>{UI.chapter[f.k][lang]}</dt>
+        <dd>{tx(f.v, lang)}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  @media (min-width: 860px) {
+    .facts--row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: clamp(14px, 1.7vw, 28px);
+      border-top: 0;
+    }
+    .facts--row > div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 0;
+      padding: 12px 0 0;
+    }
+  }
+</style>

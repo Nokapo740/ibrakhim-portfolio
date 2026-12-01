@@ -1,0 +1,188 @@
+---
+import { PERSON, UI } from '../content/site';
+import { tx, url, type Lang } from '../content/i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  home?: boolean;
+}
+const { lang, path, home } = Astro.props;
+const at = (id: string) => (home ? `#${id}` : url(`/#${id}`, lang));
+const items = [
+  ['work', UI.nav.work],
+  ['sites', UI.nav.sites],
+  ['about', UI.nav.about],
+  ['contact', UI.nav.contact],
+] as const;
+const other: Lang = lang === 'ru' ? 'en' : 'ru';
+---
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href={home ? '#top' : url('/', lang)}>{tx(PERSON.name, lang)}</a>
+    <nav class="top__nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
+      {items.map(([id, t]) => <a href={at(id)}>{t[lang]}</a>)}
+    </nav>
+    <div class="top__tools">
+      <a class="top__lang" href={url(path, other)} hreflang={other} lang={other}>{other === 'en' ? 'EN' : 'RU'}</a>
+      <button class="top__icon" type="button" data-theme-toggle aria-label={UI.nav.theme[lang]}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.2"></circle>
+          <path d="M12 3.8v16.4M12 6.5h6.2M12 9.2h7.6M12 12h8.2M12 14.8h7.6M12 17.5h6.2"></path>
+        </svg>
+      </button>
+      <button class="top__icon top__burger" type="button" data-menu-open aria-haspopup="dialog" aria-label={UI.nav.menu[lang]}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+          <path d="M3 8h18M3 16h18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" data-menu aria-label={UI.nav.menu[lang]}>
+  <div class="menu__bar">
+    <span class="top__name">{tx(PERSON.name, lang)}</span>
+    <button class="top__icon" type="button" data-menu-close aria-label={UI.nav.close[lang]}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <path d="m5 5 14 14M19 5 5 19"></path>
+      </svg>
+    </button>
+  </div>
+  <nav>
+    {items.map(([id, t]) => <a href={at(id)} data-menu-close>{t[lang]}</a>)}
+  </nav>
+  <a class="menu__contact" href={PERSON.whatsapp} target="_blank" rel="noopener">{UI.contact.write[lang]}</a>
+</dialog>
+
+<style>
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+  .top__row {
+    height: var(--header);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .top__name {
+    font-family: var(--display);
+    font-variation-settings: 'SHRP' 100;
+    font-weight: 600;
+    font-size: 1.06rem;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .top__nav {
+    display: flex;
+    gap: clamp(18px, 2.2vw, 36px);
+    margin-inline-start: auto;
+    font-size: 0.98rem;
+  }
+  .top__nav a {
+    text-decoration: none;
+    padding: 8px 0;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 5px) / 0 1.5px no-repeat;
+    transition: background-size 0.3s var(--ease);
+  }
+  .top__nav a:hover,
+  .top__nav a[aria-current='true'] {
+    background-size: 100% 1.5px;
+  }
+  .top__tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-start: clamp(8px, 1.6vw, 24px);
+  }
+  .top__lang {
+    font-weight: 500;
+    font-size: 0.94rem;
+    text-decoration: none;
+    min-width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .top__lang:hover {
+    text-decoration: underline;
+  }
+  .top__icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .top__icon svg {
+    width: 23px;
+    height: 23px;
+  }
+  .top__burger {
+    display: none;
+    margin-inline-end: -10px;
+  }
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 0 var(--gutter) max(28px, env(safe-area-inset-bottom));
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .menu__bar {
+    height: var(--header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+  }
+  .menu__bar .top__icon {
+    margin-inline-end: -10px;
+  }
+  .menu nav {
+    display: grid;
+    margin-block: auto;
+  }
+  .menu nav a {
+    font-family: var(--display);
+    font-variation-settings: 'SHRP' 100;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 12vw, 4rem);
+    line-height: 1.22;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .menu__contact {
+    font-size: 1.1rem;
+  }
+  @media (max-width: 860px) {
+    :global(:root) {
+      --header: 60px;
+    }
+    .top__nav {
+      display: none;
+    }
+    .top__tools {
+      margin-inline-start: auto;
+    }
+    .top__burger {
+      display: grid;
+    }
+  }
+</style>

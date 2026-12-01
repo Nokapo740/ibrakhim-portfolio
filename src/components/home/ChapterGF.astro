@@ -1,0 +1,139 @@
+---
+import { Picture } from 'astro:assets';
+import Arrow from '../Arrow.astro';
+import Facts from '../Facts.astro';
+import { UI } from '../../content/site';
+import { bySlug } from '../../content/projects';
+import { tx, url, type Lang } from '../../content/i18n';
+import desktop from '../../assets/gf/home.png';
+import mobile from '../../assets/gf/m-home.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = bySlug('global-friends');
+const ru = lang === 'ru';
+const href = url('/work/global-friends', lang);
+---
+
+<section class="gf" data-scene="gf" id="global-friends">
+  <div class="figure-track"><div class="figure" data-figure="globe"></div></div>
+  <div class="wrap">
+    <div class="grid gf__top">
+      <h2 class="h2" style="view-transition-name:t-global-friends">Global<br />Friends</h2>
+      <div class="gf__text">
+        <p class="lead halo">{tx(p.summary, lang)}</p>
+        <div class="gf__cta">
+          <a class="btn" href={href}>{UI.chapter.open[lang]} <Arrow /></a>
+          {p.links.map((l) => <a class="link" href={l.href} target="_blank" rel="noopener">{tx(l.label, lang)} <Arrow out /></a>)}
+        </div>
+      </div>
+    </div>
+    <a class="gf__stage" href={href} tabindex="-1" aria-hidden="true">
+      <div class="screen">
+        <Picture
+          src={desktop}
+          formats={['avif']} fallbackFormat="webp"
+          widths={[720, 1080, 1600, 2200]}
+          sizes="(max-width: 860px) 92vw, 1000px"
+          quality={80}
+          alt={ru ? 'Главная страница Global Friends: визы под ключ в Казахстане' : 'Global Friends home page: turnkey visas in Kazakhstan'}
+        />
+      </div>
+      <div class="phone">
+        <Picture src={mobile} formats={['avif']} fallbackFormat="webp" widths={[300, 480, 720]} sizes="(max-width: 860px) 40vw, 250px" quality={80} alt={ru ? 'Global Friends на телефоне' : 'Global Friends on a phone'} />
+      </div>
+    </a>
+    <Facts project={p} lang={lang} row />
+  </div>
+</section>
+
+<style>
+  .gf {
+    padding-block: clamp(96px, 15vh, 190px) clamp(80px, 12vh, 150px);
+    overflow: clip;
+  }
+  .figure {
+    --figure-line: #cfe3d4;
+    --figure-accent: #f4d58d;
+    --figure-alpha: 0.95;
+    top: calc(var(--header) + 1vh);
+    height: min(92vh, 900px);
+    width: min(92vh, 900px);
+    margin-inline-start: auto;
+    translate: 9% 0;
+  }
+  .gf__top {
+    min-height: min(64vh, 620px);
+    align-items: end;
+    row-gap: 24px;
+  }
+  .gf__top h2 {
+    grid-column: 1 / span 7;
+    align-self: start;
+    font-size: clamp(3.8rem, 1rem + 9.6vw, 10.6rem);
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.05em;
+  }
+  .gf__text {
+    grid-column: 1 / span 6;
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+  }
+  .gf__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+  }
+  .gf__stage {
+    position: relative;
+    display: block;
+    margin-block: clamp(48px, 8vh, 96px) clamp(90px, 14vh, 150px);
+  }
+  .screen {
+    width: 82%;
+  }
+  .phone {
+    position: absolute;
+    right: 5%;
+    bottom: -11%;
+    width: 21%;
+    transition: translate 0.6s var(--ease);
+  }
+  @media (hover: hover) {
+    .gf__stage:hover .phone {
+      translate: 0 -18px;
+    }
+  }
+  @media (max-width: 860px) {
+    .figure {
+      width: 118vw;
+      height: 118vw;
+      translate: 24% 0;
+      --figure-alpha: 0.6;
+    }
+    .gf__top h2,
+    .gf__text {
+      grid-column: 1 / -1;
+    }
+    .gf__top {
+      min-height: 110vw;
+    }
+    .screen {
+      width: auto;
+      margin-inline: calc(var(--gutter) * -0.4);
+    }
+    .phone {
+      width: 44%;
+      right: 0;
+      bottom: -34%;
+    }
+    .gf__stage {
+      margin-bottom: 46vw;
+    }
+  }
+</style>

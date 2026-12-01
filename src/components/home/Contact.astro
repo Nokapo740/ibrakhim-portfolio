@@ -1,0 +1,267 @@
+---
+import Arrow from '../Arrow.astro';
+import { PERSON, UI } from '../../content/site';
+import type { Lang } from '../../content/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const C = UI.contact;
+const groups = [
+  { id: 'what', t: C.what[lang], items: C.whatItems, multi: true },
+  { id: 'field', t: C.field[lang], items: C.fieldItems, multi: false },
+  { id: 'when', t: C.when[lang], items: C.whenItems, multi: false },
+];
+const direct = [
+  PERSON.telegram && { t: 'Telegram', v: `@${PERSON.telegram}`, href: `https://t.me/${PERSON.telegram}` },
+  { t: 'Instagram', v: PERSON.instagram.label, href: PERSON.instagram.href },
+].filter(Boolean) as { t: string; v: string; href: string }[];
+---
+
+<section class="ct" data-scene="night" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div class="ct__head">
+        <h2 class="h2">{C.title[lang]}</h2>
+        <p class="lead">{C.lead[lang]}</p>
+        <div class="figure" data-figure="shanyrak"></div>
+      </div>
+      <form
+        class="ct__form"
+        data-brief
+        data-whatsapp={PERSON.whatsapp}
+        data-hello={C.hello[lang]}
+        data-copied={C.copied[lang]}
+      >
+        {
+          groups.map((g) => (
+            <fieldset>
+              <legend>{g.t}</legend>
+              <div class="ct__chips">
+                {g.items.map((it, i) => (
+                  <label>
+                    <input type={g.multi ? 'checkbox' : 'radio'} name={g.id} id={`${g.id}-${i}`} value={it[lang]} data-label={g.t} />
+                    <span>{it[lang]}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+        <label class="ct__note">
+          <span>{C.note[lang]}</span>
+          <textarea id="brief-note" name="note" rows="3" placeholder={C.notePh[lang]}></textarea>
+        </label>
+        <div class="ct__msg" aria-live="polite">
+          <span class="ct__msgt">{C.preview[lang]}</span>
+          <pre data-brief-text></pre>
+        </div>
+        <div class="ct__cta">
+          <a class="btn" data-brief-send href={PERSON.whatsapp} target="_blank" rel="noopener">{C.send[lang]} <Arrow out /></a>
+          <button class="btn btn--ghost" type="button" data-brief-copy>{C.copy[lang]}</button>
+        </div>
+      </form>
+    </div>
+    <div class="ct__direct">
+      <p class="muted">{C.direct[lang]}</p>
+      <a class="ct__big" href={PERSON.whatsapp} target="_blank" rel="noopener">{C.write[lang]} <Arrow out /></a>
+      <ul>
+        {
+          direct.map((d) => (
+            <li>
+              <span class="muted">{d.t}</span>
+              <a class="link" href={d.href} target="_blank" rel="noopener">
+                {d.v} <Arrow out />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ct {
+    padding-block: clamp(96px, 15vh, 190px) clamp(60px, 9vh, 110px);
+    overflow: clip;
+  }
+  .figure {
+    --figure-line: var(--night-fg);
+    --figure-alpha: 0.9;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 520px;
+    margin-top: 12px;
+  }
+  .ct__head {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+  .ct__head .lead {
+    max-width: 22em;
+  }
+  .ct__form {
+    grid-column: 7 / -1;
+    display: grid;
+    gap: 26px;
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  legend,
+  .ct__note > span,
+  .ct__msgt {
+    padding: 0;
+    font-size: var(--s-1);
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .ct__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ct__chips label {
+    position: relative;
+    cursor: pointer;
+  }
+  .ct__chips input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .ct__chips span {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .ct__chips input:hover + span {
+    border-color: var(--fg);
+  }
+  .ct__chips input:checked + span {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--bg);
+  }
+  .ct__chips input:focus-visible + span {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+  .ct__note {
+    display: block;
+  }
+  textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 92px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    background: transparent;
+    line-height: 1.45;
+  }
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--fg);
+  }
+  .ct__msg {
+    border-inline-start: 1.5px solid var(--rule);
+    padding-inline-start: 18px;
+  }
+  .ct__msg pre {
+    margin: 0;
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ct__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ct__direct {
+    margin-top: clamp(64px, 11vh, 130px);
+    display: grid;
+    gap: 18px;
+  }
+  .ct__big {
+    justify-self: start;
+    font-family: var(--display);
+    font-variation-settings: 'SHRP' 100;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 0.8rem + 3.6vw, 4.4rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-decoration: none;
+  }
+  .ct__big :global(svg) {
+    display: inline-block;
+    width: 0.72em;
+    height: 0.72em;
+    vertical-align: -0.04em;
+  }
+  .ct__big:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .ct__direct ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 48px;
+    margin-top: 8px;
+  }
+  .ct__direct li {
+    display: grid;
+    gap: 2px;
+  }
+  .ct__direct li .muted {
+    font-size: var(--s-1);
+  }
+  @media (max-width: 980px) {
+    .ct__head,
+    .ct__form {
+      grid-column: 1 / -1;
+    }
+    .ct__form {
+      margin-top: 36px;
+    }
+    .figure {
+      max-width: 340px;
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 520px) {
+    .ct__cta .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  import { mountBrief } from '../../scripts/brief';
+  document.querySelectorAll<HTMLFormElement>('[data-brief]').forEach(mountBrief);
+</script>

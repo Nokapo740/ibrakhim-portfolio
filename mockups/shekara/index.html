@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шекара — визовый центр (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@500;700;800;900&family=Sofia+Sans+Condensed:wght@500;600;700&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffc800;--k:#141311;--w:#fff;--g:#eceae4;--g2:#8b877d;--ok:#0c8a4d;--x:'Sofia Sans Extra Condensed',sans-serif;--c:'Sofia Sans Condensed',sans-serif;--t:'Sofia Sans',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:400 18px/1.45 var(--t);color:var(--k);background:var(--w);width:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{width:min(1280px,100% - 48px);margin-inline:auto}
+h1,h2{font-family:var(--x);font-weight:800;line-height:.86;letter-spacing:-.005em}
+h2{font-size:84px}
+h3{font-family:var(--c);font-weight:700;line-height:1.05}
+svg{display:block}
+.pic{width:56px;height:56px;background:var(--k);color:var(--y);display:grid;place-items:center;border-radius:6px;flex:none}
+.pic svg{width:36px;height:36px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 26px;background:var(--k);color:var(--w);font:600 19px var(--t);border-radius:6px}
+.btn svg{width:22px;height:22px}
+.btn--o{background:none;color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+/* top */
+.strip{background:var(--k);color:#d9d6cd;font-size:15px}
+.strip .w{display:flex;gap:28px;height:40px;align-items:center}
+.strip b{color:var(--y);font-weight:600}
+.strip .r{margin-left:auto;display:flex;gap:22px}
+.nav{background:var(--y)}
+.nav .w{display:flex;align-items:center;height:84px;gap:40px}
+.logo{display:flex;align-items:center;gap:14px;font:900 44px/1 var(--x);letter-spacing:.02em}
+.logo .pic{width:48px;height:48px}
+.nav nav{display:flex;gap:30px;font-weight:500;margin-left:auto}
+.nav .btn{height:50px;font-size:17px;padding:0 20px}
+/* hero */
+.hero{background:var(--y);padding:34px 0 72px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) 724px;gap:44px;align-items:end}
+h1{font-size:172px;font-weight:900;line-height:.77}
+.hero p{font-size:22px;line-height:1.36;margin:26px 0 30px;max-width:22em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.board{background:#0d0d0c;border-radius:12px;padding:20px 20px 22px;color:#f7f3e6;box-shadow:0 34px 60px -20px rgb(60 44 0/.6),inset 0 0 0 2px #2b2a27}
+.board .hd{display:flex;align-items:center;gap:14px;padding:2px 4px 16px;font:600 21px var(--c);color:var(--y)}
+.board .hd svg{width:30px;height:30px}
+.board .hd span{margin-left:auto;color:#a09b8c;font-weight:500;font-size:18px}
+
+.row{display:grid;grid-template-columns:98px 220px 66px 1fr;gap:12px;margin-bottom:8px;align-items:center}
+.row.th{font:500 15px var(--t);color:#8f8a7c;margin-bottom:8px}
+.fl{display:flex;gap:2px}
+.fl i{font:800 37px/46px var(--x);font-style:normal;width:22px;height:46px;text-align:center;border-radius:3px;background:linear-gradient(#2c2b28 0 49%,#0a0a09 49% 51.5%,#22211f 51.5%);color:#f9f4e2}
+.fl.code i{width:30px;color:var(--y)}
+.fl.days i{width:26px}
+.st{font:600 17px/1.15 var(--c);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.st::before{content:"";width:11px;height:11px;border-radius:50%;background:#34d27b;flex:none}
+.st.s2::before{background:var(--y)}.st.s3::before{background:#ff5a3c}
+.st em{font-style:normal;color:#bdb8aa;margin-left:auto;font-weight:700;font-size:21px;font-variant-numeric:tabular-nums}
+/* gates */
+.gates{background:var(--k);color:var(--w);padding:88px 0 92px}
+.gates .hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.gates h2{color:var(--y)}
+.gates .hd p{max-width:27em;color:#c9c5b9}
+.gl{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.gl::before{content:"";position:absolute;left:0;right:0;top:53px;height:6px;background:var(--y)}
+.gt{position:relative;padding-right:22px}
+.gt .n{width:112px;height:112px;background:var(--y);color:var(--k);font:900 78px/112px var(--x);text-align:center;border-radius:8px;box-shadow:0 0 0 10px var(--k)}
+.gt h3{font-size:28px;margin:26px 0 8px}
+.gt p{font-size:17px;color:#c9c5b9;line-height:1.4}
+.gt small{display:inline-block;margin-top:12px;font:600 16px var(--c);color:var(--y)}
+/* calc */
+.calc{padding:104px 0}
+.calc .w{display:grid;grid-template-columns:1fr 560px;gap:72px;align-items:center}
+.calc p.l{font-size:20px;margin:20px 0 34px;max-width:30em}
+.fr{display:grid;gap:22px}
+.fr label{display:block;font-weight:500;font-size:16px;margin-bottom:8px;color:#57534a}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg span{height:54px;padding:0 20px;display:grid;place-items:center;border-radius:6px;background:var(--g);font-weight:500}
+.seg .on{background:var(--k);color:var(--y)}
+.stp{display:inline-flex;align-items:center;background:var(--g);border-radius:6px;height:54px}
+.stp b{width:54px;text-align:center;font:700 26px var(--c)}
+.stp i{font-style:normal;width:54px;text-align:center;font-size:26px}
+.two{display:flex;gap:34px;flex-wrap:wrap}
+.tick{background:var(--y);border-radius:16px;position:relative;filter:drop-shadow(0 26px 34px rgb(90 66 0/.28))}
+.tick .a{padding:30px 34px 28px;border-bottom:3px dashed rgb(20 19 17/.45);position:relative}
+.tick .a::before,.tick .a::after{content:"";position:absolute;bottom:-17px;width:32px;height:32px;border-radius:50%;background:#fff}
+.tick .a::before{left:-16px}.tick .a::after{right:-16px}
+.rt{display:flex;align-items:center;justify-content:space-between;font:900 104px/.8 var(--x)}
+.rt svg{width:120px}
+.rt small{display:block;font:500 17px var(--t);margin-top:14px}
+.tick .b{padding:26px 34px 32px}
+.ln{display:flex;justify-content:space-between;padding:9px 0;font-size:18px}
+.ln b{font-weight:600;white-space:nowrap;margin-left:12px;font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:16px;border-top:3px solid var(--k);font:700 22px var(--c)}
+.sum b{font:900 72px/.9 var(--x);white-space:nowrap}
+.bar{height:56px;margin-top:20px;background:repeating-linear-gradient(90deg,var(--k) 0 3px,transparent 3px 6px,var(--k) 6px 7px,transparent 7px 12px,var(--k) 12px 17px,transparent 17px 20px,var(--k) 20px 22px,transparent 22px 29px)}
+/* directions */
+.dir{background:var(--g);padding:100px 0}
+.dir .hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.d{background:#fff;border-radius:10px;padding:26px 28px 24px;display:grid;gap:18px}
+.d .c{display:flex;justify-content:space-between;align-items:start}
+.d .c b{font:900 112px/.74 var(--x);letter-spacing:.01em}
+.d .c svg{width:54px;height:54px}
+.d h3{font-size:27px}
+.d p{color:#6a665c;font-size:17px;margin-top:4px}
+.d .f{display:flex;justify-content:space-between;border-top:2px solid var(--g);padding-top:16px;font:600 20px var(--c)}
+.d.on{background:var(--y)}.d.on .f{border-color:rgb(20 19 17/.25)}.d.on p{color:var(--k)}
+.d.bk{background:var(--k);color:#fff}.d.bk b{color:var(--y)}.d.bk p{color:#b9b4a6}.d.bk .f{border-color:#3a3833}
+/* docs */
+.docs{padding:104px 0}
+.docs .w{display:grid;grid-template-columns:420px 1fr;gap:72px}
+.docs .tabs{display:grid;gap:8px;margin-top:32px}
+.docs .tabs span{height:62px;border-radius:6px;background:var(--g);display:flex;align-items:center;padding:0 22px;font-weight:500}
+.docs .tabs .on{background:var(--k);color:var(--y)}
+.docs .tabs .on::after{content:"→";margin-left:auto;font-size:24px}
+.ck{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+.ck li{list-style:none;display:flex;gap:16px;padding:20px 0;border-top:2px solid var(--g);align-items:flex-start}
+.ck li b{font-weight:600;display:block}
+.ck li small{font-size:15.5px;color:#6a665c}
+.ck i{width:32px;height:32px;border-radius:5px;background:var(--ok);flex:none;display:grid;place-items:center}
+.ck i svg{width:20px}
+.ck .no i{background:none;box-shadow:inset 0 0 0 2.5px var(--k)}
+.ck ul{padding:0}
+.note{background:var(--y);border-radius:10px;padding:22px 26px;display:flex;gap:20px;align-items:center;margin-top:26px;font-size:19px}
+/* refusal */
+.ref{background:var(--k);color:#fff;padding:92px 0}
+.ref .w{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.ref h2{font-size:112px;color:var(--y)}
+.ref p{font-size:20px;color:#d5d1c5;margin:22px 0 30px;max-width:29em}
+.ref .btn{background:var(--y);color:var(--k)}
+.stamp{justify-self:center;position:relative;width:430px;height:360px}
+.stamp svg{width:100%}
+/* faq */
+.faq{padding:100px 0}
+.faq .w{display:grid;grid-template-columns:420px 1fr;gap:72px}
+.q{border-top:3px solid var(--k);padding:22px 0}
+.q h3{font-size:28px;display:flex;justify-content:space-between;gap:20px}
+.q h3::after{content:"+";font:500 36px/1 var(--t)}
+.q.on h3::after{content:"–"}
+.q p{margin-top:12px;color:#4d4a42;max-width:38em}
+/* contact */
+.con{background:var(--y);padding:100px 0 0}
+.con .w{display:grid;grid-template-columns:1fr 600px;gap:64px}
+.con h2{font-size:132px}
+.con ul{padding:0;list-style:none;display:grid;gap:18px;margin:34px 0 0}
+.con li{display:flex;gap:18px;align-items:center;font-size:20px}
+.form{background:#fff;border-radius:14px;padding:36px;display:grid;gap:16px;align-self:start;margin-bottom:-60px;box-shadow:0 34px 50px -22px rgb(80 60 0/.5);position:relative}
+.form h3{font-size:34px}
+.in{height:62px;border-radius:6px;background:var(--g);padding:0 20px;display:flex;align-items:center;color:#77736a}
+.form .btn{width:100%;justify-content:center;background:var(--k);color:var(--y)}
+.form small{font-size:14.5px;color:#77736a}
+footer{background:var(--k);color:#aaa698;padding:110px 0 40px}
+footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer .logo{color:#fff}footer .logo .pic{background:var(--y);color:var(--k)}
+footer b{color:#fff;display:block;margin-bottom:12px;font-weight:600}
+footer p{margin:6px 0}
+@media(max-width:760px){
+body{font-size:16px}.w{width:calc(100% - 36px)}h2{font-size:56px}
+.strip .r,.nav nav,.nav .btn,.strip .hide{display:none}.strip .w{justify-content:space-between}
+.nav .w{height:68px}.logo{font-size:36px}.logo .pic{width:40px;height:40px}.logo .pic svg{width:26px;height:26px}.nav .w::after{content:"";margin-left:auto;width:30px;height:16px;border-block:3px solid var(--k)}
+.hero{padding:22px 0 44px}.hero .w,.calc .w,.docs .w,.ref .w,.faq .w,.con .w{grid-template-columns:1fr;gap:34px}
+h1{font-size:104px}.hero p{font-size:18px;margin:18px 0 22px}.btn{width:100%;justify-content:center}
+.board{padding:14px 12px}.row{grid-template-columns:64px 1fr;gap:8px 8px;margin-bottom:14px}.row.th{display:none}.row .days{display:none}.row .st{grid-column:1/-1;font-size:16px}.fl i{width:16.5px;height:36px;font-size:28px;line-height:36px}.fl.code i{width:20px}
+.board .hd span{display:none}
+.gates{padding:60px 0}.gates .hd{display:block;margin-bottom:30px}.gates .hd p{margin-top:16px}.gl{grid-template-columns:1fr;gap:26px}.gl::before{left:36px;right:auto;top:0;bottom:0;width:6px;height:auto}.gt{display:grid;grid-template-columns:78px 1fr;column-gap:18px}.gt .n{width:78px;height:78px;font-size:54px;line-height:78px;grid-row:span 3;box-shadow:0 0 0 7px var(--k)}.gt h3{margin:4px 0 4px;font-size:25px}.gt p{font-size:16px}.gt small{margin-top:4px}
+.calc,.dir,.docs,.faq{padding:64px 0}.seg span{height:48px;padding:0 15px}.rt{font-size:78px}.rt svg{width:74px}.sum b{font-size:50px}.sum{font-size:18px}.tick .a,.tick .b{padding-inline:24px}
+.dir .hd{display:block}.dir .hd .btn{margin-top:18px}.dg{grid-template-columns:1fr}.d .c b{font-size:92px}
+.ck{grid-template-columns:1fr}.ref{padding:64px 0}.ref h2{font-size:72px}.stamp{width:290px;height:250px}
+.con{padding-top:64px}.con h2{font-size:84px}.form{padding:24px}footer .w{grid-template-columns:1fr 1fr}footer .logo{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="strip"><div class="w"><span><b>Сегодня открыто</b> до 19:00</span><span class="hide">Алматы, пр. Абая, 3 этаж</span><span class="r"><span>Қаз</span><b>Рус</b><span>Eng</span><span>+7 700 000 00 00</span></span></div></div>
+<header class="nav"><div class="w"><a class="logo"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 19 19 5M8 5h11v11"/></svg></span>ШЕКАРА</a><nav><a>Направления</a><a>Как оформляем</a><a>Цены</a><a>Документы</a><a>Контакты</a></nav><a class="btn">Проверить шансы</a></div></header>
+
+<section class="hero"><div class="w">
+ <div><h1>Виза без лишних визитов</h1><p>Заполняем анкету, собираем документы и записываем на подачу. Вы приходите один раз, на биометрию.</p><div class="cta"><a class="btn">Рассчитать стоимость <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn btn--o">WhatsApp</a></div></div>
+ <div class="board"><div class="hd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m2 14 2-.6 3 1.6 4.6-1.4L6.5 5.8 8.6 5l7.6 6.4 4.2-1.3c1-.3 1.9.2 2.1 1 .3.8-.3 1.6-1.2 1.9L6.4 17.7c-.6.2-1.2 0-1.6-.4z"/><path d="M3 20h18v1.8H3z"/></svg>Вылет за визой <span>обновлено 12:40</span></div>
+ <div class="row th"><span>Код</span><span>Страна</span><span>Дней</span><span>Запись и цена</span></div>
+ <div id="rows"></div></div>
+</div></section>
+
+<section class="gates"><div class="w"><div class="hd"><h2>Пять гейтов<br>до паспорта с визой</h2><p>На каждом шаге видно, что делаем мы и что нужно от вас. Статус приходит в WhatsApp.</p></div>
+<div class="gl">
+<div class="gt"><div class="n">A1</div><h3>Анкета</h3><p>Отвечаете на вопросы в чате, мы заполняем форму консульства</p><small>15 минут</small></div>
+<div class="gt"><div class="n">A2</div><h3>Документы</h3><p>Присылаете фото, проверяем и переводим</p><small>2 дня</small></div>
+<div class="gt"><div class="n">A3</div><h3>Запись</h3><p>Ловим ближайшее окно в визовый центр</p><small>1–10 дней</small></div>
+<div class="gt"><div class="n">A4</div><h3>Подача</h3><p>Приходите на биометрию с готовой папкой</p><small>40 минут</small></div>
+<div class="gt"><div class="n">A5</div><h3>Паспорт</h3><p>Следим за статусом и забираем паспорт</p><small>от 10 дней</small></div>
+</div></div></section>
+
+<section class="calc"><div class="w"><div><h2>Посчитайте<br>до звонка</h2><p class="l">Цена складывается из консульского сбора, сервисного сбора и нашей работы. Скрытых строк нет.</p>
+<div class="fr"><div><label>Куда летите</label><div class="seg"><span>Франция</span><span class="on">Италия</span><span>США</span><span>Великобритания</span><span>Япония</span><span>Ещё 14</span></div></div>
+<div class="two"><div><label>Взрослых</label><div class="stp"><i>–</i><b>2</b><i>+</i></div></div><div><label>Детей до 12 лет</label><div class="stp"><i>–</i><b>1</b><i>+</i></div></div></div>
+<div><label>Срочность</label><div class="seg"><span class="on">Обычная</span><span>Срочная запись</span></div></div></div></div>
+<div class="tick"><div class="a"><div class="rt"><div>ALA<small>Алматы</small></div><svg viewBox="0 0 120 40" fill="none" stroke="#141311" stroke-width="4"><path d="M4 30C34 2 86 2 112 26" stroke-dasharray="8 7"/><path d="m100 25 13 2 2-13"/></svg><div>ROM<small>Италия, Шенген</small></div></div></div>
+<div class="b"><div class="ln"><span>Консульский сбор, 2 × 90 € + 45 €</span><b>126 000 ₸</b></div><div class="ln"><span>Сервисный сбор центра</span><b>48 000 ₸</b></div><div class="ln"><span>Страховка на 14 дней</span><b>21 000 ₸</b></div><div class="ln"><span>Наша работа, семейный тариф</span><b>170 000 ₸</b></div><div class="sum"><span>Итого за троих</span><b>365 000 ₸</b></div><div class="bar"></div></div></div>
+</div></section>
+
+<section class="dir"><div class="w"><div class="hd"><h2>Направления</h2><a class="btn btn--o">Все 19 стран</a></div><div class="dg" id="dg"></div></div></section>
+
+<section class="docs"><div class="w"><div><h2>Что взять<br>с собой</h2><div class="tabs"><span class="on">Работаю по найму</span><span>Свой бизнес или ИП</span><span>Студент</span><span>Пенсионер</span><span>Ребёнок до 18</span></div></div>
+<div><div class="ck"><ul>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m4 12 6 6L20 6"/></svg></i><span><b>Загранпаспорт</b><small>действует ещё 6 месяцев</small></span></li>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m4 12 6 6L20 6"/></svg></i><span><b>Фото 35 × 45 мм</b><small>сделаем у нас бесплатно</small></span></li>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m4 12 6 6L20 6"/></svg></i><span><b>Справка с работы</b><small>должность, оклад, отпуск</small></span></li>
+<li class="no"><i></i><span><b>Выписка со счёта</b><small>за последние 3 месяца</small></span></li></ul><ul>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m4 12 6 6L20 6"/></svg></i><span><b>Бронь отеля</b><small>готовим мы</small></span></li>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m4 12 6 6L20 6"/></svg></i><span><b>Бронь билетов</b><small>готовим мы</small></span></li>
+<li class="no"><i></i><span><b>Прошлые визы</b><small>копии страниц, если были</small></span></li>
+<li class="no"><i></i><span><b>Справка о пенсионных отчислениях</b><small>из eGov за 12 месяцев</small></span></li></ul></div>
+<div class="note"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></span><span>Сфотографируйте документы на телефон и пришлите в чат. Проверим за один рабочий день.</span></div></div></div></section>
+
+<section class="ref"><div class="w"><div><h2>Был отказ?</h2><p>Разберём письмо консульства, найдём слабое место в документах и честно скажем, стоит ли подаваться снова и когда.</p><a class="btn">Прислать отказ на разбор</a></div>
+<div class="stamp"><svg viewBox="0 0 430 360" fill="none"><g transform="rotate(-11 215 180)" stroke="#ffc800" stroke-width="7"><rect x="46" y="74" width="338" height="206" rx="16"/><rect x="62" y="90" width="306" height="174" rx="9" stroke-width="3"/><text x="215" y="168" text-anchor="middle" font-family="Sofia Sans Extra Condensed" font-weight="900" font-size="84" fill="#ffc800" stroke="none">ОДОБРЕНО</text><text x="215" y="214" text-anchor="middle" font-family="Sofia Sans Condensed" font-weight="600" font-size="28" fill="#ffc800" stroke="none">C · MULTI · 180 DAYS</text><path d="M96 238h238" stroke-width="3" stroke-dasharray="4 8"/></g></svg></div></div></section>
+
+<section class="faq"><div class="w"><h2>Частые<br>вопросы</h2><div>
+<div class="q on"><h3>Можно ли подать без личного визита?</h3><p>Если отпечатки сданы за последние 59 месяцев, для Шенгена часто хватает доверенности. Проверим по паспорту.</p></div>
+<div class="q"><h3>Когда лучше подаваться к летнему отпуску?</h3></div>
+<div class="q"><h3>Что будет, если дадут отказ?</h3></div>
+<div class="q"><h3>Оформляете ли вы визы детям?</h3></div></div></div></section>
+
+<section class="con"><div class="w"><div><h2>Подойдите<br>к стойке</h2><ul><li><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 21s7-6.4 7-11a7 7 0 0 0-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Алматы, пр. Абая, 3 этаж</li><li><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>Пн–Пт 10:00–19:00, Сб до 15:00</li><li><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 3h4l2 5-2.6 1.6a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>+7 700 000 00 00</li></ul></div>
+<div class="form"><h3>Перезвоним за 15 минут</h3><div class="in">Имя</div><div class="in">Телефон</div><div class="in">Страна и дата поездки</div><a class="btn">Жду звонка</a><small>Отправляя форму, вы соглашаетесь на обработку данных</small></div></div></section>
+<footer><div class="w"><div class="logo"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 19 19 5M8 5h11v11"/></svg></span>ШЕКАРА</div><div><b>Визы</b><p>Шенген</p><p>США</p><p>Великобритания</p><p>Япония</p></div><div><b>Центр</b><p>Как оформляем</p><p>Цены</p><p>Вопросы</p></div><div><b>Связь</b><p>WhatsApp</p><p>Instagram</p><p>2ГИС</p></div></div></footer>
+<script>
+const rows=[['FRA','ФРАНЦИЯ','15','85 000','Запись открыта',''],['ITA','ИТАЛИЯ','15','85 000','Запись открыта',''],['USA','США B1/B2','30','150 000','Мало окон','s2'],['GBR','БРИТАНИЯ','21','120 000','Запись открыта',''],['JPN','ЯПОНИЯ','07','60 000','Запись открыта',''],['DEU','ГЕРМАНИЯ','20','85 000','Нет окон до июля','s3'],['CAN','КАНАДА','45','130 000','Запись открыта','']];
+const fl=(s,n,c)=>{s=s.padEnd(n,' ');return `<span class="fl ${c||''}">${[...s].map(ch=>`<i>${ch===' '?'&nbsp;':ch}</i>`).join('')}</span>`};
+document.getElementById('rows').innerHTML=rows.map(r=>`<div class="row">${fl(r[0],3,'code')}${fl(r[1],9)}${fl(r[2],2,'days')}<span class="st ${r[5]}">${r[4]}<em>${r[3]} ₸</em></span></div>`).join('');
+const P=[['PAR','Франция','Шенген, туризм до 90 дней','15 дней','85 000 ₸','on','M8 50 27 8l19 42M15 36h24M27 8V2M20 24h14'],['NYC','США','B1/B2 на 10 лет','от 30 дней','150 000 ₸','','M10 52V22h8V12h6V4h6v8h6v10h8v30M18 30h4m-4 8h4m10-8h4m-4 8h4'],['LON','Великобритания','Туризм, 6 месяцев','21 день','120 000 ₸','bk','M20 52V18h14v34M20 18l7-14 7 14M24 28h6v6h-6zM10 52h34'],['TYO','Япония','Туризм, многократная','7 дней','60 000 ₸','','M6 14c14 5 28 5 42 0M10 24h34M16 16v36m22-36v36M27 19v5'],['ROM','Италия','Шенген, семья','15 дней','85 000 ₸','','M6 52V24c0-12 9-18 21-18s21 6 21 18v28M6 30h42M14 52V40a4 4 0 0 1 8 0v12m10 0V40a4 4 0 0 1 8 0v12'],['YTO','Канада','Visitor visa','45 дней','130 000 ₸','on','M27 4l4 9 7-4-2 11 10-3-3 8 6 3-12 9 1 5-10-2v12h-2V40l-10 2 1-5-12-9 6-3-3-8 10 3-2-11 7 4z']];
+document.getElementById('dg').innerHTML=P.map(p=>`<div class="d ${p[5]}"><div class="c"><b>${p[0]}</b><svg viewBox="0 0 54 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="${p[6]}"/></svg></div><div><h3>${p[1]}</h3><p>${p[2]}</p></div><div class="f"><span>${p[3]}</span><span>${p[4]}</span></div></div>`).join('');
+</script>
+</body>
+</html>

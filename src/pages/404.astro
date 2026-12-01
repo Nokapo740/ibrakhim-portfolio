@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { UI } from '../content/site';
+import { url } from '../content/i18n';
+---
+
+<Base lang="ru" path="/" title={UI.notFound.title.ru} description={UI.notFound.d.ru}>
+  <section data-scene="base" id="top" class="wrap" style="padding-block:18vh">
+    <h1 class="h2">{UI.notFound.title.ru}</h1>
+    <p class="lead" style="margin:24px 0 32px">{UI.notFound.d.ru}</p>
+    <a class="btn" href={url('/', 'ru')}>{UI.nav.home.ru}</a>
+  </section>
+</Base>

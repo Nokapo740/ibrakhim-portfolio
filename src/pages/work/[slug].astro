@@ -1,0 +1,7 @@
+---
+import CasePage from '../../components/CasePage.astro';
+import { PROJECTS, type Slug } from '../../content/projects';
+export const getStaticPaths = () => PROJECTS.map((p) => ({ params: { slug: p.slug } }));
+---
+
+<CasePage slug={Astro.params.slug as Slug} lang="ru" />

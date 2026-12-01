@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полдень — клининг для офисов (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#15181a;--g:#eef1f2;--g2:#6b7378;--y:#ffd02e;--t:'Jost',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:400 20px/1.5 var(--t);color:var(--k);background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{width:min(1312px,100% - 48px);margin-inline:auto}
+h1,h2{font-weight:400;line-height:.96;letter-spacing:-.04em}
+h2{font-size:80px}
+h3{font:500 25px/1.2 var(--t);letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:64px;padding:0 34px;background:var(--k);color:#fff;font-weight:500}
+.btn--y{background:var(--y);color:var(--k)}
+/* hero */
+.hd{display:flex;align-items:center;height:92px;gap:40px}
+.logo{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:500;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--y)}
+.hd nav{display:flex;gap:32px;margin-left:auto}
+.hd b{font-weight:500}
+h1{font-size:158px;padding:34px 0 46px;margin-left:-8px}
+.hero{position:relative}
+.hero img.rm{display:block;width:100%;height:760px;object-fit:cover;object-position:50% 62%}
+.crd{position:absolute;right:0;bottom:-64px;width:560px;background:var(--y);padding:44px 48px 46px}
+.crd p{font-size:22px;line-height:1.36;margin-bottom:28px}
+/* clock */
+.clk{padding:190px 0 120px}
+.clk .w{display:grid;grid-template-columns:560px 1fr;gap:100px;align-items:center}
+.clk li{list-style:none;display:grid;grid-template-columns:150px 1fr;gap:24px;padding:24px 0;border-top:1px solid #cfd6d9}
+.clk ul{padding:0;margin-top:44px}
+.clk li b{font:400 34px/1.1 var(--t);letter-spacing:-.03em}
+.clk li p{color:var(--g2);font-size:18px;margin-top:4px}
+/* objects */
+.ob{background:var(--k);color:#fff;padding:120px 0}
+.ob .r{display:grid;grid-template-columns:1fr 420px 220px;gap:30px;align-items:baseline;border-top:1px solid #3a4044;padding:26px 0}
+.ob .r:last-child{border-bottom:1px solid #3a4044}
+.ob .r b{font:300 84px/1 var(--t);letter-spacing:-.045em}
+.ob .r p{color:#a9b2b6}
+.ob .r span{text-align:right;font-size:22px}
+.ob .r.on b{color:var(--y);font-weight:400}
+.ob h2{margin-bottom:60px}
+/* before after */
+.ba{padding:130px 0}
+.ba .tp{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:40px}
+.ba .tp p{max-width:22em;color:var(--g2)}
+.sl{position:relative;height:640px;overflow:hidden}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 50%}
+.sl .d{position:absolute;inset:0 50% 0 0;overflow:hidden}
+.sl .d img{width:200%;max-width:none;filter:sepia(.55) saturate(.6) brightness(.66) contrast(.86) blur(1.6px)}
+.sl .d::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgb(90 70 40/.5),transparent 34%),radial-gradient(circle at 66% 76%,rgb(80 60 30/.45),transparent 30%),radial-gradient(circle at 84% 20%,rgb(100 80 50/.35),transparent 26%),repeating-radial-gradient(circle at 30% 60%,rgb(255 255 255/.05) 0 2px,transparent 2px 9px)}
+.sl .h{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff}
+.sl .h::after{content:"‹ ›";position:absolute;left:50%;top:50%;width:84px;height:84px;border-radius:50%;background:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;font:400 38px/1 var(--t);color:var(--k);letter-spacing:4px}
+.sl em{position:absolute;bottom:28px;font-style:normal;background:#fff;padding:8px 18px;font-size:18px}
+/* checklist */
+.ck{background:var(--g);padding:124px 0}
+table{width:100%;border-collapse:collapse;margin-top:54px}
+th{font-weight:500;text-align:left;font-size:20px;padding:0 24px 18px}
+td{padding:26px 24px;border-top:1px solid #c5cdd1;vertical-align:top;width:27%}
+td:first-child,th:first-child{padding-left:0;width:19%;font-size:27px;letter-spacing:-.02em;line-height:1.1}
+td:nth-child(2),th:nth-child(2){background:#fff}
+th:nth-child(2){padding-top:26px}
+/* price */
+.pr{padding:130px 0}
+.pr .w{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:end}
+.rng{margin-top:54px}
+.rng div{display:flex;justify-content:space-between;margin-bottom:20px}
+.rng div b{font:400 40px/1 var(--t);letter-spacing:-.03em}
+.rng i{display:block;height:4px;background:#d4dadd;position:relative}
+.rng i::before{content:"";position:absolute;inset:0 62% 0 0;background:var(--k)}
+.rng i::after{content:"";position:absolute;left:38%;top:50%;width:46px;height:46px;border-radius:50%;background:var(--y);transform:translate(-50%,-50%)}
+.seg{display:flex;gap:8px;margin-top:52px}
+.seg span{flex:1;height:62px;display:grid;place-items:center;background:var(--g)}
+.seg .on{background:var(--k);color:#fff}
+.sum{border-left:1px solid #cfd6d9;padding-left:60px}
+.sum strong{display:block;font:300 150px/.86 var(--t);letter-spacing:-.06em;margin:14px 0 24px;white-space:nowrap}
+.sum p{color:var(--g2);margin-bottom:30px}
+/* control */
+.cn{background:var(--k);color:#fff;padding:124px 0}
+.cn .w{display:grid;grid-template-columns:1fr 600px;gap:90px;align-items:center}
+.cn p{color:#b5bec2;max-width:25em;margin:26px 0 0}
+.rp{display:grid;gap:10px}
+.rp div{display:grid;grid-template-columns:104px 1fr auto;gap:22px;align-items:center;background:#23282b;padding:16px 24px 16px 16px}
+.rp div>i{height:78px;background:var(--bg);display:block}
+.rp small{display:block;color:#98a2a7;font-size:16px}
+.rp svg{width:30px;color:var(--y)}
+/* docs */
+.dc{padding:124px 0}
+.dc .g{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:56px}
+.dc .g div{border-top:3px solid var(--y);padding-top:22px}
+.dc .g p{color:var(--g2);font-size:18px;margin-top:8px}
+/* end */
+.end{position:relative;background:var(--g);overflow:hidden;padding:150px 0 160px}
+.end::before{content:"";position:absolute;right:-60px;bottom:-240px;width:760px;height:760px;border-radius:50%;background:var(--y)}
+.end h2{font-size:128px;max-width:7em;position:relative}
+.end .btn{margin-top:46px;position:relative}
+footer{background:var(--k);color:#9aa4a9;padding:54px 0;font-size:18px}
+footer .w{display:flex;gap:60px;align-items:center;flex-wrap:wrap}footer .logo{color:#fff;margin-right:auto}
+@media(max-width:760px){
+body{font-size:17px}.w{width:calc(100% - 36px)}h2{font-size:44px}.hd{height:70px}.hd nav,.hd b{display:none}.hd::after{content:"";margin-left:auto;width:30px;height:12px;border-block:2px solid var(--k)}.logo{font-size:26px}
+h1{font-size:68px;padding:18px 0 28px;margin-left:-3px}.hero img.rm{height:400px;object-position:34% 60%}.crd{position:static;width:auto;padding:28px 24px}.crd p{font-size:18px}.btn{width:100%}
+.clk{padding:72px 0}.clk .w,.pr .w,.cn .w{grid-template-columns:minmax(0,1fr);gap:40px}.clk svg{width:100%;height:auto}.clk li{grid-template-columns:104px 1fr;gap:14px}.clk li b{font-size:23px}
+.ob,.ba,.ck,.pr,.cn,.dc{padding:72px 0}.ob h2{margin-bottom:34px}.ob .r{grid-template-columns:1fr;gap:4px;padding:18px 0}.ob .r b{font-size:46px}.ob .r span{text-align:left;font-size:18px}
+.ba .tp{display:block;margin-bottom:28px}.ba .tp p{margin-top:16px}.sl{height:380px;margin-inline:-18px}.sl .h::after{width:62px;height:62px;font-size:28px}.sl em{bottom:14px;font-size:15px}
+table,tbody,tr,td{display:block;width:auto!important}thead{display:none}tr{border-top:1px solid #c5cdd1;padding:16px 0}td{border:0;padding:4px 0;background:none!important}td:first-child{font-size:25px;margin-bottom:6px}
+.rng div b{font-size:30px}.seg{margin-top:38px}.seg span{height:54px;font-size:15px}.sum{border:0;padding:0}.sum strong{font-size:88px}
+.rp div{grid-template-columns:70px 1fr auto;gap:14px;padding:10px 14px 10px 10px}.rp div>i{height:60px}.dc .g{grid-template-columns:1fr;gap:24px;margin-top:34px}
+.end{padding:84px 0 240px}.end h2{font-size:58px}.end::before{width:420px;height:420px;bottom:-190px}
+}
+</style>
+</head>
+<body>
+<section class="hero"><div class="w"><header class="hd"><a class="logo"><i></i>Полдень</a><nav><a>Объекты</a><a>Регламент</a><a>Стоимость</a><a>Контроль</a><a>Документы</a></nav><b>+7 700 000 00 00</b></header>
+<h1>Офис, в который<br>входит свет</h1></div>
+<img class="rm" src="room.webp" alt="">
+<div class="crd"><p>Моем окна и полы так, что утром в комнате светлее. Договор, тарифы за метр, фотоотчёт после каждой смены.</p><a class="btn">Рассчитать по площади</a></div></section>
+
+<section class="clk"><div class="w">
+<svg viewBox="0 0 560 560" width="560" height="560" fill="none"><circle cx="280" cy="280" r="226" stroke="#e3e8ea" stroke-width="54"/><path id="n" d="" stroke="#15181a" stroke-width="54"/><path id="m" d="" stroke="#ffd02e" stroke-width="54"/><path id="d" d="" stroke="#a9b7bd" stroke-width="54"/><g font-family="Jost" font-size="22" fill="#6b7378" text-anchor="middle"><text x="280" y="126">0</text><text x="440" y="288">6</text><text x="280" y="450">12</text><text x="120" y="288">18</text></g><circle cx="280" cy="280" r="96" fill="#ffd02e"/><text x="280" y="292" text-anchor="middle" font-family="Jost" font-size="36" fill="#15181a" letter-spacing="-1">24 часа</text></svg>
+<div><h2>Убираем, пока вас нет</h2><ul><li><b>22–06</b><div><h3>Ночная уборка</h3><p>Полы, кухня, санузлы, мусор, переговорные</p></div></li><li><b>07–09</b><div><h3>Утренняя проверка</h3><p>Вода, кофе-пойнт, зеркала, вход</p></div></li><li><b>12–14</b><div><h3>Дневная поддержка</h3><p>Быстрый обход в обед, без пылесоса и шума</p></div></li></ul></div></div></section>
+
+<section class="ob"><div class="w"><h2>Где работаем</h2>
+<div class="r on"><b>Офисы</b><p>от 60 до 8 000 м², опенспейсы и кабинеты</p><span>от 420 ₸ за м²</span></div>
+<div class="r"><b>Рестораны</b><p>зал, кухня, вытяжка, ночная мойка</p><span>от 650 ₸ за м²</span></div>
+<div class="r"><b>Клиники</b><p>дезинфекция по СанПиН, отдельный инвентарь</p><span>от 780 ₸ за м²</span></div>
+<div class="r"><b>Магазины</b><p>витрины, вход, примерочные, склад</p><span>от 480 ₸ за м²</span></div>
+<div class="r"><b>После ремонта</b><p>пыль, краска, клей, окна с альпинистами</p><span>от 900 ₸ за м²</span></div></div></section>
+
+<section class="ba"><div class="w"><div class="tp"><h2>До и после</h2><p>Потяните ползунок. Одно и то же окно в бизнес-центре до мойки и через сорок минут.</p></div></div><div class="w"><div class="sl"><img src="room.webp" alt=""><div class="d"><img src="room.webp" alt=""></div><div class="h"></div><em style="left:28px">До</em><em style="right:28px">После</em></div></div></section>
+
+<section class="ck"><div class="w"><h2>Регламент</h2><table><thead><tr><th></th><th>Каждый день</th><th>Раз в неделю</th><th>Раз в месяц</th></tr></thead><tbody>
+<tr><td>Рабочие места</td><td>столы, корзины, полы вокруг</td><td>мониторы, розетки, ножки столов</td><td>химчистка кресел</td></tr>
+<tr><td>Переговорные</td><td>стол, доска, стёкла дверей</td><td>мягкая мебель</td><td>светильники и вентиляция</td></tr>
+<tr><td>Кухня</td><td>мойка, техника, столы</td><td>холодильник внутри</td><td>вытяжка и фильтры</td></tr>
+<tr><td>Санузлы</td><td>дезинфекция, бумага, зеркала</td><td>швы и стены</td><td>удаление налёта</td></tr>
+<tr><td>Окна</td><td>следы рук</td><td>подоконники</td><td>мойка с двух сторон</td></tr></tbody></table></div></section>
+
+<section class="pr"><div class="w"><div><h2>Стоимость</h2><div class="rng"><div><span>Площадь</span><b>320 м²</b></div><i></i></div><div class="seg"><span>3 раза в неделю</span><span class="on">Будни</span><span>Каждый день</span></div></div><div class="sum"><span>В месяц, с материалами</span><strong>185 000 ₸</strong><p>Окна два раза в год уже внутри. Цена закрепляется в договоре на 12 месяцев.</p><a class="btn btn--y">Вызвать на замер</a></div></div></section>
+
+<section class="cn"><div class="w"><div><h2>Контроль без вашего участия</h2><p>После смены приходит фотоотчёт. Менеджер ставит оценку и закрывает замечания до девяти утра.</p></div><div class="rp">
+<div><i style="--bg:linear-gradient(135deg,#dfe7ea 40%,#fff 41% 60%,#cbd6da 61%)"></i><span>Опенспейс, 2 этаж<small>05:12, полы и столы</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4 12 6 6L20 6"/></svg></div>
+<div><i style="--bg:linear-gradient(90deg,#b8d4e4 48%,#23282b 48% 52%,#d9edf7 52%)"></i><span>Окна, южная сторона<small>05:40, 14 створок</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4 12 6 6L20 6"/></svg></div>
+<div><i style="--bg:radial-gradient(circle at 50% 46%,#fff 0 30%,#ffd02e 31% 44%,#e9eef0 45%)"></i><span>Кофе-пойнт<small>06:05, заменили фильтр</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4 12 6 6L20 6"/></svg></div>
+<div><i style="--bg:repeating-linear-gradient(0deg,#e4eaec 0 12px,#c9d3d7 12px 14px)"></i><span>Санузлы, 4 шт.<small>06:21, дезинфекция</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4 12 6 6L20 6"/></svg></div></div></div></section>
+
+<section class="dc"><div class="w"><h2>Для бухгалтерии</h2><div class="g"><div><h3>Договор</h3><p>с регламентом и штрафами за пропуск</p></div><div><h3>Закрывающие</h3><p>АВР и ЭСФ до пятого числа</p></div><div><h3>Страхование</h3><p>ответственность до 10 млн ₸</p></div><div><h3>Персонал</h3><p>в штате, с медкнижками</p></div></div></div></section>
+
+<section class="end"><div class="w"><h2>Завтра утром будет светлее</h2><a class="btn">Вызвать менеджера</a></div></section>
+<footer><div class="w"><a class="logo"><i></i>Полдень</a><span>Алматы и Астана</span><span>круглосуточно</span><span>+7 700 000 00 00</span></div></footer>
+<script>
+const P=(a,b)=>{const r=226,c=280,f=h=>[(c+r*Math.sin(h/12*Math.PI)).toFixed(1),(c-r*Math.cos(h/12*Math.PI)).toFixed(1)],[x,y]=f(a),[u,v]=f(b);return `M${x} ${y}A${r} ${r} 0 ${(b-a)>12?1:0} 1 ${u} ${v}`};
+n.setAttribute('d',P(-2,6));m.setAttribute('d',P(7,9));d.setAttribute('d',P(12,14));
+</script>
+</body>
+</html>

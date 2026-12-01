@@ -1,0 +1,157 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Arrow from '../Arrow.astro';
+import Facts from '../Facts.astro';
+import { UI } from '../../content/site';
+import { bySlug } from '../../content/projects';
+import { tx, url, type Lang } from '../../content/i18n';
+import quiz1 from '../../assets/qadam/m-quiz1.png';
+import quiz2 from '../../assets/qadam/m-quiz2.png';
+import match from '../../assets/qadam/m-match.png';
+import slots from '../../assets/qadam/m-spec2.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = bySlug('qadam');
+const ru = lang === 'ru';
+const href = url('/work/qadam', lang);
+const steps: [ImageMetadata, string, string][] = [
+  [quiz1, ru ? 'Возраст' : 'Age', ru ? 'Вопрос о возрасте ребёнка' : 'Question about the age of the child'],
+  [quiz2, ru ? 'Что беспокоит' : 'Concern', ru ? 'Вопрос о том, что беспокоит родителя' : 'Question about what worries the parent'],
+  [match, ru ? 'Кто подходит' : 'Match', ru ? 'Подходящий специалист и причины совпадения' : 'Matching specialist and the reasons'],
+  [slots, ru ? 'Время' : 'Time', ru ? 'Свободное время специалиста' : 'Free time slots of the specialist'],
+];
+---
+
+<section class="qd" data-scene="qadam" id="qadam">
+  <div class="wrap">
+    <div class="grid">
+      <div class="qd__text">
+        <h2 class="h2" style="view-transition-name:t-qadam">{p.title}</h2>
+        <p class="lead">{tx(p.summary, lang)}</p>
+        <div class="qd__cta">
+          <a class="btn" href={href}>{UI.chapter.open[lang]} <Arrow /></a>
+          {p.links.map((l) => <a class="link" href={l.href} target="_blank" rel="noopener">{tx(l.label, lang)} <Arrow out /></a>)}
+        </div>
+        <Facts project={p} lang={lang} />
+      </div>
+      <div class="qd__stage">
+        <div class="figure" data-figure="steps"></div>
+        <ol class="qd__stairs">
+          {
+            steps.map(([src, label, alt], i) => (
+              <li style={`--i:${i}`}>
+                <div class="phone">
+                  <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[260, 400, 600]} sizes="(max-width: 860px) 44vw, 190px" quality={80} alt={alt} />
+                </div>
+                <span>
+                  {i + 1}. {label}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .qd {
+    padding-block: clamp(96px, 15vh, 190px) clamp(80px, 12vh, 150px);
+    overflow: clip;
+  }
+  .qd__text {
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: clamp(22px, 2.4vw, 34px);
+    align-content: start;
+  }
+  .qd__text h2 {
+    font-size: clamp(4rem, 1rem + 9vw, 10rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+  }
+  .qd__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+  }
+  .qd__stage {
+    grid-column: 5 / -1;
+    position: relative;
+    padding-inline-start: 8%;
+    min-height: 760px;
+  }
+  .figure {
+    position: absolute;
+    --figure-line: #c2521f;
+    --figure-accent: #c2521f;
+    --figure-alpha: 0.95;
+    left: 0;
+    right: -9%;
+    bottom: 0;
+    height: 86%;
+  }
+  .qd__stairs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.5vw, 24px);
+    height: 100%;
+    align-items: end;
+    --rise: clamp(54px, 7.2vw, 118px);
+    padding-top: calc(var(--rise) * 1.2);
+  }
+  .qd__stairs li {
+    display: grid;
+    gap: 12px;
+    translate: 0 calc(var(--rise) * -1 * var(--i));
+  }
+  .qd__stairs span {
+    font-weight: 500;
+    font-size: var(--s-1);
+    justify-self: start;
+    background: var(--bg);
+    padding: 4px 10px 5px;
+    border-radius: 3px;
+  }
+  .phone {
+    transition: translate 0.5s var(--ease);
+  }
+  @media (hover: hover) {
+    .qd__stairs li:hover .phone {
+      translate: 0 -10px;
+    }
+  }
+  @media (max-width: 1080px) {
+    .qd__text,
+    .qd__stage {
+      grid-column: 1 / -1;
+    }
+    .qd__stage {
+      min-height: 0;
+      margin-top: 48px;
+      padding: 0;
+    }
+  }
+  @media (max-width: 720px) {
+    .qd__stairs {
+      grid-template-columns: 1fr 1fr;
+      gap: 26px 14px;
+      padding-top: 0;
+      --rise: 0px;
+    }
+    .qd__stairs li:nth-child(even) {
+      translate: 0 -34px;
+    }
+    .qd__stairs {
+      padding-top: 34px;
+    }
+  }
+</style>

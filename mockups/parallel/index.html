@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Параллель — подготовка к ЕНТ (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#2b3dff;--y:#ffd92e;--c:#ff6145;--m:#7fe3c0;--k:#14142b;--p:#f2f3ff;--u:'Unbounded',sans-serif;--t:'Onest',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:400 18px/1.5 var(--t);color:var(--k);background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{width:min(1280px,100% - 48px);margin-inline:auto}
+h1,h2{font-family:var(--u);font-weight:800;line-height:1.04;letter-spacing:-.035em}
+h2{font-size:58px}
+h3{font:700 22px/1.2 var(--t)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:0 32px;border-radius:18px;background:var(--y);color:var(--k);font:700 18px var(--t)}
+.btn--k{background:var(--k);color:#fff}.btn--o{background:none;box-shadow:inset 0 0 0 2px #fff;color:#fff}
+/* hero */
+.hero{background:var(--b) url(shapes.webp) 0 100%/auto 100% no-repeat;color:#fff;height:860px;position:relative}
+.hd{display:flex;align-items:center;height:96px;gap:34px}
+.logo{display:flex;align-items:center;gap:14px;font:800 25px var(--u);letter-spacing:-.03em}
+.logo svg{width:40px}
+.hd nav{display:flex;gap:28px;margin-left:auto;font-weight:500}
+.hd .btn{height:50px;border-radius:14px;padding:0 22px;font-size:16px}
+h1{font-size:57px;max-width:8.6em;margin-top:44px}
+.hero p{font-size:20px;max-width:18.4em;margin:24px 0 30px;line-height:1.45}
+.cta{display:grid;gap:12px;width:282px}
+/* planner */
+.plan{background:#fff linear-gradient(#e7e9ff 1.5px,transparent 1.5px) 0 0/36px 36px;background-image:linear-gradient(#e7e9ff 1.5px,transparent 1.5px),linear-gradient(90deg,#e7e9ff 1.5px,transparent 1.5px);background-size:36px 36px;padding:108px 0}
+.pb{display:grid;grid-template-columns:1fr 470px;gap:64px;align-items:center}
+.sl{margin-top:44px;background:#fff;border:3px solid var(--k);border-radius:28px;padding:40px 40px 34px}
+.trk{position:relative;height:30px;border-radius:15px;background:var(--p);margin:88px 0 16px;border:3px solid var(--k)}
+.trk i{position:absolute;inset:-3px auto -3px -3px;width:57%;border-radius:15px;background:var(--c);border:3px solid var(--k)}
+.trk b{position:absolute;inset:-3px auto -3px 56%;width:30%;background:repeating-linear-gradient(115deg,var(--y) 0 12px,#fff 12px 20px);border:3px solid var(--k)}
+.trk span{position:absolute;bottom:44px;transform:translateX(-50%);background:var(--k);color:#fff;font:700 20px var(--u);padding:12px 18px;border-radius:14px;white-space:nowrap}
+.trk span::after{content:"";position:absolute;left:50%;bottom:-9px;border:10px solid transparent;border-top-color:var(--k);border-bottom:0;transform:translateX(-50%)}
+.trk .g{background:var(--b)}.trk .g::after{border-top-color:var(--b)}
+.sc{display:flex;justify-content:space-between;font-size:15px;color:#60617d}
+.res{background:var(--b);color:#fff;border-radius:28px;padding:38px 40px}
+.res b{display:block;font:900 108px/.9 var(--u);letter-spacing:-.05em;color:var(--y)}
+.res p{font-size:21px;margin:14px 0 24px}
+.res ul{list-style:none;padding:0;display:grid;gap:10px;margin-bottom:28px}
+.res li{display:flex;justify-content:space-between;border-top:1.5px solid rgb(255 255 255/.28);padding-top:10px}
+/* subjects */
+.sub{padding:108px 0;background:var(--k);color:#fff}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+.s{border-radius:26px;padding:28px;height:286px;display:flex;flex-direction:column;justify-content:space-between;color:var(--k)}
+.s svg{width:100%;height:124px}
+.s small{font-size:15.5px;opacity:.8;display:block}
+.s1{background:var(--y)}.s2{background:var(--c)}.s3{background:var(--m)}.s4{background:#fff}.s5{background:#b9c0ff}.s6{background:var(--b);color:#fff}
+/* week */
+.wk{padding:112px 0;background:var(--p)}
+.tt{display:grid;grid-template-columns:90px repeat(6,1fr);gap:10px;margin-top:50px}
+.tt>b{font:600 17px var(--u);padding:8px 4px}
+.tt>i{font-style:normal;color:#60617d;font-size:15px;padding-top:12px}
+.tt>div{background:#fff;border-radius:18px;min-height:104px;padding:16px 18px;font-weight:600;line-height:1.25}
+.tt>div small{display:block;font-weight:400;color:#60617d;font-size:14.5px;margin-top:6px}
+.tt .y{background:var(--y)}.tt .c{background:var(--c)}.tt .m{background:var(--m)}.tt .b{background:var(--b);color:#fff}.tt .b small{color:#d6daff}.tt .y small,.tt .c small,.tt .m small{color:rgb(20 20 43/.72)}
+.tt .e{background:none;box-shadow:inset 0 0 0 2px #dcdff9}
+/* question */
+.qs{padding:112px 0}
+.qs .w{display:grid;grid-template-columns:1fr 620px;gap:80px;align-items:center}
+.qs p{font-size:20px;margin:24px 0 32px;max-width:26em}
+.card{background:#fff;border:3px solid var(--k);border-radius:30px;padding:36px;box-shadow:14px 14px 0 var(--y)}
+.card .t{display:flex;justify-content:space-between;color:#60617d;font-weight:500;margin-bottom:20px}
+.card strong{font:600 23px/1.35 var(--t)}
+.o{display:grid;gap:10px;margin-top:22px}
+.o span{height:62px;border-radius:16px;background:var(--p);display:flex;align-items:center;gap:16px;padding:0 16px;font-weight:500}
+.o i{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;font:700 16px var(--t);flex:none}
+.o .ok{background:var(--m)}.o .ok i{background:var(--k);color:#fff}
+.ex{margin-top:18px;background:var(--p);border-radius:16px;padding:18px 20px;font-size:16.5px}
+/* parents */
+.par{background:var(--y);padding:112px 0}
+.par .w{display:grid;grid-template-columns:520px 1fr;gap:90px;align-items:center}
+.ph{background:var(--k);border-radius:52px;padding:14px;width:390px;justify-self:center;box-shadow:0 40px 60px -24px rgb(90 70 0/.6)}
+.ph>div{background:#fff;border-radius:40px;padding:30px 24px 28px}
+.ph h3{font-size:24px}
+.pr{margin-top:18px}.pr div{display:flex;justify-content:space-between;font-weight:500;font-size:16px;margin:15px 0 7px}
+.pr i{display:block;height:14px;border-radius:7px;background:var(--p);overflow:hidden}.pr i::after{content:"";display:block;height:100%;width:var(--v);background:var(--cl);border-radius:7px}
+.msg{background:var(--p);border-radius:18px;padding:16px 18px;margin-top:22px;font-size:15.5px;line-height:1.42}
+.par ul{list-style:none;padding:0;margin-top:34px}
+.par li{border-top:3px solid var(--k);padding:20px 0;font-size:20px;font-weight:500}
+/* price */
+.prc{padding:112px 0;background:#fff}
+.pg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:50px}
+.pc{border-radius:30px;background:var(--p);padding:38px 36px 36px;display:flex;flex-direction:column;gap:18px}
+.pc b{font:800 46px/1 var(--u);letter-spacing:-.04em}
+.pc b small{font:500 17px var(--t);letter-spacing:0}
+.pc ul{list-style:none;padding:0;display:grid;gap:8px;margin-bottom:auto}
+.pc li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--b);margin-right:12px}
+.pc.on{background:var(--b);color:#fff;transform:translateY(-18px)}.pc.on li::before{background:var(--y)}
+.pc .btn{width:100%}.pc:not(.on) .btn{background:var(--k);color:#fff}
+/* end */
+.end{background:var(--c);padding:108px 0;position:relative;overflow:hidden}
+.end h2{font-size:86px;max-width:9em}
+.end .w{position:relative;z-index:1}.end .f{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;margin-top:46px;background:#fff;border-radius:26px;padding:14px}
+.end .f span{height:64px;border-radius:16px;background:var(--p);padding:0 22px;display:flex;align-items:center;color:#60617d}
+.end::after{content:"";position:absolute;right:-60px;top:-160px;width:420px;height:420px;border-radius:50%;border:74px solid var(--y)}
+footer{background:var(--k);color:#a9abc9;padding:60px 0}
+footer .w{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}footer .logo{color:#fff}footer b{color:#fff;display:block;margin-bottom:10px;font-weight:600}footer p{margin:5px 0}
+@media(max-width:760px){
+body{font-size:16px}.w{width:calc(100% - 36px)}h2{font-size:34px}.hd{height:72px}.hd nav,.hd .btn{display:none}.hd::after{content:"";margin-left:auto;width:30px;height:13px;border-block:3px solid #fff}.logo{font-size:20px}
+.hero{height:auto;padding-bottom:400px;background-size:780px auto;background-position:72% 100%}h1{font-size:41px;margin-top:22px}.hero p{font-size:17px;margin:18px 0 24px}.cta{width:auto}.hero p{max-width:none}.btn{width:100%}
+.plan,.sub,.wk,.qs,.par,.prc,.end{padding:68px 0}.pb,.qs .w,.par .w{grid-template-columns:minmax(0,1fr);gap:34px}.sl{padding:24px 22px;margin-top:28px}.trk span{font-size:11px;padding:8px 9px}.sc{font-size:13px}.res b{font-size:84px}
+.sg{grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}.s{height:206px;padding:18px;border-radius:20px}.s svg{height:76px}.s h3{font-size:18px}.s small{font-size:13.5px}
+.tt{grid-template-columns:44px repeat(3,minmax(0,1fr));gap:6px;margin-top:28px}.tt .x{display:none}.tt>div{padding:9px;min-height:92px;border-radius:12px;font-size:12px;overflow-wrap:anywhere}.tt>div small{font-size:12.5px}.tt>b{font-size:14px}.tt>i{font-size:13px}
+.card{padding:22px;box-shadow:8px 8px 0 var(--y)}.card strong{font-size:19px}.ph{width:100%;max-width:350px}.pg{grid-template-columns:1fr}.pc.on{transform:none}.pc b{font-size:36px}
+.end h2{font-size:42px}.end .f{grid-template-columns:1fr}.end::after{width:240px;height:240px;border-width:44px;top:-120px}footer .w{grid-template-columns:1fr 1fr}footer .logo{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<section class="hero"><div class="w">
+<header class="hd"><a class="logo"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M11 2h9L11 38H2zM29 2h9l-9 36h-9z"/></svg>Параллель</a><nav><a>Предметы</a><a>Расписание</a><a>Родителям</a><a>Цены</a></nav><a class="btn">Пробный ЕНТ</a></header>
+<h1>Набери на ЕНТ столько, сколько нужно на грант</h1><p>Считаем, каких баллов не хватает, и собираем план: предметы, часы, недели до экзамена.</p><div class="cta"><a class="btn">Пройти пробный тест</a><a class="btn btn--o">Посмотреть расписание</a></div></div></section>
+
+<section class="plan"><div class="w"><div class="pb"><div><h2>Сколько осталось до цели</h2>
+<div class="sl"><div class="trk"><i></i><b></b><span style="left:56%">сейчас 78</span><span class="g" style="left:86%">цель 120</span></div><div class="sc"><span>0</span><span>50, платное</span><span>70, национальный вуз</span><span>140</span></div></div></div>
+<div class="res"><b>24</b><p>недели, чтобы добрать 42 балла</p><ul><li><span>Математика</span><span>+16</span></li><li><span>Информатика</span><span>+14</span></li><li><span>Грамотность чтения</span><span>+12</span></li></ul><a class="btn" style="width:100%">Получить план на почту</a></div></div></div></section>
+
+<section class="sub"><div class="w"><h2>Предметы</h2><div class="sg">
+<div class="s s1"><svg viewBox="0 0 240 124" fill="none" stroke="#14142b" stroke-width="5" stroke-linecap="round"><path d="M14 112h214M36 8v112" stroke-width="3"/><path d="M50 14c30 112 92 112 122 0"/><path d="M60 98 224 34" stroke="#2b3dff"/></svg><div><h3>Математика</h3><small>14 групп, 3 уровня</small></div></div>
+<div class="s s2"><svg viewBox="0 0 240 124" fill="none" stroke="#14142b" stroke-width="5" stroke-linecap="round"><path d="M40 10h160"/><path d="M120 10 182 92"/><circle cx="190" cy="104" r="15" fill="#14142b"/><path d="M120 10v92" stroke-dasharray="3 12" stroke-width="3"/><path d="M60 92c40 26 84 26 118 10" stroke-width="3" stroke-dasharray="3 12"/></svg><div><h3>Физика</h3><small>6 групп, лаборатория</small></div></div>
+<div class="s s3"><svg viewBox="0 0 240 124" fill="none" stroke="#14142b" stroke-width="5"><path d="M120 24 64 62m56-38 56 38M64 62l-30 40m30-40 30 40m82-40-30 40m30-40 30 40" stroke-width="3.5"/><g fill="#fff"><circle cx="120" cy="22" r="15"/><circle cx="64" cy="62" r="13"/><circle cx="176" cy="62" r="13"/></g><g fill="#14142b"><circle cx="34" cy="104" r="10"/><circle cx="94" cy="104" r="10"/><circle cx="146" cy="104" r="10"/><circle cx="206" cy="104" r="10"/></g></svg><div><h3>Информатика</h3><small>8 групп, Python</small></div></div>
+<div class="s s4"><svg viewBox="0 0 240 124" fill="none" stroke="#14142b" stroke-width="5" stroke-linejoin="round"><path d="M78 18 120 -4l42 22v48l-42 22-42-22z" transform="translate(-34 20)" fill="#ffd92e"/><path d="M162 38l42 22v48l-42 22-42-22V60z" transform="translate(0 -22)" fill="#7fe3c0"/></svg><div><h3>Химия</h3><small>5 групп</small></div></div>
+<div class="s s5"><svg viewBox="0 0 240 124" fill="none" stroke="#14142b" stroke-width="5" stroke-linecap="round"><path d="M12 40c36-50 72 80 108 30s72-50 108 10"/><path d="M12 84c36 50 72-80 108-30s72 50 108-10" stroke="#2b3dff"/><path d="M36 34v56m28-40v24m56-10v10m56-40v60m26-44v36" stroke-width="3"/></svg><div><h3>Биология</h3><small>7 групп</small></div></div>
+<div class="s s6"><svg viewBox="0 0 240 124" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M10 92h220" stroke-width="3"/><path d="M34 92V46m50 46V26m52 66V58m50 34V14"/><g fill="#ffd92e" stroke="none"><circle cx="34" cy="40" r="11"/><circle cx="84" cy="20" r="11"/><circle cx="136" cy="52" r="11"/><circle cx="186" cy="14" r="11"/></g></svg><div><h3>История Казахстана</h3><small>10 групп, қаз / рус</small></div></div>
+<div class="s s2" style="background:#ffb5a6"><svg viewBox="0 0 240 124" fill="none" stroke="#14142b" stroke-width="4"><path d="M120 10c60 0 104 26 100 54s-50 50-104 46S18 84 22 56s46-46 98-46z"/><path d="M120 28c42 0 70 16 68 36s-32 32-70 28-64-20-62-38 28-26 64-26z"/><path d="M118 46c22 0 38 8 36 18s-16 14-36 12-34-8-33-16 13-14 33-14z" fill="#ff6145"/></svg><div><h3>География</h3><small>5 групп</small></div></div>
+<div class="s s1" style="background:#fff0a8"><svg viewBox="0 0 240 124" fill="#14142b"><path d="M20 14h120a18 18 0 0 1 18 18v34a18 18 0 0 1-18 18H70L40 108V84H20z" fill="#2b3dff"/><path d="M128 48h86a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16h-14v16l-22-16h-50a16 16 0 0 1-16-16V64a16 16 0 0 1 16-16z"/></svg><div><h3>Английский</h3><small>9 групп, IELTS</small></div></div>
+</div></div></section>
+
+<section class="wk"><div class="w"><h2>Неделя выпускника</h2><div class="tt">
+<b></b><b>Пн</b><b>Вт</b><b>Ср</b><b class="x">Чт</b><b class="x">Пт</b><b class="x">Сб</b>
+<i>15:00</i><div class="y">Математика<small>теория, каб. 3</small></div><div class="e"></div><div class="y">Математика<small>практика</small></div><div class="e x"></div><div class="y x">Математика<small>разбор ошибок</small></div><div class="b x">Пробный ЕНТ<small>10:00, 4 часа</small></div>
+<i>16:40</i><div class="m">Информатика<small>Python</small></div><div class="c">Грамотность<small>чтение</small></div><div class="e"></div><div class="m x">Информатика<small>задачи</small></div><div class="e x"></div><div class="b x">Разбор теста<small>14:30, вместе</small></div>
+<i>18:20</i><div class="e"></div><div class="e">Домашка с куратором<small>онлайн</small></div><div class="c">История<small>карты и даты</small></div><div class="e x">Домашка с куратором<small>онлайн</small></div><div class="c x">Грамотность<small>мини-тест</small></div><div class="e x"></div>
+</div></div></section>
+
+<section class="qs"><div class="w"><div><h2>Попробуй одно задание</h2><p>Пробный тест бесплатный. Проходит как настоящий: те же предметы, время и бланк. После теста покажем, какие темы дают больше всего баллов.</p><a class="btn btn--k">Записаться на субботу</a></div>
+<div class="card"><div class="t"><span>Математика, задание 14</span><span>01:24</span></div><strong>Прямые заданы уравнениями y = 3x − 2 и y = kx + 5. При каком k они параллельны?</strong><div class="o"><span><i>A</i>k = −3</span><span><i>B</i>k = 1/3</span><span class="ok"><i>C</i>k = 3</span><span><i>D</i>k = 5</span></div><div class="ex">У параллельных прямых одинаковый угловой коэффициент, поэтому k = 3. Свободный член только сдвигает прямую.</div></div></div></section>
+
+<section class="par"><div class="w"><div class="ph"><div><h3>Отчёт за неделю</h3><div class="pr"><div><span>Математика</span><span>31 из 40</span></div><i style="--v:78%;--cl:#2b3dff"></i><div><span>Информатика</span><span>28 из 40</span></div><i style="--v:70%;--cl:#ff6145"></i><div><span>Грамотность</span><span>14 из 20</span></div><i style="--v:70%;--cl:#1fbf8f"></i><div><span>Посещение</span><span>9 из 9</span></div><i style="--v:100%;--cl:#14142b"></i></div><div class="msg">Арман подтянул функции. На следующей неделе берём планиметрию, там теряем 6 баллов.</div></div></div>
+<div><h2>Родители видят всё без звонков</h2><ul><li>Отчёт в WhatsApp каждое воскресенье</li><li>Посещение и домашка в тот же день</li><li>Прогноз балла после каждого пробного</li><li>Созвон с куратором раз в месяц</li></ul></div></div></section>
+
+<section class="prc"><div class="w"><h2>Цены</h2><div class="pg">
+<div class="pc"><h3>Группа до 10</h3><b>38 000 ₸ <small>в месяц</small></b><ul><li>один предмет</li><li>2 занятия в неделю</li><li>пробный тест раз в месяц</li></ul><a class="btn">Выбрать группу</a></div>
+<div class="pc on"><h3>Три предмета</h3><b>89 000 ₸ <small>в месяц</small></b><ul><li>математика, грамотность, история</li><li>6 занятий в неделю</li><li>пробный тест каждую субботу</li><li>куратор и отчёты родителям</li></ul><a class="btn">Собрать план</a></div>
+<div class="pc"><h3>Индивидуально</h3><b>9 000 ₸ <small>за час</small></b><ul><li>любой предмет</li><li>удобное время</li><li>онлайн или в центре</li></ul><a class="btn">Подобрать учителя</a></div></div></div></section>
+
+<section class="end"><div class="w"><h2>Пробный ЕНТ в эту субботу</h2><div class="f"><span>Имя ученика</span><span>Класс и предметы</span><span>Телефон</span><a class="btn btn--k">Записаться</a></div></div></section>
+<footer><div class="w"><div class="logo"><svg viewBox="0 0 40 40" width="40" fill="currentColor"><path d="M11 2h9L11 38H2zM29 2h9l-9 36h-9z"/></svg>Параллель</div><div><b>Учёба</b><p>Предметы</p><p>Расписание</p><p>Пробный тест</p></div><div><b>Родителям</b><p>Отчёты</p><p>Цены</p><p>Вопросы</p></div><div><b>Центр</b><p>Шымкент, ул. Байтурсынова</p><p>+7 700 000 00 00</p></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,402 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import Shot from '../Shot.astro';
+import type { Lang } from '../../content/i18n';
+import full from '../../assets/gf/home-full.png';
+import pSch from '../../assets/gf/schengen.png';
+import pUsa from '../../assets/gf/usa.png';
+import pUk from '../../assets/gf/uk.png';
+import pJp from '../../assets/gf/japan.png';
+import pOt from '../../assets/gf/other-countries.png';
+import m1 from '../../assets/gf/m-home.png';
+import m2 from '../../assets/gf/m-schengen.png';
+import m3 from '../../assets/gf/m-usa.png';
+import m4 from '../../assets/gf/m-uk.png';
+import wave from '../../assets/gf/pass-wave.png';
+import check from '../../assets/gf/pass-check.png';
+import promo from '../../assets/gf/pass-promo.png';
+import point from '../../assets/gf/pass-point.png';
+import thumbs from '../../assets/gf/pass-thumbs.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+const t = (a: string, b: string) => (ru ? a : b);
+
+const pages: [ImageMetadata, string, string][] = [
+  [pSch, t('Шенген', 'Schengen'), '80 000 ₸'],
+  [pUsa, t('США', 'USA'), t('от 90 000 ₸', 'from 90 000 ₸')],
+  [pUk, t('Великобритания', 'United Kingdom'), t('от 90 000 ₸', 'from 90 000 ₸')],
+  [pJp, t('Япония', 'Japan'), '60 000 ₸'],
+  [pOt, t('Другие страны', 'Other countries'), t('от 30 000 ₸', 'from 30 000 ₸')],
+];
+/* Реплики с самого сайта. */
+const says: [ImageMetadata, string, string][] = [
+  [wave, t('Главная', 'Home'), t('Привет, я Паспортик. Расскажу, как Global Friends оформляет визы: что нужно от вас, что делаем мы и сколько это стоит.', 'Hi, I am Passport. I will tell you how Global Friends handles visas: what we need from you, what we do and what it costs.')],
+  [check, t('Шенген', 'Schengen'), t('Для шенгена готовим анкету, маршрут, письмо и запись в визовый центр. От вас нужны паспорт и наша анкета.', 'For Schengen we prepare the form, the route, the letter and the appointment. We need your passport and our questionnaire.')],
+  [promo, t('США', 'USA'), t('Есть промокод? Введите его в блоке с ценой: скидка до 40% посчитается сразу.', 'Have a promo code? Enter it next to the price, a discount of up to 40% is counted at once.')],
+  [point, t('Великобритания', 'United Kingdom'), t('Выберите срок визы в блоке с ценой, и стоимость посчитается сразу. Сбор UKVI оплачивается отдельно.', 'Pick the visa term next to the price and the cost is counted at once. The UKVI fee is paid separately.')],
+  [thumbs, t('Япония', 'Japan'), t('Семьёй выгоднее: на троих сопровождение стоит 150 000 ₸, за ребёнка платите 50%.', 'Families pay less: 150 000 ₸ for three, a child is half price.')],
+];
+/* Тарифы со страницы Великобритании: сопровождение и сбор UKVI. */
+const terms: [string, number, string][] = [
+  [t('6 месяцев', '6 months'), 90000, '£135'],
+  [t('2 года', '2 years'), 110000, '£506'],
+  [t('5 лет', '5 years'), 130000, '£903'],
+  [t('10 лет', '10 years'), 150000, '£1 128'],
+];
+const promos = [0, 10, 20, 30, 40];
+const strips = ['0%', '50%', '100%'];
+---
+
+<section class="fx" data-scene="gfpale">
+  <div class="wrap">
+    <div class="grid fx__row">
+      <h2 class="h2">{t('Шесть страниц, один вопрос', 'Six pages, one question')}</h2>
+      <p class="lead">
+        {t('Люди приходят из Instagram с одним вопросом: сколько стоит виза в их страну. Цена стоит в первом экране каждой страницы, а кнопка ведёт сразу в WhatsApp.', 'People come from Instagram with one question: what a visa to their country costs. The price is on the first screen of every page and the button leads straight to WhatsApp.')}
+      </p>
+    </div>
+    <div class="fx__map">
+      <div class="fx__home">
+        <div class="fx__strips" tabindex="0" role="group" aria-label={t('Главная страница целиком', 'The whole home page')}>
+          {strips.map((y) => (
+            <div class="screen">
+              <Picture src={full} formats={['avif']} fallbackFormat="webp" widths={[600, 900, 1300]} sizes="(max-width: 860px) 92vw, 440px" quality={78} alt={t('Главная страница Global Friends, часть', 'Global Friends home page, part')} style={`object-position:50% ${y}`} />
+            </div>
+          ))}
+        </div>
+        <p><b>{t('Главная', 'Home')}</b> <span>{t('все визы и цены, как проходит оформление, основатель', 'all visas and prices, how it works, the founder')}</span></p>
+      </div>
+      <ul class="fx__pages">
+        {pages.map(([src, title, price]) => (
+          <li>
+            <div class="screen"><Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[400, 720]} sizes="(max-width: 860px) 44vw, 260px" quality={78} alt={title} /></div>
+            <b>{title}</b>
+            <span>{price}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fx" data-scene="gf">
+  <div class="wrap">
+    <div class="grid ms" data-mascot>
+      <div class="ms__l">
+        <h2 class="h2">{t('Паспортик', 'Passport')}</h2>
+        <p class="lead">
+          {t('Визы пугают бумагами, поэтому на сайте есть герой, который говорит коротко и по делу. На каждой странице своя поза и своя подсказка.', 'Visas scare people with paperwork, so the site has a character who speaks briefly and to the point. Every page has its own pose and its own hint.')}
+        </p>
+        <div class="ms__tabs" role="group" aria-label={t('Страница сайта', 'Site page')}>
+          {says.map(([, title], i) => <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{title}</button>)}
+        </div>
+      </div>
+      <div class="ms__stage">
+        {says.map(([src, , text], i) => (
+          <div class:list={['ms__pose', { on: i === 0 }]} data-pose={i}>
+            <p>{text}</p>
+            <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[360, 720]} sizes="420px" quality={84} alt={t('Маскот Паспортик', 'Passport mascot')} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fx" data-scene="gfpale">
+  <div class="wrap">
+    <div class="grid fx__row">
+      <h2 class="h2">{t('Цена считается на странице', 'The price is counted on the page')}</h2>
+      <p class="lead">
+        {t('Ответ на «а если на пять лет?» и «а с промокодом?» не требует переписки. Попробуйте: тарифы взяты с сайта.', 'Answering “what about five years?” or “with a promo code?” does not need a chat. Try it, the rates are from the site.')}
+      </p>
+    </div>
+    <div class="cl">
+      <div class="cl__box" data-terms>
+        <h3>{t('Виза в Великобританию', 'UK visa')}</h3>
+        <div class="cl__opts" role="group" aria-label={t('Срок визы', 'Visa term')}>
+          {terms.map(([l, p, f], i) => <button type="button" data-price={p} data-fee={f} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+        </div>
+        <p class="cl__sum"><b data-out>90 000 ₸</b><span>{t('сбор UKVI', 'UKVI fee')} <i data-fee-out>£135</i></span></p>
+      </div>
+      <div class="cl__box cl__box--d" data-terms>
+        <h3>{t('Виза в США', 'US visa')}</h3>
+        <div class="cl__opts" role="group" aria-label={t('Скидка по промокоду', 'Promo discount')}>
+          {promos.map((d, i) => <button type="button" data-price={150000 * (1 - d / 100)} data-fee="150 000 ₸" aria-pressed={i === 0 ? 'true' : 'false'}>{d ? `−${d}%` : t('без кода', 'no code')}</button>)}
+        </div>
+        <p class="cl__sum"><b data-out>150 000 ₸</b><span>{t('полная цена', 'full price')} <i data-fee-out>150 000 ₸</i></span></p>
+      </div>
+    </div>
+    <div class="fx__phones">
+      <Shot src={m1} phone alt={t('Главная на телефоне', 'Home on a phone')} title={t('Главная', 'Home')} text={t('Кнопка во всю ширину, карта с маршрутом под ней.', 'A full-width button with the route map below.')} />
+      <Shot src={m2} phone alt={t('Шенген на телефоне', 'Schengen on a phone')} title={t('Шенген', 'Schengen')} />
+      <Shot src={m3} phone alt={t('США на телефоне', 'USA on a phone')} title={t('США', 'USA')} text={t('Маршрут на карте свой у каждой страны.', 'Each country has its own route.')} />
+      <Shot src={m4} phone alt={t('Великобритания на телефоне', 'UK on a phone')} title={t('Великобритания', 'United Kingdom')} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .fx {
+    padding-block: clamp(72px, 12vh, 150px);
+  }
+  .fx__row {
+    row-gap: 22px;
+    align-items: end;
+  }
+  .fx__row h2 {
+    grid-column: 1 / span 6;
+  }
+  .fx__row p {
+    grid-column: 7 / -1;
+  }
+  .fx__map {
+    margin-top: clamp(44px, 8vh, 96px);
+    display: grid;
+    gap: clamp(40px, 6vh, 72px);
+  }
+  .fx__strips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 26px);
+  }
+  .fx__strips .screen {
+    aspect-ratio: 1600 / 1920;
+  }
+  .fx__strips :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fx__strips :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .fx__home p {
+    margin-top: 18px;
+  }
+  .fx__home span {
+    color: var(--muted);
+  }
+  .fx__pages {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 26px);
+  }
+  .fx__pages li {
+    display: grid;
+    align-content: start;
+  }
+  .fx__pages .screen {
+    margin-bottom: 14px;
+  }
+  .fx__pages span {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms {
+    row-gap: 40px;
+    align-items: center;
+  }
+  .ms__l {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: 24px;
+  }
+  .ms__l h2 {
+    font-size: clamp(3rem, 1.2rem + 6vw, 7rem);
+  }
+  .ms__tabs,
+  .cl__opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ms__tabs button {
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1.5px solid var(--rule);
+    border-radius: 999px;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .ms__tabs button[aria-pressed='true'] {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: #22352a;
+  }
+  .ms__stage {
+    grid-column: 7 / -1;
+    display: grid;
+  }
+  .ms__pose {
+    grid-area: 1 / 1;
+    display: grid;
+    justify-items: center;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 14px;
+    transition:
+      opacity 0.35s,
+      translate 0.5s var(--ease),
+      visibility 0s 0.35s;
+  }
+  .ms__pose.on {
+    opacity: 1;
+    visibility: visible;
+    translate: 0;
+    transition:
+      opacity 0.35s,
+      translate 0.5s var(--ease);
+  }
+  .ms__pose p {
+    position: relative;
+    background: #fff;
+    color: #17241c;
+    border-radius: 22px;
+    padding: 22px 26px;
+    font-size: var(--s1);
+    line-height: 1.35;
+    max-width: 24em;
+    min-height: 7.6em;
+    display: grid;
+    align-content: center;
+  }
+  .ms__pose p::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -16px;
+    border: 18px solid transparent;
+    border-top-color: #fff;
+    border-bottom: 0;
+  }
+  .ms__pose :global(img) {
+    width: min(100%, 440px);
+    margin-top: 6px;
+  }
+
+  .cl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(14px, 1.7vw, 28px);
+    margin-top: clamp(40px, 7vh, 80px);
+  }
+  .cl__box {
+    background: #fff;
+    color: #17241c;
+    --muted: #52645a;
+    border-radius: 10px;
+    padding: clamp(22px, 2.6vw, 38px);
+    display: grid;
+    gap: 24px;
+    align-content: space-between;
+    min-width: 0;
+  }
+  .cl__box--d {
+    background: #22352a;
+    color: #f1f5ef;
+    --muted: #b1c4b6;
+  }
+  .cl h3 {
+    font-size: var(--s1);
+    font-weight: 600;
+  }
+  .cl__opts button {
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 6px;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    transition: background 0.2s;
+  }
+  .cl__opts button[aria-pressed='true'] {
+    background: #4a5f43;
+    color: #fff;
+  }
+  .cl__box--d .cl__opts button[aria-pressed='true'] {
+    background: #f1f5ef;
+    color: #22352a;
+  }
+  .cl__sum b {
+    display: block;
+    font: 700 clamp(2.6rem, 1.2rem + 4.6vw, 5.6rem) / 1 var(--display);
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .cl__sum span {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+  }
+  .cl__sum i {
+    font-style: normal;
+  }
+  .fx__phones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 52px);
+    margin-top: clamp(64px, 11vh, 130px);
+  }
+  @media (max-width: 860px) {
+    .fx__row h2,
+    .fx__row p,
+    .ms__l,
+    .ms__stage {
+      grid-column: 1 / -1;
+    }
+    .fx__pages {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 28px;
+    }
+    .fx__strips {
+      grid-template-columns: repeat(3, 78%);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0 var(--gutter) 24px;
+    }
+    .fx__strips > * {
+      scroll-snap-align: center;
+    }
+    .cl {
+      grid-template-columns: 1fr;
+    }
+    .fx__phones {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 36px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mascot]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('button[data-i]')];
+    const poses = [...root.querySelectorAll<HTMLElement>('[data-pose]')];
+    tabs.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        tabs.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+        poses.forEach((x, k) => x.classList.toggle('on', k === i));
+      }),
+    );
+  });
+  document.querySelectorAll<HTMLElement>('[data-terms]').forEach((root) => {
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const fee = root.querySelector<HTMLElement>('[data-fee-out]')!;
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('button')];
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        out.textContent = `${Number(b.dataset.price).toLocaleString('ru-RU').replace(/ /g, ' ')} ₸`;
+        fee.textContent = b.dataset.fee!;
+      }),
+    );
+  });
+</script>

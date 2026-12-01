@@ -1,0 +1,528 @@
+/*
+  Идея: сайт нейтрален, как бумага гравюры. Цвет приходит вместе с проектом.
+  Фон и текст — зарегистрированные свойства, поэтому вся страница перекрашивается плавно.
+*/
+
+@font-face {
+  font-family: 'Geologica';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/geologica/files/geologica-cyrillic-ext-shrp-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Geologica';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/geologica/files/geologica-cyrillic-shrp-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Geologica';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/geologica/files/geologica-latin-shrp-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+20B8, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Golos';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('@fontsource-variable/golos-text/files/golos-text-cyrillic-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Golos';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Golos';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+20B8, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e8edeb;
+}
+@property --fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0c1310;
+}
+@property --muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4a5550;
+}
+@property --rule {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c3ccc8;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@layer tokens, base, layout, parts, states;
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+    --paper: #e8edeb;
+    --ink: #0c1310;
+    --paper-muted: #4a5550;
+    --paper-rule: #c0cac6;
+    --night: #0c1310;
+    --night-fg: #e6ecea;
+    --night-muted: #93a09b;
+    --night-rule: #2a3531;
+
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --muted: var(--paper-muted);
+    --rule: var(--paper-rule);
+
+    --display: 'Geologica', 'Golos', system-ui, sans-serif;
+    --text: 'Golos', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --gutter: max(clamp(18px, 4.4vw, 72px), env(safe-area-inset-left, 0px));
+    --wrap: 1392px;
+    --header: 68px;
+
+    --s-1: clamp(0.83rem, 0.8rem + 0.12vw, 0.9rem);
+    --s0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    --s1: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
+    --s2: clamp(1.4rem, 1.2rem + 0.9vw, 2rem);
+    --s3: clamp(2.5rem, 1.5rem + 4.2vw, 5.75rem);
+    --s4: clamp(3.4rem, 1rem + 10.2vw, 11rem);
+
+    --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+    --shadow: 0 2px 5px rgb(5 12 10 / 0.12), 0 34px 60px -24px rgb(5 12 10 / 0.45);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --paper: #0c1211;
+      --ink: #e4ebe8;
+      --paper-muted: #93a09b;
+      --paper-rule: #27312e;
+      --night: #e4ebe8;
+      --night-fg: #0c1211;
+      --night-muted: #47524d;
+      --night-rule: #bcc7c2;
+    }
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #0c1211;
+    --ink: #e4ebe8;
+    --paper-muted: #93a09b;
+    --paper-rule: #27312e;
+    --night: #e4ebe8;
+    --night-fg: #0c1211;
+    --night-muted: #47524d;
+    --night-rule: #bcc7c2;
+  }
+
+  /* Сцены. С JS сцену держит :root, без JS каждая секция красит себя сама. */
+  :root[data-scene='geopro'],
+  html:not(.js) [data-scene='geopro'] {
+    --bg: #ff5b1f;
+    --fg: #0f1a24;
+    --muted: #2b2320;
+    --rule: #c9410f;
+  }
+  :root[data-scene='translator'],
+  html:not(.js) [data-scene='translator'] {
+    --bg: #070b1a;
+    --fg: #eef2ff;
+    --muted: #9aa6c6;
+    --rule: #222b49;
+  }
+  :root[data-scene='qadam'],
+  html:not(.js) [data-scene='qadam'] {
+    --bg: #f6ecdf;
+    --fg: #1f1712;
+    --muted: #655549;
+    --rule: #ddcbb8;
+  }
+  :root[data-scene='gf'],
+  html:not(.js) [data-scene='gf'] {
+    --bg: #22352a;
+    --fg: #f1f5ef;
+    --muted: #b1c4b6;
+    --rule: #3d5546;
+  }
+  :root[data-scene='geopaper'],
+  html:not(.js) [data-scene='geopaper'] {
+    --bg: #f4f2ec;
+    --fg: #0f1a24;
+    --muted: #56616d;
+    --rule: #dcd6c8;
+  }
+  :root[data-scene='geonight'],
+  html:not(.js) [data-scene='geonight'] {
+    --bg: #0b1219;
+    --fg: #f2f0ea;
+    --muted: #a3adb8;
+    --rule: #26323e;
+  }
+  :root[data-scene='translator2'],
+  html:not(.js) [data-scene='translator2'] {
+    --bg: #0e1633;
+    --fg: #eef2ff;
+    --muted: #a2aecd;
+    --rule: #2a365f;
+  }
+  :root[data-scene='terra'],
+  html:not(.js) [data-scene='terra'] {
+    --bg: #b94e1d;
+    --fg: #ffffff;
+    --muted: #fff0e6;
+    --rule: #d97b4d;
+  }
+  :root[data-scene='sage'],
+  html:not(.js) [data-scene='sage'] {
+    --bg: #e7f0e9;
+    --fg: #1e2a22;
+    --muted: #4b5c50;
+    --rule: #c6d7cb;
+  }
+  :root[data-scene='gfpale'],
+  html:not(.js) [data-scene='gfpale'] {
+    --bg: #eaf1ec;
+    --fg: #17241c;
+    --muted: #52645a;
+    --rule: #c8d6cd;
+  }
+  :root[data-scene='night'],
+  html:not(.js) [data-scene='night'] {
+    --bg: var(--night);
+    --fg: var(--night-fg);
+    --muted: var(--night-muted);
+    --rule: var(--night-rule);
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header) + 12px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    transition:
+      --bg 0.75s var(--ease),
+      --fg 0.45s var(--ease),
+      --muted 0.45s var(--ease),
+      --rule 0.45s var(--ease);
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 var(--s0) / 1.55 var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+  html:not(.js) [data-scene] {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure,
+  blockquote {
+    margin: 0;
+    padding: 0;
+  }
+  ul,
+  ol {
+    list-style: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-variation-settings: 'SHRP' 100;
+    text-wrap: balance;
+    letter-spacing: -0.028em;
+    line-height: 0.98;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  img,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+  img {
+    height: auto;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+
+@layer layout {
+  .wrap {
+    width: min(100% - 2 * var(--gutter), var(--wrap));
+    margin-inline: auto;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(14px, 1.7vw, 28px);
+  }
+  main {
+    position: relative;
+    z-index: 1;
+  }
+  .lines {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  section[data-scene] {
+    position: relative;
+  }
+  /* Якорь фигуры: липкий прямоугольник, за которым следит поле линий */
+  .figure-track {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .figure {
+    position: sticky;
+    --figure-line: var(--ink);
+    --figure-accent: var(--ink);
+    --figure-alpha: 1;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .skip {
+    position: fixed;
+    left: var(--gutter);
+    top: -60px;
+    z-index: 60;
+    background: var(--fg);
+    color: var(--bg);
+    padding: 10px 16px;
+  }
+  .skip:focus {
+    top: 10px;
+  }
+}
+
+@layer parts {
+  .display {
+    font-family: var(--display);
+    font-variation-settings: 'SHRP' 100;
+  }
+  .h2 {
+    font-size: var(--s3);
+  }
+  .lead {
+    font-size: var(--s1);
+    line-height: 1.42;
+    max-width: 34em;
+  }
+  .muted {
+    color: var(--muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 26px;
+    border: 1.5px solid var(--fg);
+    border-radius: 3px;
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .btn:hover {
+    background: transparent;
+    color: var(--fg);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--fg);
+  }
+  .btn--ghost:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+    padding-bottom: 3px;
+    transition: background-size 0.35s var(--ease);
+  }
+  .link:hover {
+    background-size: 0 1.5px;
+    background-position: 100% 100%;
+  }
+  .link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .facts {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .facts > div {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--s-1);
+  }
+  .facts dt {
+    color: var(--muted);
+  }
+
+  .phone {
+    container-type: inline-size;
+  }
+  .phone picture {
+    display: block;
+    padding: 2.5cqw;
+    border-radius: 14.4cqw;
+    background: #0b0d0e;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.14),
+      var(--shadow);
+  }
+  .phone img {
+    width: 100%;
+    border-radius: 12cqw;
+  }
+  /* Гало вокруг букв, как у подписей на картах: линии не мешают читать */
+  .halo {
+    text-shadow:
+      0 0 3px var(--bg),
+      0 0 6px var(--bg),
+      0 0 9px var(--bg),
+      0 0 14px var(--bg),
+      0 0 20px var(--bg);
+  }
+  .screen {
+    border-radius: clamp(8px, 0.9vw, 14px);
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgb(5 12 10 / 0.08),
+      var(--shadow);
+    background: #fff;
+  }
+  .screen img {
+    width: 100%;
+  }
+}
+
+@layer states {
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  @media print {
+    .lines,
+    header,
+    .skip {
+      display: none;
+    }
+  }
+}

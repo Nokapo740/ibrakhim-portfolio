@@ -1,0 +1,41 @@
+---
+import { PERSON, UI } from '../content/site';
+import { tx, type Lang } from '../content/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <p>© {new Date().getFullYear()} {tx(PERSON.name, lang)}, {tx(PERSON.city, lang)}</p>
+    <p class="foot__made">{UI.footer.made[lang]}</p>
+    <a class="link" href="#top">{UI.footer.top[lang]}</a>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    position: relative;
+    z-index: 1;
+    padding-block: 28px max(28px, env(safe-area-inset-bottom));
+    font-size: var(--s-1);
+    color: var(--muted);
+  }
+  .foot__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 40px;
+    align-items: baseline;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+  }
+  .foot__made {
+    margin-inline-end: auto;
+  }
+  .foot .link {
+    color: var(--fg);
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import geoCyr from '@fontsource-variable/geologica/files/geologica-cyrillic-shrp-normal.woff2?url';
+import geoLat from '@fontsource-variable/geologica/files/geologica-latin-shrp-normal.woff2?url';
+import txtCyr from '@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2?url';
+import txtLat from '@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { UI, PERSON } from '../content/site';
+import { asset, tx, url, type Lang } from '../content/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** путь без языка: '/', '/work/geopro' */
+  path: string;
+  scene?: string;
+  og?: string;
+  home?: boolean;
+}
+const { lang, title, description, path, scene = 'base', og = 'og/home', home = false } = Astro.props;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const image = abs(asset(`${og}-${lang}.png`));
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: tx(PERSON.name, lang),
+  jobTitle: tx(PERSON.role, lang),
+  address: { '@type': 'PostalAddress', addressLocality: tx(PERSON.city, lang), addressCountry: 'KZ' },
+  sameAs: [PERSON.instagram.href],
+};
+---
+
+<!doctype html>
+<html lang={lang} data-scene={scene} data-base={asset('')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(url(path, lang))} />
+    <link rel="alternate" hreflang="ru" href={abs(url(path, 'ru'))} />
+    <link rel="alternate" hreflang="en" href={abs(url(path, 'en'))} />
+    <link rel="alternate" hreflang="x-default" href={abs(url(path, 'ru'))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(url(path, lang))} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#e8edeb" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={asset('favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="preload" href={lang === 'ru' ? geoCyr : geoLat} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={lang === 'ru' ? txtCyr : txtLat} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{UI.skip[lang]}</a>
+    <canvas class="lines" id="lines" aria-hidden="true"></canvas>
+    <Header lang={lang} path={path} home={home} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

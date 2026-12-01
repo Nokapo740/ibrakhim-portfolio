@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samga — визы и поездки (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0f2b47;--n2:#41607d;--co:#ff6b4a;--sky:#bfe0f6;--pale:#eef6fc;--d:'Forum',serif;--t:'Onest',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:400 17.5px/1.55 var(--t);color:var(--n);background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{width:min(1264px,100% - 48px);margin-inline:auto}
+h1,h2{font-family:var(--d);font-weight:400;line-height:1;letter-spacing:-.012em}
+h2{font-size:74px}
+h3{font:600 21px/1.25 var(--t)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:29px;background:var(--co);color:#fff;font-weight:600}
+.btn--n{background:var(--n)}.btn--g{background:rgb(255 255 255/.6);color:var(--n)}
+/* hero */
+.hero{position:relative;background:linear-gradient(176deg,#7fbdee 0%,#b6dcf7 38%,#e2f0fb 64%,#ffe6d6 100%);padding-bottom:150px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -60px;height:420px;background:radial-gradient(40% 60% at 22% 70%,rgb(255 255 255/.95),transparent 70%),radial-gradient(34% 52% at 60% 84%,rgb(255 255 255/.9),transparent 72%),radial-gradient(36% 60% at 92% 66%,rgb(255 255 255/.85),transparent 70%)}
+.hd{position:relative;display:flex;align-items:center;height:96px;gap:38px}
+.logo{display:flex;align-items:center;gap:12px;font:400 34px/1 var(--d);letter-spacing:.06em}
+.logo svg{width:42px}
+.hd nav{display:flex;gap:32px;margin-left:auto;font-weight:500}
+.hd .btn{height:48px;padding:0 24px;margin-left:6px}
+.hero .in{position:relative;display:grid;grid-template-columns:640px 1fr;min-height:560px;align-items:center}
+h1{font-size:104px;line-height:.95}
+.hero p{font-size:20px;max-width:26em;margin-top:26px;color:#173a5c}
+.pass{position:absolute;right:-206px;top:-30px;width:1100px;max-width:none;filter:drop-shadow(0 50px 50px rgb(40 70 100/.28))}
+.find{position:relative;z-index:2;margin-top:-92px;background:#fff;border-radius:28px;box-shadow:0 30px 70px -26px rgb(20 60 100/.35);display:grid;grid-template-columns:1.3fr 1.2fr 1fr auto;align-items:center;padding:14px 14px 14px 12px}
+.find div{padding:12px 24px;border-right:1px solid #dde8f1}
+.find div:nth-of-type(3){border:0}
+.find small{display:block;color:#6c869e;font-size:14.5px}
+.find b{font-weight:600;font-size:19px}
+.find .btn{height:72px;border-radius:20px}
+/* windows */
+.win{background:linear-gradient(#fff,#e9eff4 30%,#dfe7ee);padding:120px 0 110px}
+.win .tp{display:flex;justify-content:space-between;align-items:end;margin-bottom:54px;gap:40px}
+.win .tp p{max-width:25em;color:var(--n2)}
+.ws{display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
+.wd{text-align:center}
+.pane{position:relative;aspect-ratio:200/292;border-radius:110px;background:#f7fafc;padding:18px;box-shadow:inset 0 2px 3px #fff,inset 0 -6px 14px rgb(120 145 170/.35),0 14px 24px -10px rgb(90 115 140/.35)}
+.pane::before{content:"";position:absolute;inset:11px;border-radius:100px;box-shadow:inset 0 4px 10px rgb(70 95 120/.45)}
+.pane>div{position:absolute;inset:19px;border-radius:94px;overflow:hidden;box-shadow:inset 0 10px 22px rgb(10 30 50/.4)}
+.pane>div::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgb(255 255 255/.34) 0 26%,transparent 26.3% 34%,rgb(255 255 255/.16) 34.3% 42%,transparent 42.3%)}
+.pane .sh{position:absolute;inset:0 0 auto;height:27%;background:linear-gradient(#f2f5f8,#dde4ea);border-bottom:3px solid #c8d2db;z-index:2;inset:0;height:20%}
+.pane svg{position:absolute;inset:0;width:100%;height:100%}
+.wd h3{margin-top:22px;font:400 31px/1 var(--d)}
+.wd p{color:var(--n2);font-size:16px;margin-top:8px}
+.wd b{font-weight:600;color:var(--n)}
+/* folder */
+.fol{padding:120px 0;overflow:hidden}
+.fol .w{display:grid;grid-template-columns:560px 1fr;gap:80px;align-items:center}
+.folder{position:relative;height:560px}
+.sheet{position:absolute;background:#fff;border-radius:14px;box-shadow:0 14px 34px -12px rgb(20 50 80/.35);padding:26px 28px}
+.s1{left:56px;top:0;width:360px;height:300px;transform:rotate(-7deg)}
+.s2{left:170px;top:24px;width:350px;height:300px;transform:rotate(5deg)}
+.s3{left:104px;top:70px;width:372px;height:330px;transform:rotate(-1.5deg)}
+.sheet i{display:block;height:9px;border-radius:5px;background:#e4edf5;margin-top:13px}
+.sheet b{font:400 25px/1 var(--d)}
+.frt{position:absolute;left:20px;right:20px;bottom:0;height:330px;border-radius:20px 26px 26px 26px;background:linear-gradient(160deg,#1a4672,#0f2b47);box-shadow:0 34px 50px -22px rgb(10 35 60/.7);color:#fff;padding:40px 42px;display:flex;flex-direction:column;justify-content:space-between}
+.frt::before{content:"";position:absolute;left:0;top:-34px;width:190px;height:54px;border-radius:18px 18px 0 0;background:#1a4672}
+.frt strong{font:400 46px/1.04 var(--d)}
+.frt span{opacity:.75}
+.li{display:grid;gap:0;margin-top:34px}
+.li div{display:grid;grid-template-columns:54px 1fr;gap:20px;padding:19px 0;border-top:1px solid #dfe9f1;align-items:center}
+.li svg{width:54px;height:54px;border-radius:50%;background:var(--pale);padding:13px;color:var(--co)}
+.li p{color:var(--n2);font-size:16.5px;margin-top:2px}
+/* route */
+.rou{background:var(--pale);padding:116px 0 120px}
+.rou .w>p{font-size:19px;color:var(--n2);margin-top:18px;max-width:32em}
+.rt{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);padding-top:150px}
+.rt svg{position:absolute;left:0;top:0;width:100%;height:150px;overflow:visible}
+.rt div{padding-right:26px}
+.rt b{font:400 46px/1 var(--d);color:var(--co)}
+.rt h3{margin:12px 0 6px}
+.rt p{color:var(--n2);font-size:16.5px;line-height:1.45}
+/* plans */
+.pl{padding:120px 0}
+.pl h2{text-align:left}
+table{width:100%;border-collapse:collapse;margin-top:50px}
+th,td{text-align:left;padding:20px 26px;border-top:1px solid #dfe9f1;font-weight:400}
+thead th{border:0;vertical-align:bottom;padding-bottom:26px}
+thead strong{display:block;font:400 34px/1 var(--d)}
+thead em{font:600 21px var(--t);font-style:normal;display:block;margin-top:10px;color:var(--co)}
+td{font-weight:500}
+td:nth-child(4),th:nth-child(4){background:var(--pale)}
+thead th:nth-child(4){border-radius:24px 24px 0 0;padding-top:30px}
+tbody tr:last-child td:nth-child(4){border-radius:0 0 24px 24px}
+td svg{width:26px;color:#1f9d6b}
+td i{font-style:normal;color:#a9bccd}
+/* chat */
+.ch{background:linear-gradient(168deg,#12395f,#0b233c);color:#fff;padding:120px 0;overflow:hidden}
+.ch .w{display:grid;grid-template-columns:1fr 520px;gap:100px;align-items:center}
+.ch p{font-size:20px;opacity:.82;margin:24px 0 34px;max-width:27em}
+.msg{display:grid;gap:14px}
+.m{max-width:400px;padding:17px 22px;border-radius:22px 22px 22px 6px;background:#fff;color:var(--n);font-size:17px;line-height:1.4}
+.m.me{justify-self:end;background:#2f7fd0;color:#fff;border-radius:22px 22px 6px 22px}
+.m small{display:block;opacity:.6;font-size:13.5px;margin-top:4px}
+.stt{display:flex;gap:14px;align-items:center;background:rgb(255 255 255/.12);border-radius:20px;padding:16px 20px}
+.stt svg{width:44px;height:44px;border-radius:50%;background:#1f9d6b;padding:11px;flex:none}
+/* cta */
+.ct{position:relative;background:linear-gradient(180deg,#ffe6d6,#ffd0ba 40%,#f7b7a6);padding:130px 0 150px;text-align:left;overflow:hidden}
+.ct h2{font-size:112px;max-width:8.4em}
+.ct .btn{margin-top:38px;height:66px;padding:0 38px}
+.ct svg.sun{position:absolute;right:6%;top:70px;width:470px}
+footer{background:#0b233c;color:#9db4ca;padding:64px 0}
+footer .w{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer .logo{color:#fff}footer b{display:block;color:#fff;margin-bottom:10px;font-weight:600}footer p{margin:5px 0}
+@media(max-width:760px){
+body{font-size:16px}.w{width:calc(100% - 40px)}h2{font-size:46px}.hd{height:72px}.hd nav,.hd .btn{display:none}.hd::after{content:"";margin-left:auto;width:28px;height:12px;border-block:2px solid var(--n)}.logo{font-size:28px}.logo svg{width:34px}
+.hero{padding-bottom:120px}.hero .in{grid-template-columns:1fr;min-height:0;padding-top:14px}h1{font-size:58px}.hero p{font-size:17px;margin-top:18px}.pass{position:relative;right:auto;top:auto;width:150%;margin:10px 0 -10px -44%}
+.find{grid-template-columns:1fr;padding:14px;margin-top:-84px}.find div{border-right:0;border-bottom:1px solid #dde8f1;padding:13px 10px}.find .btn{height:60px;margin-top:12px}
+.win,.fol,.rou,.pl,.ch{padding:72px 0}.win .tp{display:block}.win .tp p{margin-top:16px}.ws{display:flex;overflow:hidden;gap:18px;margin-right:-20px}.wd{flex:0 0 168px}
+.fol .w,.ch .w{grid-template-columns:minmax(0,1fr);gap:44px}.folder{height:440px;transform:scale(.68);transform-origin:0 0;width:520px;margin-bottom:-140px}
+.rt{grid-template-columns:1fr;padding-top:0;gap:26px;margin-top:36px}.rt svg{display:none}.rt div{padding:0;border-left:2px dashed #9cc3e4;padding-left:20px}
+table,thead,tbody,tr,th,td{display:block}thead th:first-child{display:none}thead tr{display:grid;gap:10px}thead th,thead th:nth-child(4){border-radius:20px;background:var(--pale);padding:22px 24px}tbody{display:none}
+.ct{padding:80px 0 210px}.ct h2{font-size:58px}.ct svg.sun{width:300px;top:auto;bottom:-90px;right:-40px}footer .w{grid-template-columns:1fr 1fr}footer .logo{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<section class="hero"><div class="w">
+<header class="hd"><a class="logo"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c9-1 14 4 19 11C27 14 34 8 45 6c-4 5-5 9-10 14 4 0 6 1 8 2-8 1-13 6-21 12C18 24 12 16 3 12z"/></svg>SAMGA</a><nav><a>Страны</a><a>Услуги</a><a>Стоимость</a><a>Студентам</a><a>Контакты</a></nav><a class="btn btn--n">Заказать звонок</a></header>
+<div class="in"><div><h1>Виза, билеты и&nbsp;план поездки в&nbsp;одной папке</h1><p>Собираем поездку целиком: от анкеты в консульство до трансфера из аэропорта. Один менеджер ведёт вас до возвращения домой.</p></div><img class="pass" src="passport.webp" alt=""></div></div></section>
+<div class="w"><div class="find"><div><small>Куда</small><b>Париж, Франция</b></div><div><small>Когда</small><b>12–21 июня</b></div><div><small>Кто едет</small><b>2 взрослых, 1 ребёнок</b></div><a class="btn">Собрать поездку</a></div></div>
+
+<section class="win"><div class="w"><div class="tp"><h2>Вид из вашего окна</h2><p>Выберите направление. Покажем срок визы, сезон и бюджет поездки на неделю.</p></div>
+<div class="ws">
+<div class="wd"><div class="pane"><div><svg viewBox="0 0 160 252" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#6aa5e8"/><stop offset=".55" stop-color="#f6c6b1"/><stop offset="1" stop-color="#ffe1b8"/></linearGradient></defs><rect width="160" height="252" fill="url(#a)"/><circle cx="112" cy="150" r="20" fill="#fff3d8"/><path d="M0 214c30-14 60-10 90-12s50-6 70-2v60H0z" fill="#4d5f8f"/><path d="M0 226c40-10 110-10 160-2v40H0z" fill="#2f3f6b"/><path d="M80 92l-3 46-7 34-14 42h10c4-18 8-24 14-24s10 6 14 24h10l-14-42-7-34z" fill="#26345c"/><path d="M68 172h24v4H68zM73 140h14v3H73z" fill="#26345c"/></svg><span class="sh"></span></div></div><h3>Париж</h3><p>Виза 15 дней<br><b>неделя от 640 000 ₸</b></p></div>
+<div class="wd"><div class="pane"><div><svg viewBox="0 0 160 252" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#f7a9a0"/><stop offset=".6" stop-color="#ffd9c8"/><stop offset="1" stop-color="#fff1e6"/></linearGradient></defs><rect width="160" height="252" fill="url(#b)"/><circle cx="80" cy="98" r="34" fill="#f2553d"/><path d="M-6 222 62 120q18-14 36 0l70 102z" fill="#4b6c96"/><path d="M62 120q18-14 36 0l18 27-12 8-10-8-13 10-12-9-11 8-12-9z" fill="#fff"/><path d="M0 214c30-8 50 4 80 0s60-8 80 0v40H0z" fill="#2c456b"/><path d="M0 232c40-8 120-8 160 0v30H0z" fill="#1d3152"/></svg><span class="sh" style="height:12%"></span></div></div><h3>Токио</h3><p>Виза 7 дней<br><b>неделя от 890 000 ₸</b></p></div>
+<div class="wd"><div class="pane"><div><svg viewBox="0 0 160 252" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="#16325e"/><stop offset=".6" stop-color="#5a6fa8"/><stop offset="1" stop-color="#e9a58f"/></linearGradient></defs><rect width="160" height="252" fill="url(#c)"/><g fill="#0b1a36"><path d="M0 252V180h16v-22h14v40h10v-64h18v48h8v-70l9-26 9 26v92h8v-52h20v30h10v-46h14v30h10v-18h14v130z"/></g><g fill="#ffd98a"><path d="M22 170h3v4h-3zM46 146h3v4h-3zm0 14h3v4h-3zm6 6h3v4h-3zM72 130h3v4h-3zm4 18h3v4h-3zm-4 20h3v4h-3zM104 172h3v4h-3zm8 12h3v4h-3zM130 152h3v4h-3zm4 16h3v4h-3z"/></g><circle cx="124" cy="78" r="13" fill="#fff6df"/></svg><span class="sh" style="height:8%"></span></div></div><h3>Нью-Йорк</h3><p>Виза от 30 дней<br><b>неделя от 1,2 млн ₸</b></p></div>
+<div class="wd"><div class="pane"><div><svg viewBox="0 0 160 252" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="d" x2="0" y2="1"><stop stop-color="#8fc7e8"/><stop offset=".7" stop-color="#dcecf4"/><stop offset="1" stop-color="#f3f1e6"/></linearGradient></defs><rect width="160" height="252" fill="url(#d)"/><path d="M0 206c50-10 110-10 160 0v50H0z" fill="#6d8f7d"/><path d="M92 214V104l10-26 10 26v110z" fill="#8b7a58"/><path d="M92 104l10-26 10 26z" fill="#4b5c52"/><circle cx="102" cy="122" r="8" fill="#fff"/><path d="M102 122v-5m0 5h4" stroke="#3a3a3a" stroke-width="1.4"/><path d="M0 214h92v-34H74v-8h-8v8H40v-10h-8v10H0z" fill="#a08e69"/><path d="M0 222c60-8 110-6 160 0v34H0z" fill="#3f6f8f"/></svg><span class="sh" style="height:24%"></span></div></div><h3>Лондон</h3><p>Виза 21 день<br><b>неделя от 780 000 ₸</b></p></div>
+<div class="wd"><div class="pane"><div><svg viewBox="0 0 160 252" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="e" x2="0" y2="1"><stop stop-color="#3fb3d8"/><stop offset=".55" stop-color="#9fe0ea"/><stop offset="1" stop-color="#e3f7f4"/></linearGradient></defs><rect width="160" height="252" fill="url(#e)"/><circle cx="46" cy="92" r="16" fill="#fff7cf"/><path d="M0 170h160v90H0z" fill="#1da5b4"/><path d="M0 170c20 4 40-4 60 0s40 4 60 0 30-2 40 0v10H0z" fill="#58c9d0"/><path d="M96 176c10-26 40-30 64-24v28z" fill="#2f7d57"/><path d="M30 252c10-34 60-48 130-44v50z" fill="#f5dfae"/><path d="M118 214c-2-30 2-44 10-60" stroke="#6b4a2c" stroke-width="5" fill="none"/><path d="M128 154c-16-10-30-4-34 6 12-4 22-4 34-6zm0 0c10-14 26-14 32-6-12 0-22 2-32 6zm0 0c-4-16-18-20-26-16 10 4 18 8 26 16zm0 0c2 14-4 24-12 26 2-10 6-18 12-26z" fill="#2f8f5b"/></svg><span class="sh" style="height:10%"></span></div></div><h3>Пхукет</h3><p>Без визы<br><b>неделя от 560 000 ₸</b></p></div>
+</div></div></section>
+
+<section class="fol"><div class="w"><div class="folder"><div class="sheet s1"><b>Страховка</b><i></i><i style="width:80%"></i><i style="width:64%"></i></div><div class="sheet s2"><b>Бронь отеля</b><i></i><i style="width:72%"></i><i style="width:88%"></i></div><div class="sheet s3"><b>Анкета на визу</b><i></i><i style="width:86%"></i><i style="width:58%"></i><i style="width:76%"></i></div><div class="frt"><strong>Париж<br>12–21 июня</strong><span>Папка поездки, 14 документов</span></div></div>
+<div><h2>Что лежит в папке</h2><div class="li">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/></svg><span><h3>Визовый комплект</h3><p>Анкета, письмо, переводы, запись в визовый центр</p></span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 14 18-8-5 14-4-6z"/></svg><span><h3>Билеты</h3><p>Три варианта перелёта с багажом и без</p></span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-5h18v5M5 13V8h6v5m2 0V8h6v5M3 18v2m18-2v2"/></svg><span><h3>Отель и трансфер</h3><p>Бронь с бесплатной отменой до решения по визе</p></span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6zM9 12l2 2 4-4"/></svg><span><h3>Страховка</h3><p>Покрытие 30 000 € и телефон поддержки</p></span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 6 5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14m6-12v14"/></svg><span><h3>План по дням</h3><p>Маршрут, билеты в музеи, карта без интернета</p></span></div>
+</div></div></div></section>
+
+<section class="rou"><div class="w"><h2>От заявки до вылета 21 день</h2><p>Так проходит обычная поездка по шенгенской визе. Для других стран сроки отличаются.</p>
+<div class="rt"><svg viewBox="0 0 1264 150" fill="none"><path d="M6 124C140 124 190 20 330 20s170 84 330 84 190-92 330-92 180 60 268 40" stroke="#5fa8e0" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/><g fill="#fff" stroke="#ff6b4a" stroke-width="5"><circle cx="10" cy="124" r="9"/><circle cx="262" cy="36" r="9"/><circle cx="512" cy="66" r="9"/><circle cx="762" cy="94" r="9"/><circle cx="1014" cy="12" r="9"/></g><path d="m1232 42 30 8-26 16 4-12z" fill="#0f2b47"/></svg>
+<div><b>1</b><h3>Заявка и созвон</h3><p>Понимаем бюджет, даты и визовую историю</p></div><div><b>3</b><h3>Черновик поездки</h3><p>Перелёт, отели и смета на одной странице</p></div><div><b>6</b><h3>Подача на визу</h3><p>Готовая папка и сопровождение в центр</p></div><div><b>18</b><h3>Решение</h3><p>Забираем паспорт и выкупаем билеты</p></div><div><b>21</b><h3>Вылет</h3><p>Чек-лист, трансфер и связь 24/7</p></div></div></div></section>
+
+<section class="pl"><div class="w"><h2>Сколько стоит</h2><table><thead><tr><th></th><th><strong>Виза</strong><em>65 000 ₸</em></th><th><strong>Виза и бронь</strong><em>95 000 ₸</em></th><th><strong>Под ключ</strong><em>180 000 ₸</em></th></tr></thead><tbody id="tb"></tbody></table></div></section>
+
+<section class="ch"><div class="w"><div><h2>Менеджер на связи, пока вы не вернулись</h2><p>Пишите в мессенджер в любое время: перенесли рейс, забыли зонт или хотите поменять отель.</p><a class="btn">Познакомиться</a></div>
+<div class="msg"><div class="m">Айдана, паспорта готовы! Виза на 90 дней, многократная<small>10:24</small></div><div class="m me">Ура! Билеты уже можно брать?<small>10:25</small></div><div class="stt"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg><span><b>Билеты выкуплены</b><br>ALA → CDG, 12 июня, 06:40</span></div><div class="m">Отправила папку на почту. Трансфер встретит с табличкой у выхода 4<small>10:41</small></div></div></div></section>
+
+<section class="ct"><svg class="sun" viewBox="0 0 470 470"><circle cx="235" cy="235" r="150" fill="#ff8d6b" opacity=".75"/><circle cx="235" cy="235" r="205" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/><g transform="translate(120 176) rotate(-14)" fill="#fff"><path d="M0 60c0-9 8-14 20-14h60L46 0h20l58 46h66c22 0 40 8 40 14s-18 14-40 14h-66L66 120H46l34-46H34L14 92H0l8-28z"/></g></svg><div class="w"><h2>Расскажите, куда хочется</h2><a class="btn btn--n">Собрать поездку</a></div></section>
+<footer><div class="w"><div class="logo"><svg viewBox="0 0 48 40" width="42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c9-1 14 4 19 11C27 14 34 8 45 6c-4 5-5 9-10 14 4 0 6 1 8 2-8 1-13 6-21 12C18 24 12 16 3 12z"/></svg>SAMGA</div><div><b>Страны</b><p>Европа</p><p>США и Канада</p><p>Азия</p></div><div><b>Услуги</b><p>Визы</p><p>Билеты</p><p>Страховки</p></div><div><b>Офис</b><p>Астана, пр. Мангилик Ел</p><p>+7 700 000 00 00</p></div></div></footer>
+<script>
+const Y='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4 12 6 6L20 6"/></svg>',N='<i>нет</i>';
+document.getElementById('tb').innerHTML=[['Анкета и пакет документов',Y,Y,Y],['Запись в визовый центр',Y,Y,Y],['Переводы документов','до 5 страниц','до 10 страниц','без ограничений'],['Бронь отеля и билетов',N,Y,'выкуп и замены'],['Страховка',N,'подберём','включена'],['План по дням и трансфер',N,N,Y],['Менеджер на связи','до подачи','до решения','до возвращения']].map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('');
+</script>
+</body>
+</html>

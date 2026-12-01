@@ -1,0 +1,236 @@
+---
+import Arrow from '../Arrow.astro';
+import { PERSON, UI } from '../../content/site';
+import { PROJECTS } from '../../content/projects';
+import { asset, tx, type Lang } from '../../content/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const still = `--still:url('${asset('lines/portrait-still.webp')}');--still-dark:url('${asset('lines/portrait-still-dark.webp')}')`;
+const index = [
+  ...PROJECTS.map((p) => ({ href: `#${p.slug}`, fig: p.figure, t: p.title, d: tx(p.kind, lang) })),
+  { href: '#sites', fig: 'wire', t: UI.sites.title[lang], d: lang === 'ru' ? 'Визы, обучение, клининг' : 'Visas, education, cleaning' },
+];
+---
+
+<section class="hero" data-scene="base" id="top">
+  <div class="hero__stage">
+    <div class="figure hero__figure" data-figure="portrait" role="img" aria-label={UI.hero.portrait[lang]}>
+      <span class="hero__still" style={still}></span>
+    </div>
+  </div>
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <h1>{PERSON.first[lang]}<br />{PERSON.last[lang]}</h1>
+      <p class="lead halo">{UI.hero.lead[lang]}</p>
+      <div class="hero__cta">
+        <a class="btn" href="#work">{UI.hero.work[lang]}</a>
+        <a class="btn btn--ghost" href="#contact">{UI.hero.talk[lang]}</a>
+      </div>
+    </div>
+    <nav class="hero__index" aria-label={UI.hero.index[lang]}>
+      {
+        index.map((i) => (
+          <a href={i.href} data-preview={i.fig}>
+            <span class="hero__t">
+              {i.t}
+              <Arrow />
+            </span>
+            <span class="hero__d">{i.d}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: min(calc(100svh - var(--header)), 1180px);
+    display: grid;
+    overflow: clip;
+  }
+  .hero__stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero__figure {
+    position: absolute;
+    right: max(calc((100vw - var(--wrap)) / 2 - 140px), 2vw);
+    bottom: 118px;
+    height: calc(100% - 118px - 14px);
+    max-height: 960px;
+    aspect-ratio: 356 / 330;
+  }
+  .hero__still {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    -webkit-mask: var(--still) 0 0 / 100% 100%;
+    mask: var(--still) 0 0 / 100% 100%;
+    transition: opacity 0.5s;
+  }
+  :global(:root[data-theme='dark']) .hero__still {
+    -webkit-mask-image: var(--still-dark);
+    mask-image: var(--still-dark);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .hero__still {
+      -webkit-mask-image: var(--still-dark);
+      mask-image: var(--still-dark);
+    }
+  }
+  :global(.lines-ready) .hero__still {
+    opacity: 0;
+  }
+  .hero__in {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .hero__text {
+    align-self: center;
+    padding-block: 24px 40px;
+    max-width: 620px;
+  }
+  h1 {
+    font-size: var(--s4);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    margin-inline-start: -0.04em;
+  }
+  .lead {
+    margin-top: clamp(20px, 2.4vw, 36px);
+    max-width: 25em;
+  }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: clamp(22px, 2.4vw, 36px);
+  }
+  .hero__index {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: clamp(14px, 1.7vw, 28px);
+    background: var(--bg);
+  }
+  .hero__index a {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: 16px 0 26px;
+    min-height: 118px;
+    border-top: 1.5px solid var(--fg);
+    text-decoration: none;
+  }
+  .hero__t {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--display);
+    font-variation-settings: 'SHRP' 100;
+    font-weight: 600;
+    font-size: clamp(1rem, 0.85rem + 0.5vw, 1.3rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .hero__t :global(svg) {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    align-self: center;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity 0.25s,
+      transform 0.35s var(--ease);
+  }
+  .hero__index a:hover :global(svg),
+  .hero__index a:focus-visible :global(svg) {
+    opacity: 1;
+    transform: none;
+  }
+  .hero__d {
+    font-size: var(--s-1);
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  @media (max-width: 1080px) {
+    .hero {
+      min-height: min(calc(100svh - var(--header)), 980px);
+    }
+    .hero__figure {
+      right: -4vw;
+      bottom: 172px;
+      height: min(100% - 172px - 10px, 58vw);
+      width: auto;
+    }
+    .hero__index {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .hero__index a {
+      min-height: 0;
+      padding-bottom: 18px;
+    }
+  }
+  /* планшет вертикально: текст над портретом */
+  @media (max-width: 1080px) and (min-height: 880px) {
+    .hero__text {
+      align-self: start;
+      padding-top: 36px;
+    }
+  }
+  @media (max-width: 720px) {
+    .hero {
+      min-height: 0;
+    }
+    .hero__stage {
+      position: relative;
+      inset: auto;
+      height: 86vw;
+      max-height: 400px;
+      order: -1;
+    }
+    .hero__figure {
+      right: auto;
+      left: 50%;
+      width: auto;
+      height: 100%;
+      bottom: 0;
+      translate: -46% 0;
+    }
+    .hero__text {
+      padding-block: 18px 34px;
+      max-width: none;
+    }
+    .hero__figure {
+      max-height: none;
+    }
+    h1 {
+      font-size: clamp(3.4rem, 17.4vw, 5.4rem);
+      line-height: 0.88;
+    }
+    .hero__cta {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .hero__index {
+      grid-template-columns: 1fr;
+    }
+    .hero__index a {
+      padding: 13px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .hero__t :global(svg) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

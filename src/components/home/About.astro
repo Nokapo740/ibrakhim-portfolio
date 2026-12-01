@@ -1,0 +1,227 @@
+---
+import { UI } from '../../content/site';
+import type { Lang } from '../../content/i18n';
+import { ROUTE_PROFILE } from '../../scripts/lines/formations';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const A = UI.about;
+// положение городов на профиле высот: x — доля ширины, низ черты лежит на линии рельефа
+const pos = [0.04, 0.5, 0.79];
+const foot = pos.map((u) => 90 - ROUTE_PROFILE(u, 1) * 86);
+const head = [60, 45, 25];
+---
+
+<section class="ab" data-scene="base" id="about">
+  <div class="wrap">
+    <div class="grid ab__head">
+      <h2 class="h2">{A.title[lang]}</h2>
+      <div class="ab__p halo">{A.p.map((t) => <p class="lead">{t[lang]}</p>)}</div>
+    </div>
+  </div>
+  <div class="ab__route">
+    <div class="figure" data-figure="strata"></div>
+    <ol>
+      {
+        A.stops.map((s, i) => (
+          <li class:list={[{ last: i === A.stops.length - 1 }]} style={`--x:${pos[i] * 100}%;--top:${head[i]}%;--h:${foot[i] - head[i]}%`}>
+            <b>{s.city[lang]}</b>
+            <span class="ab__alt">{s.alt[lang]}</span>
+            <span>{s.what[lang]}</span>
+            <span class="muted">{s.when[lang]}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <div class="wrap">
+    <p class="muted ab__note">{A.route[lang]}</p>
+    <div class="grid ab__cols halo">
+      <div class="ab__col ab__col--jobs">
+        <h3>{A.jobsTitle[lang]}</h3>
+        <ul>
+          {
+            A.jobs.map((j) => (
+              <li>
+                <b>{j.t[lang]}</b>
+                <span>{j.d[lang]}</span>
+                {j.y[lang] && <span class="muted">{j.y[lang]}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="ab__col ab__col--prizes">
+        <h3>{A.prizesTitle[lang]}</h3>
+        <ul>
+          {
+            A.prizes.map((j) => (
+              <li>
+                <b>{j.t[lang]}</b>
+                <span>{j.d[lang]}</span>
+                <span class="muted">{j.y[lang]}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="ab__col ab__col--tools">
+        <h3>{A.toolsTitle[lang]}</h3>
+        <p>{A.tools[lang]}</p>
+        <h3>{A.langsTitle[lang]}</h3>
+        <p>{A.langs[lang]}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ab {
+    padding-block: clamp(84px, 13vh, 160px);
+    overflow: clip;
+  }
+  .ab__head {
+    row-gap: 24px;
+  }
+  .ab__head h2 {
+    grid-column: 1 / span 5;
+  }
+  .ab__p {
+    grid-column: 6 / -1;
+    display: grid;
+    gap: 1em;
+  }
+  .ab__route {
+    position: relative;
+    height: clamp(420px, 46vw, 680px);
+    margin-top: clamp(10px, 2vh, 30px);
+  }
+  .ab__route .figure {
+    position: absolute;
+    inset: 0;
+  }
+  .ab__route ol {
+    position: absolute;
+    inset: 0;
+  }
+  .ab__route li {
+    position: absolute;
+    left: max(var(--x), var(--gutter));
+    top: var(--top);
+    display: grid;
+    font-size: var(--s-1);
+    line-height: 1.4;
+    padding-inline-start: 14px;
+    border-inline-start: 1.5px solid var(--fg);
+    height: var(--h);
+    align-content: start;
+  }
+  .ab__route li.last {
+    left: auto;
+    right: calc(100% - var(--x));
+    padding-inline: 0 14px;
+    border-inline: 0 solid var(--fg);
+    border-inline-end-width: 1.5px;
+    text-align: end;
+  }
+  .ab__route b {
+    font-family: var(--display);
+    font-variation-settings: 'SHRP' 100;
+    font-size: var(--s1);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .ab__alt {
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 6px;
+  }
+  .ab__note {
+    font-size: var(--s-1);
+    margin-top: 8px;
+  }
+  .ab__cols {
+    margin-top: clamp(48px, 8vh, 96px);
+    row-gap: 48px;
+  }
+  .ab__col h3 {
+    font-size: var(--s1);
+    font-weight: 600;
+    padding-bottom: 14px;
+  }
+  .ab__col--jobs {
+    grid-column: 1 / span 4;
+  }
+  .ab__col--prizes {
+    grid-column: 5 / span 5;
+  }
+  .ab__col--tools {
+    grid-column: 10 / -1;
+  }
+  .ab__col--tools p + h3 {
+    margin-top: 32px;
+  }
+  .ab__col li {
+    display: grid;
+    gap: 2px;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .ab__col b {
+    font-weight: 600;
+  }
+  .ab__col span {
+    font-size: var(--s-1);
+  }
+  @media (max-width: 980px) {
+    .ab__head h2,
+    .ab__p {
+      grid-column: 1 / -1;
+    }
+    .ab__col--jobs,
+    .ab__col--prizes {
+      grid-column: span 6;
+    }
+    .ab__col--tools {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 720px) {
+    .ab__route {
+      height: 560px;
+      margin-top: 24px;
+    }
+    .ab__route .figure {
+      inset: 45% 0 0;
+    }
+    .ab__route ol {
+      position: relative;
+      inset: auto;
+      display: grid;
+      gap: 14px;
+      width: min(100% - 2 * var(--gutter), var(--wrap));
+      margin-inline: auto;
+    }
+    .ab__route li,
+    .ab__route li.last {
+      position: static;
+      height: auto;
+      padding-inline: 14px 0;
+      border-inline: 1.5px solid var(--fg);
+      border-inline-end: 0;
+      text-align: start;
+      grid-template-columns: 1fr auto;
+      column-gap: 12px;
+    }
+    .ab__alt {
+      margin: 0;
+      align-self: end;
+    }
+    .ab__col--jobs,
+    .ab__col--prizes {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,242 @@
+---
+import type { Lang } from '../content/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+
+/* Фразы из ролика проекта, задержки из его демо-сценария (ui/mocks/scenario.json). */
+const script = [
+  { from: 'RU', to: 'EN', src: 'Добрый день! Сегодня я покажу, как мы переводим живую речь.', dst: "Good afternoon! Today I'll show you how we translate live speech.", ms: [380, 290, 700], clone: true },
+  { from: 'KK', to: 'RU', src: 'Біз үш тілде сөйлейміз.', dst: 'Мы говорим на трёх языках.', ms: [350, 420, 830], clone: true },
+  { from: 'RU', to: 'KK', src: 'Конечно, я готов.', dst: 'Әрине, мен дайынмын.', ms: [350, 420, 830], clone: false },
+];
+const t = {
+  live: ru ? 'Сессия идёт' : 'Session running',
+  heard: ru ? 'Услышал' : 'Heard',
+  says: ru ? 'Говорит' : 'Says',
+  clone: ru ? 'клон голоса' : 'voice clone',
+  std: ru ? 'стандартный голос' : 'standard voice',
+  lat: ru ? 'От конца фразы до перевода' : 'From the end of the phrase to the translation',
+  stt: ru ? 'речь' : 'speech',
+  mt: ru ? 'перевод' : 'translation',
+  tts: ru ? 'голос' : 'voice',
+  pick: ru ? 'Направление перевода' : 'Translation direction',
+  note: ru ? 'Демонстрация без звука. Фразы из ролика, задержки из демо-сценария проекта.' : 'Demo without sound. Phrases come from the film, latencies from the project demo scenario.',
+  ms: ru ? 'мс' : 'ms',
+};
+---
+
+<div class="live" data-live data-script={JSON.stringify(script)} data-clone={t.clone} data-std={t.std} data-ms={t.ms}>
+  <div class="live__bar">
+    <span class="live__status"><i></i>{t.live}</span>
+    <div class="live__dirs" role="group" aria-label={t.pick}>
+      {script.map((s, i) => <button type="button" data-dir={i} aria-pressed={i === 0 ? 'true' : 'false'}>{s.from} → {s.to}</button>)}
+    </div>
+  </div>
+  <div class="live__body">
+    <canvas class="live__vu" data-vu="in" width="120" height="240" aria-hidden="true"></canvas>
+    <div class="live__text">
+      <div class="live__line">
+        <span class="live__tag" data-from-tag>{t.heard} · RU</span>
+        <p class="live__src" data-src>{script[0].src}</p>
+      </div>
+      <div class="live__line">
+        <span class="live__tag"><span data-to-tag>{t.says} · EN</span>, <span data-voice>{t.clone}</span></span>
+        <p class="live__dst" data-dst aria-live="off">{script[0].dst}</p>
+      </div>
+    </div>
+    <canvas class="live__vu" data-vu="out" width="120" height="240" aria-hidden="true"></canvas>
+  </div>
+  <div class="live__lat">
+    <div class="live__latrow">
+      <span>{t.lat}</span>
+      <b><span data-total>1370</span> {t.ms}</b>
+    </div>
+    <div class="live__track" aria-hidden="true"><i data-seg="0"></i><i data-seg="1"></i><i data-seg="2"></i></div>
+    <div class="live__legend">
+      <span>{t.stt} <b data-ms0>380</b></span>
+      <span>{t.mt} <b data-ms1>290</b></span>
+      <span>{t.tts} <b data-ms2>700</b></span>
+    </div>
+  </div>
+</div>
+<p class="live__note">{t.note}</p>
+
+<style>
+  .live {
+    --coral: #ff7a66;
+    --amber: #f5c24b;
+    --cyan: #46c9ee;
+    width: min(100%, 980px);
+    margin: clamp(36px, 6vh, 72px) auto 0;
+    border-radius: 18px;
+    background: rgb(16 24 48 / 0.86);
+    box-shadow:
+      inset 0 0 0 1px rgb(160 180 240 / 0.16),
+      0 50px 110px -30px rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(10px);
+    color: #eef2ff;
+    text-align: start;
+  }
+  .live__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px clamp(16px, 2.2vw, 26px);
+    border-bottom: 1px solid rgb(160 180 240 / 0.13);
+    font-size: var(--s-1);
+  }
+  .live__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .live__status i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3ddc97;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  .live__dirs {
+    display: flex;
+    gap: 4px;
+  }
+  .live__dirs button {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+    color: #a9b5d6;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .live__dirs button:hover {
+    color: #fff;
+  }
+  .live__dirs button[aria-pressed='true'] {
+    background: rgb(160 180 240 / 0.17);
+    color: #fff;
+  }
+  .live__body {
+    display: grid;
+    grid-template-columns: clamp(44px, 7vw, 92px) minmax(0, 1fr) clamp(44px, 7vw, 92px);
+    gap: clamp(14px, 2.4vw, 32px);
+    align-items: stretch;
+    padding: clamp(20px, 3vw, 38px) clamp(16px, 2.2vw, 26px);
+  }
+  .live__vu {
+    width: 100%;
+    height: 100%;
+    min-height: 190px;
+  }
+  .live__text {
+    display: grid;
+    gap: clamp(22px, 3vw, 36px);
+    align-content: center;
+  }
+  .live__tag {
+    display: block;
+    font-size: var(--s-1);
+    color: #9aa6c6;
+    margin-bottom: 8px;
+  }
+  .live__src,
+  .live__dst {
+    font-family: var(--display);
+    font-variation-settings: 'SHRP' 100;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 0.9rem + 1.5vw, 2.1rem);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    min-height: 2.44em;
+    text-wrap: balance;
+  }
+  .live__src {
+    color: #b9c4e4;
+  }
+  .live__dst :global(span) {
+    transition: opacity 0.2s;
+  }
+  .live__lat {
+    padding: 16px clamp(16px, 2.2vw, 26px) 20px;
+    border-top: 1px solid rgb(160 180 240 / 0.13);
+    font-size: var(--s-1);
+    color: #a9b5d6;
+  }
+  .live__latrow,
+  .live__legend {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .live__lat b {
+    color: #fff;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .live__track {
+    display: flex;
+    gap: 3px;
+    height: 8px;
+    margin: 12px 0 10px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgb(160 180 240 / 0.1);
+  }
+  .live__track i {
+    width: 0;
+    background: var(--c);
+    transition: width linear;
+  }
+  .live__track i:nth-child(1) {
+    --c: var(--coral);
+  }
+  .live__track i:nth-child(2) {
+    --c: var(--amber);
+  }
+  .live__track i:nth-child(3) {
+    --c: var(--cyan);
+  }
+  .live__legend {
+    justify-content: flex-start;
+    gap: 6px 22px;
+  }
+  .live__note {
+    width: min(100%, 980px);
+    margin: 14px auto 0;
+    font-size: var(--s-1);
+    color: var(--muted);
+  }
+  @media (max-width: 640px) {
+    .live__body {
+      grid-template-columns: 1fr 1fr;
+    }
+    .live__text {
+      grid-column: 1 / -1;
+      order: 1;
+    }
+    .live__vu {
+      min-height: 0;
+      height: 64px;
+      order: 2;
+    }
+  }
+</style>
+
+<script>
+  import { mountLive } from '../scripts/live';
+  document.querySelectorAll<HTMLElement>('[data-live]').forEach(mountLive);
+</script>

@@ -1,0 +1,75 @@
+---
+import Arrow from '../Arrow.astro';
+import Facts from '../Facts.astro';
+import LiveTranslator from '../LiveTranslator.astro';
+import { UI } from '../../content/site';
+import { bySlug } from '../../content/projects';
+import { tx, url, type Lang } from '../../content/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = bySlug('translator');
+---
+
+<section class="rt" data-scene="translator" id="translator">
+  <div class="figure-track"><div class="figure" data-figure="waves"></div></div>
+  <div class="wrap">
+    <div class="rt__head">
+      <h2 class="h2" style="view-transition-name:t-translator">Realtime<br />Translator</h2>
+      <p class="lead halo">{tx(p.summary, lang)}</p>
+    </div>
+    <LiveTranslator lang={lang} />
+    <div class="rt__foot">
+      <Facts project={p} lang={lang} row />
+      <a class="btn" href={url('/work/translator', lang)}>{UI.chapter.open[lang]} <Arrow /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rt {
+    padding-block: clamp(96px, 15vh, 190px) clamp(80px, 12vh, 150px);
+    overflow: clip;
+  }
+  .figure {
+    --figure-line: #46c9ee;
+    --figure-alpha: 0.92;
+    top: 6vh;
+    height: 88vh;
+    width: 104%;
+    margin-inline-start: -2%;
+  }
+  .rt__head {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: clamp(18px, 2vw, 30px);
+  }
+  .rt__head h2 {
+    font-size: clamp(3rem, 0.8rem + 8.6vw, 9.4rem);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+  }
+  .lead {
+    max-width: 33em;
+    color: var(--fg);
+  }
+  .rt__foot {
+    margin-top: clamp(40px, 7vh, 84px);
+    display: grid;
+    gap: 36px;
+    justify-items: start;
+  }
+  .rt__foot :global(.facts) {
+    width: 100%;
+  }
+  @media (max-width: 720px) {
+    .rt__head {
+      justify-items: start;
+      text-align: start;
+    }
+  }
+</style>

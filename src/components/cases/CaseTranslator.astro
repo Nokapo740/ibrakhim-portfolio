@@ -1,0 +1,575 @@
+---
+import Shot from '../Shot.astro';
+import LiveTranslator from '../LiveTranslator.astro';
+import { asset, type Lang } from '../../content/i18n';
+import { UI } from '../../content/site';
+import windowImg from '../../assets/rt/window.png';
+import pipeline from '../../assets/rt/pipeline.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+const t = (a: string, b: string) => (ru ? a : b);
+
+/* Задержки из ui/mocks/scenario.json, бюджет — LATENCY_BUDGET_MS из контракта проекта. */
+const MAX = 3000;
+const BUDGET = 2500;
+const rows = [
+  { dir: 'RU → EN', voice: t('клон голоса', 'voice clone'), ms: [380, 290, 700] },
+  { dir: 'RU → KK', voice: t('стандартный голос', 'standard voice'), ms: [350, 420, 830] },
+];
+const seg = [t('речь', 'speech'), t('перевод', 'translation'), t('голос', 'voice')];
+const fmt = (n: number) => (n / 1000).toLocaleString(ru ? 'ru-RU' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+const server = [
+  { n: t('Фразы', 'Phrases'), m: 'Silero VAD', d: t('режет поток по паузам', 'cuts the stream at pauses') },
+  { n: t('Речь', 'Speech'), m: 'Whisper', d: t('распознаёт', 'recognises') },
+  { n: t('Перевод', 'Translation'), m: 'NLLB-200', d: t('переводит', 'translates') },
+  { n: t('Голос', 'Voice'), m: 'XTTS-v2, MMS', d: t('озвучивает', 'speaks') },
+];
+const langs = ['RU', 'EN', 'KK'];
+const notes: [string, string][] = [
+  [t('Черновик не похож на результат', 'A draft does not look like a result'), t('Пока фраза распознаётся, она бледная, курсивом и с мигающим курсором. После паузы становится обычной.', 'While a phrase is being recognised it is pale, italic and has a blinking cursor. After a pause it turns regular.')],
+  [t('Перевод крупнее оригинала', 'The translation is larger than the original'), t('Глаз сразу попадает в нужную строку. Исходная речь остаётся рядом для проверки.', 'The eye lands on the right line. The original speech stays next to it for checking.')],
+  [t('Задержка видна всегда', 'Latency is always visible'), t('Итог зелёный, пока укладывается в 2,5 секунды, и красный, если нет.', 'The total is green while it fits into 2.5 seconds and red when it does not.')],
+  [t('Связь словами и цветом', 'Connection in words and colour'), t('Точка меняет цвет, рядом написано: подключение, на связи, нет связи.', 'The dot changes colour and the text says: connecting, online, offline.')],
+];
+---
+
+<section class="rx" data-scene="translator2">
+  <div class="wrap">
+    <div class="rx__head">
+      <h2 class="h2">{t('Как это звучит для слушателя', 'What the listener gets')}</h2>
+      <p class="lead">
+        {t('Говорящий не делает пауз и ничего не нажимает. Фраза заканчивается, и собеседник слышит её на своём языке.', 'The speaker does not pause or press anything. The phrase ends, and the listener hears it in their language.')}
+      </p>
+    </div>
+    <LiveTranslator lang={lang} />
+  </div>
+</section>
+
+<section class="rx rx--lat" data-scene="translator2">
+  <div class="wrap">
+    <div class="grid rx__row">
+      <h2 class="h2">{t('Куда уходит время', 'Where the time goes')}</h2>
+      <p class="lead">
+        {t('От конца фразы до первого звука перевода. Три модели работают по очереди, вместе они должны уложиться в 2,5 секунды.', 'From the end of the phrase to the first sound of the translation. Three models work in turn and together must fit into 2.5 seconds.')}
+      </p>
+    </div>
+    <figure class="lat">
+      {
+        rows.map((r) => {
+          const total = r.ms.reduce((a, b) => a + b, 0);
+          return (
+            <div class="lat__row">
+              <div class="lat__name">
+                <b>{r.dir}</b>
+                <span>{r.voice}</span>
+              </div>
+              <div class="lat__track">
+                {r.ms.map((ms, i) => (
+                  <i class={`c${i}`} style={`width:${(ms / MAX) * 100}%`}>
+                    <span>{seg[i]}</span>
+                    <b>{ms}</b>
+                  </i>
+                ))}
+                <em style={`left:${(total / MAX) * 100}%`}>
+                  {fmt(total)} {t('с', 's')}
+                </em>
+              </div>
+            </div>
+          );
+        })
+      }
+      <div class="lat__axis" aria-hidden="true">
+        {[0, 0.5, 1, 1.5, 2, 2.5, 3].map((s) => <span style={`left:${(s / 3) * 100}%`}>{s.toLocaleString(ru ? 'ru-RU' : 'en-US')}</span>)}
+        <u style={`left:${(BUDGET / MAX) * 100}%`}><span>{t('бюджет 2,5 с', 'budget 2.5 s')}</span></u>
+      </div>
+      <figcaption>{t('Миллисекунды из демо-сценария проекта, шкала в секундах.', 'Milliseconds from the project demo scenario, axis in seconds.')}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="rx" data-scene="translator">
+  <div class="wrap">
+    <div class="grid rx__row">
+      <h2 class="h2">{t('Ноутбук слушает, сервер переводит', 'The laptop listens, the server translates')}</h2>
+      <p class="lead">
+        {t('На ноутбуке остаётся только звук, видеокарта ему не нужна. Все модели открытые, платных API нет.', 'Only sound stays on the laptop, it needs no graphics card. All models are open, there are no paid APIs.')}
+      </p>
+    </div>
+    <div class="arch">
+      <div class="arch__box arch__lap">
+        <h3>{t('Ноутбук', 'Laptop')}</h3>
+        <div class="arch__nodes">
+          <div><b>{t('Микрофон', 'Microphone')}</b><span>{t('эхоподавление', 'echo cancelling')}</span></div>
+          <div><b>{t('Динамик', 'Speaker')}</b><span>{t('перевод голосом', 'spoken translation')}</span></div>
+        </div>
+      </div>
+      <div class="arch__wires" aria-hidden="true">
+        <div class="arch__w arch__w--in"><span>16 {t('кГц', 'kHz')}</span></div>
+        <div class="arch__w arch__w--out"><span>24 {t('кГц', 'kHz')}</span></div>
+      </div>
+      <div class="arch__box arch__srv">
+        <h3>{t('Сервер', 'Server')}</h3>
+        <ol>
+          {server.map((s) => (
+            <li>
+              <b>{s.n}</b>
+              <span>{s.m}</span>
+              <small>{s.d}</small>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <div class="grid mx">
+      <div class="mx__t">
+        <h3>{t('Чьим голосом звучит', 'Whose voice it is')}</h3>
+        <p>
+          {t('На русском и английском перевод говорит клон вашего голоса, его строят по 15–30 секундам речи. На казахском пока стандартный голос.', 'In Russian and English the translation uses a clone of your voice built from 15–30 seconds of speech. Kazakh uses a standard voice for now.')}
+        </p>
+      </div>
+      <table class="mx__tb">
+        <thead>
+          <tr>
+            <th scope="col">{t('с какого', 'from')}</th>
+            {langs.map((l) => <th scope="col">{t('на', 'to')} {l}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {langs.map((a) => (
+            <tr>
+              <th scope="row">{a}</th>
+              {langs.map((b) => (
+                <td class:list={[{ no: a === b, cl: a !== b && b !== 'KK' }]}>{a === b ? '' : b === 'KK' ? t('стандартный', 'standard') : t('ваш голос', 'your voice')}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="rx" data-scene="translator2">
+  <div class="wrap">
+    <div class="grid rx__row">
+      <h2 class="h2">{t('Два окна для двух задач', 'Two windows for two jobs')}</h2>
+      <p class="lead">
+        {t('Говорящему нужно маленькое окно, которое не отвлекает. Разработчику нужно видеть, на каком шаге фраза сломалась.', 'The speaker needs a small window that does not distract. The developer needs to see at which step a phrase went wrong.')}
+      </p>
+    </div>
+    <div class="grid two">
+      <Shot class="two__a" src={windowImg} alt={t('Окно субтитров переводчика', 'Translator subtitle window')} title={t('Окно субтитров', 'Subtitle window')} widths={[480, 900, 1380]} sizes="(max-width: 860px) 92vw, 440px" />
+      <ul class="two__n">
+        {notes.map(([a, b]) => (
+          <li>
+            <h3>{a}</h3>
+            <p>{b}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <Shot class="pipe" src={pipeline} alt={t('Панель цепочки распознавания и перевода', 'Recognition and translation pipeline panel')} title={t('Панель цепочки', 'Pipeline panel')} text={t('У каждой фразы четыре шага: что услышал Whisper, что ушло в перевод, что вернулось и сколько заняла озвучка. Слева журнал событий. Запущено на демо-сценарии.', 'Each phrase has four steps: what Whisper heard, what went to translation, what came back and how long the voice took. The event log is on the left. Running on the demo scenario.')} />
+  </div>
+</section>
+
+<section class="rx rx--film" data-scene="translator">
+  <div class="wrap">
+    <h2 class="h2">{t('Ролик о проекте', 'Project film')}</h2>
+    <video class="screen" controls preload="none" playsinline poster={asset('media/translator-poster.webp')} src={asset('media/translator-promo.mp4')} aria-label={UI.case.watch[lang]} width="1280" height="720"></video>
+  </div>
+</section>
+
+<style>
+  .rx {
+    padding-block: clamp(72px, 11vh, 140px);
+  }
+  .rx__head {
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+    text-align: center;
+  }
+  .rx__row {
+    row-gap: 22px;
+    align-items: end;
+  }
+  .rx__row h2 {
+    grid-column: 1 / span 6;
+  }
+  .rx__row p {
+    grid-column: 7 / -1;
+  }
+  .rx--lat {
+    padding-top: 0;
+  }
+
+  .lat {
+    margin-top: clamp(48px, 8vh, 96px);
+    display: grid;
+    gap: 34px;
+    --c0: #ff7a66;
+    --c1: #f5c24b;
+    --c2: #46c9ee;
+  }
+  .lat__row {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+  .lat__name b {
+    display: block;
+    font: 600 var(--s1) / 1.1 var(--display);
+    letter-spacing: -0.02em;
+  }
+  .lat__name span {
+    color: var(--muted);
+    font-size: var(--s-1);
+  }
+  .lat__track {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    height: 86px;
+  }
+  .lat__track i {
+    font-style: normal;
+    color: #070b1a;
+    padding: 12px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    font-size: var(--s-1);
+    line-height: 1.1;
+    min-width: 0;
+  }
+  .lat__track i b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .lat__track i.c0 {
+    background: var(--c0);
+  }
+  .lat__track i.c1 {
+    background: var(--c1);
+  }
+  .lat__track i.c2 {
+    background: var(--c2);
+  }
+  .lat__track em {
+    position: absolute;
+    top: 50%;
+    translate: 18px -50%;
+    font: 700 clamp(1.6rem, 1rem + 2vw, 3rem) / 1 var(--display);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .lat__axis {
+    position: relative;
+    height: 30px;
+    margin-inline-start: 194px;
+    border-top: 1px solid var(--rule);
+    font-size: var(--s-1);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .lat__axis > span {
+    position: absolute;
+    top: 8px;
+    translate: -50% 0;
+  }
+  .lat__axis > span:first-child {
+    translate: 0 0;
+  }
+  .lat__axis u {
+    position: absolute;
+    bottom: 100%;
+    height: 250px;
+    border-left: 1.5px dashed #ff7a66;
+    text-decoration: none;
+  }
+  .lat__axis u span {
+    position: absolute;
+    top: -6px;
+    left: 10px;
+    white-space: nowrap;
+    color: #ff9c8c;
+  }
+  .lat figcaption {
+    color: var(--muted);
+    font-size: var(--s-1);
+    margin-inline-start: 194px;
+  }
+
+  .arch {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(90px, 160px) minmax(0, 1fr);
+    margin-top: clamp(48px, 8vh, 96px);
+    align-items: stretch;
+  }
+  .arch__box {
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: rgb(20 30 62 / 0.6);
+    padding: 22px 24px 24px;
+  }
+  .arch__box h3 {
+    font-size: var(--s1);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .arch__nodes {
+    display: grid;
+    gap: 12px;
+  }
+  .arch__nodes div,
+  .arch__srv li {
+    border-radius: 10px;
+    background: rgb(160 180 240 / 0.1);
+    padding: 16px 18px;
+    display: grid;
+    gap: 2px;
+    align-content: start;
+    min-height: 104px;
+  }
+  .arch__nodes span,
+  .arch__srv span,
+  .arch__srv small {
+    color: var(--muted);
+    font-size: var(--s-1);
+  }
+  .arch__srv ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    height: calc(100% - 52px);
+  }
+  .arch__srv li {
+    border-top: 3px solid #46c9ee;
+  }
+  .arch__srv li:nth-child(1) {
+    border-color: #ff7a66;
+  }
+  .arch__srv li:nth-child(2) {
+    border-color: #ff9d5c;
+  }
+  .arch__srv li:nth-child(3) {
+    border-color: #f5c24b;
+  }
+  .arch__srv b,
+  .arch__nodes b {
+    font-size: 1.12rem;
+    font-weight: 600;
+  }
+  .arch__wires {
+    display: grid;
+    align-content: center;
+    gap: 92px;
+    padding-top: 44px;
+  }
+  .arch__w {
+    position: relative;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #46c9ee 0 8px, transparent 8px 18px) 0 0 / 18px 2px;
+    animation: run 0.7s linear infinite;
+  }
+  .arch__w--out {
+    background-image: repeating-linear-gradient(90deg, #f5c24b 0 8px, transparent 8px 18px);
+    animation-direction: reverse;
+  }
+  .arch__w span {
+    position: absolute;
+    inset: -30px 0 auto;
+    text-align: center;
+    font-size: var(--s-1);
+    color: var(--muted);
+  }
+  @keyframes run {
+    to {
+      background-position: 18px 0;
+    }
+  }
+
+  .mx {
+    margin-top: clamp(56px, 10vh, 120px);
+    row-gap: 28px;
+    align-items: start;
+  }
+  .mx__t {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: 12px;
+  }
+  .mx h3 {
+    font-size: var(--s2);
+    font-weight: 600;
+  }
+  .mx__t p {
+    color: var(--muted);
+    max-width: 32em;
+  }
+  .mx__tb {
+    grid-column: 7 / -1;
+    border-collapse: separate;
+    border-spacing: 6px;
+    width: calc(100% + 12px);
+    margin: -6px;
+    table-layout: fixed;
+  }
+  .mx__tb th {
+    font-weight: 500;
+    color: var(--muted);
+    text-align: start;
+    padding: 4px 10px;
+    font-size: var(--s-1);
+  }
+  .mx__tb tbody th {
+    color: var(--fg);
+    font: 600 1.2rem var(--display);
+  }
+  .mx__tb td {
+    height: 70px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgb(160 180 240 / 0.1);
+    font-size: var(--s-1);
+    line-height: 1.2;
+  }
+  .mx__tb td.cl {
+    background: #f5c24b;
+    color: #1a1304;
+    font-weight: 500;
+  }
+  .mx__tb td.no {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .two {
+    margin-top: clamp(40px, 7vh, 84px);
+    row-gap: 36px;
+    align-items: center;
+  }
+  .rx :global(.two__a) {
+    grid-column: 1 / span 5;
+  }
+  .two__n {
+    grid-column: 7 / -1;
+    display: grid;
+  }
+  .two__n li {
+    border-top: 1px solid var(--rule);
+    padding: 22px 0;
+    display: grid;
+    gap: 6px;
+  }
+  .two__n h3 {
+    font-size: var(--s1);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .two__n p {
+    color: var(--muted);
+  }
+  .rx :global(.pipe) {
+    margin-top: clamp(56px, 10vh, 120px);
+  }
+  .rx--film h2 {
+    margin-bottom: clamp(28px, 5vh, 56px);
+  }
+  video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  @media (max-width: 860px) {
+    .rx__head {
+      justify-items: start;
+      text-align: start;
+    }
+    .rx__row h2,
+    .rx__row p,
+    .mx__t,
+    .mx__tb,
+    .rx :global(.two__a),
+    .two__n {
+      grid-column: 1 / -1;
+    }
+    .lat__row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .lat__name {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+    .lat__axis,
+    .lat figcaption {
+      margin-inline-start: 0;
+    }
+    .lat__track {
+      height: 64px;
+    }
+    .lat__track i {
+      padding: 8px 6px;
+      font-size: 0.68rem;
+    }
+    .lat__track em {
+      translate: 8px -50%;
+      font-size: 1.4rem;
+    }
+    .lat__axis u {
+      height: 230px;
+    }
+    .lat__axis u span {
+      left: auto;
+      right: 8px;
+    }
+    .mx__tb {
+      border-spacing: 4px;
+      width: calc(100% + 8px);
+      margin: -4px;
+    }
+    .mx__tb th {
+      padding: 4px 6px;
+    }
+    .mx__tb th:first-child {
+      width: 62px;
+    }
+    .mx__tb td {
+      padding: 8px 6px;
+      font-size: 0.76rem;
+    }
+    .arch {
+      grid-template-columns: 1fr;
+    }
+    .arch__wires {
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      height: 84px;
+      padding: 0;
+      justify-items: center;
+    }
+    .arch__w {
+      width: 84px;
+      rotate: 90deg;
+      align-self: center;
+    }
+    .arch__w span {
+      inset: 12px 0 auto;
+    }
+    .arch__srv ol {
+      grid-template-columns: 1fr 1fr;
+      height: auto;
+    }
+  }
+</style>

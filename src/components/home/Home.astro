@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from './Hero.astro';
+import ChapterGeo from './ChapterGeo.astro';
+import ChapterTranslator from './ChapterTranslator.astro';
+import ChapterQadam from './ChapterQadam.astro';
+import ChapterGF from './ChapterGF.astro';
+import Sites from './Sites.astro';
+import Services from './Services.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
+import { PERSON, UI } from '../../content/site';
+import { tx, type Lang } from '../../content/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Base
+  lang={lang}
+  path="/"
+  home
+  title={`${tx(PERSON.name, lang)}, ${tx(PERSON.role, lang)}`}
+  description={UI.hero.lead[lang]}
+>
+  <Hero lang={lang} />
+  <div id="work">
+    <ChapterGeo lang={lang} />
+    <ChapterTranslator lang={lang} />
+    <ChapterQadam lang={lang} />
+    <ChapterGF lang={lang} />
+  </div>
+  <Sites lang={lang} />
+  <Services lang={lang} />
+  <About lang={lang} />
+  <Contact lang={lang} />
+</Base>

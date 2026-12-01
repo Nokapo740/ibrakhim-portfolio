@@ -1,0 +1,416 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import Arrow from '../Arrow.astro';
+import { UI } from '../../content/site';
+import type { Lang } from '../../content/i18n';
+import shD from '../../assets/sites/shekara-d.webp';
+import shM from '../../assets/sites/shekara-m.webp';
+import saD from '../../assets/sites/samga-d.webp';
+import saM from '../../assets/sites/samga-m.webp';
+import paD from '../../assets/sites/parallel-d.webp';
+import paM from '../../assets/sites/parallel-m.webp';
+import diD from '../../assets/sites/dialekt-d.webp';
+import diM from '../../assets/sites/dialekt-m.webp';
+import peD from '../../assets/sites/pena-d.webp';
+import peM from '../../assets/sites/pena-m.webp';
+import poD from '../../assets/sites/polden-d.webp';
+import poM from '../../assets/sites/polden-m.webp';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+const t = (a: string, b: string) => (ru ? a : b);
+const S = UI.sites;
+
+interface Item {
+  d: ImageMetadata;
+  m: ImageMetadata;
+  name: string;
+  text: string;
+  bg: string;
+}
+const groups: { id: string; title: string; text: string; items: Item[] }[] = [
+  {
+    id: 'visa',
+    title: S.visa[lang],
+    text: t(
+      'Клиент спрашивает две вещи: сколько стоит и когда ближайшая запись. Ответы стоят в первом экране, документы и сроки идут следом.',
+      'A client asks two things: what it costs and when the next slot is. The answers are on the first screen, documents and terms follow.',
+    ),
+    items: [
+      { d: shD, m: shM, bg: '#ffc800', name: 'Шекара', text: t('Визовый центр. Табло стран с записью и ценой, калькулятор, список документов по роду занятий.', 'Visa centre. A country board with slots and prices, a calculator, documents by occupation.') },
+      { d: saD, m: saM, bg: '#8ec8f2', name: 'Samga', text: t('Визы и поездки. Направления в иллюминаторах, папка поездки, сравнение пакетов.', 'Visas and trips. Destinations in plane windows, a trip folder, package comparison.') },
+    ],
+  },
+  {
+    id: 'edu',
+    title: S.edu[lang],
+    text: t(
+      'Решают двое: ученик смотрит, интересно ли, а родитель, будет ли результат. Поэтому на странице есть и пробное задание, и отчёт за неделю.',
+      'Two people decide: the student checks whether it is interesting, the parent whether it works. So the page has a sample task and a weekly report.',
+    ),
+    items: [
+      { d: paD, m: paM, bg: '#2b3dff', name: 'Параллель', text: t('Подготовка к ЕНТ. План до нужного балла, расписание недели, отчёты родителям.', 'Exam preparation. A plan to the target score, a weekly timetable, reports for parents.') },
+      { d: diD, m: diM, bg: '#ded3ff', name: 'Диалект', text: t('Языковой центр. Уровни через реальные навыки, тест за семь минут, места в группах.', 'Language centre. Levels through real skills, a seven-minute test, seats in groups.') },
+    ],
+  },
+  {
+    id: 'clean',
+    title: S.clean[lang],
+    text: t(
+      'Уборку заказывают быстро и сравнивают по цене. Расчёт цены стоит рядом с заголовком, а доверие добирают чек-лист и фотоотчёт.',
+      'Cleaning is ordered fast and compared by price. The estimate sits next to the headline, a checklist and a photo report add trust.',
+    ),
+    items: [
+      { d: peD, m: peM, bg: '#9fe1e3', name: 'Пена', text: t('Уборка квартир. Цена считается в первом экране, чек-лист разложен по комнатам.', 'Home cleaning. The price is counted on the first screen, the checklist goes room by room.') },
+      { d: poD, m: poM, bg: '#ffd02e', name: 'Полдень', text: t('Клининг для офисов. Смены на часах, регламент таблицей, тариф за метр.', 'Office cleaning. Shifts on a clock, a schedule table, a rate per square metre.') },
+    ],
+  },
+];
+---
+
+<section class="st" data-scene="base" id="sites">
+  <div class="wrap">
+    <div class="grid st__head">
+      <h2 class="h2">{S.title[lang]}</h2>
+      <div class="figure" data-figure="wire"></div>
+      <p class="lead halo">{S.intro[lang]}</p>
+    </div>
+    {
+      groups.map((g, gi) => (
+        <div class:list={['grid', 'st__group', { flip: gi % 2 === 1 }]} id={`sites-${g.id}`}>
+          <div class="st__gt">
+            <h3>{g.title}</h3>
+            <p>{g.text}</p>
+          </div>
+          {g.items.map((i, k) => (
+            <div class:list={['st__item', k ? 'b' : 'a']}>
+              <button class="st__card" type="button" data-full data-d={i.d.src} data-m={i.m.src} data-name={i.name} style={`--c:${i.bg}`} aria-label={`${S.open[lang]}: ${i.name}`}>
+                <span class="st__view">
+                  <Picture src={i.d} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 800px" quality={74} alt={`${i.name}, ${S.rebuilt[lang]}`} />
+                </span>
+                <span class="st__open" aria-hidden="true">{S.open[lang]}</span>
+              </button>
+              <p class="st__cap">
+                <b>{i.name}</b>
+                <span>{i.text}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+
+  <dialog class="st__box" data-box aria-label={S.title[lang]}>
+    <div class="st__bar">
+      <p><b data-name></b> <span>{S.rebuilt[lang]}</span></p>
+      <div class="st__seg" role="group" aria-label={t('Вид', 'View')}>
+        <button type="button" data-mode="d" aria-pressed="true">{S.desktop[lang]}</button>
+        <button type="button" data-mode="m" aria-pressed="false">{S.mobile[lang]}</button>
+      </div>
+      <div class="st__nav">
+        <button type="button" data-go="-1" aria-label={S.prev[lang]}><Arrow back /></button>
+        <button type="button" data-go="1" aria-label={S.next[lang]}><Arrow /></button>
+        <button type="button" data-close aria-label={UI.nav.close[lang]}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="st__scroll" tabindex="0"><img alt="" data-img /></div>
+  </dialog>
+</section>
+
+<style>
+  .st {
+    padding-block: clamp(84px, 13vh, 160px) clamp(40px, 6vh, 80px);
+  }
+  .st__head {
+    row-gap: 28px;
+    align-items: end;
+  }
+  .st__head h2 {
+    grid-column: 1 / span 6;
+  }
+  .figure {
+    position: relative;
+    grid-column: 7 / -1;
+    aspect-ratio: 2.5;
+  }
+  .st__head p {
+    grid-column: 1 / span 9;
+    max-width: 46em;
+  }
+  .st__group {
+    margin-top: clamp(64px, 11vh, 130px);
+    row-gap: clamp(24px, 3vw, 40px);
+  }
+  .st__gt {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    border-top: 1.5px solid var(--fg);
+    padding-top: 18px;
+    row-gap: 10px;
+    align-items: baseline;
+  }
+  .st__gt h3 {
+    grid-column: 1 / span 5;
+    font-size: var(--s2);
+    font-weight: 600;
+    line-height: 1.05;
+  }
+  .st__gt p {
+    grid-column: 6 / -1;
+    max-width: 40em;
+  }
+  .st__item.a {
+    grid-column: 1 / span 7;
+  }
+  .st__item.b {
+    grid-column: 8 / -1;
+  }
+  .flip .st__item.a {
+    grid-column: 6 / -1;
+    grid-row: 2;
+  }
+  .flip .st__item.b {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+  }
+  .st__card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(380px, 41vw, 600px);
+    border-radius: 10px;
+    background: var(--c);
+    overflow: hidden;
+    padding: clamp(14px, 2.4vw, 36px) clamp(14px, 2.4vw, 36px) 0;
+    text-align: start;
+  }
+  .st__view {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 24px 60px -18px rgb(5 12 10 / 0.5);
+    container-type: size;
+  }
+  .st__view :global(img) {
+    width: 100%;
+    transition: translate 1s var(--ease);
+  }
+  .st__open {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    translate: -50% 12px;
+    white-space: nowrap;
+    background: #0c1310;
+    color: #e8edeb;
+    padding: 11px 20px 12px;
+    border-radius: 3px;
+    font-weight: 500;
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      translate 0.35s var(--ease);
+  }
+  .st__card:focus-visible .st__open {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  @media (hover: hover) {
+    .st__card:hover .st__open {
+      opacity: 1;
+      translate: -50% 0;
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .st__card:hover :global(img) {
+      translate: 0 calc(-100% + 100cqh);
+      transition: translate 9s cubic-bezier(0.35, 0.05, 0.5, 1);
+    }
+  }
+  .st__cap {
+    margin-top: 16px;
+    display: grid;
+    gap: 2px;
+    max-width: 40em;
+  }
+  .st__cap b {
+    font: 600 var(--s1) / 1.2 var(--display);
+    letter-spacing: -0.02em;
+  }
+  .st__cap span {
+    color: var(--muted);
+  }
+
+  .st__box {
+    width: min(1240px, 100vw - 24px);
+    height: calc(100dvh - 24px);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .st__box[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .st__box::backdrop {
+    background: rgb(5 12 10 / 0.78);
+  }
+  .st__bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 10px 10px 20px;
+  }
+  .st__bar p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .st__bar p b {
+    font-weight: 600;
+  }
+  .st__bar p span {
+    color: var(--paper-muted);
+    margin-inline-start: 8px;
+    font-size: var(--s-1);
+  }
+  .st__seg {
+    display: flex;
+    border: 1.5px solid var(--paper-rule);
+    border-radius: 4px;
+    padding: 3px;
+  }
+  .st__seg button {
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 2px;
+  }
+  .st__seg button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .st__nav {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .st__nav button {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+  }
+  .st__nav :global(svg) {
+    width: 22px;
+  }
+  .st__scroll {
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+  }
+  .st__scroll img {
+    width: 100%;
+  }
+  .st__box[data-mode='m'] img {
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+  @media (max-width: 900px) {
+    .st__head h2,
+    .st__head p,
+    .figure,
+    .st__gt h3,
+    .st__gt p {
+      grid-column: 1 / -1;
+    }
+    .st__item.a,
+    .st__item.b,
+    .flip .st__item.a,
+    .flip .st__item.b {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .st__card {
+      height: clamp(330px, 92vw, 560px);
+    }
+    .st__bar {
+      grid-template-columns: 1fr auto;
+      padding-inline-start: 14px;
+    }
+    .st__bar p span {
+      display: none;
+    }
+    .st__seg {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+    .st__seg button {
+      flex: 1;
+    }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('sites');
+  const box = root?.querySelector<HTMLDialogElement>('[data-box]');
+  if (root && box) {
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-full]')];
+    const img = box.querySelector<HTMLImageElement>('[data-img]')!;
+    const name = box.querySelector<HTMLElement>('p [data-name]')!;
+    const modes = [...box.querySelectorAll<HTMLButtonElement>('button[data-mode]')];
+    const scroll = box.querySelector<HTMLElement>('.st__scroll')!;
+    let cur = 0;
+    let mode: 'd' | 'm' = 'd';
+    const show = () => {
+      const c = cards[cur];
+      box.dataset.mode = mode;
+      img.src = c.dataset[mode]!;
+      img.alt = c.dataset.name!;
+      name.textContent = c.dataset.name!;
+      scroll.scrollTop = 0;
+      modes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    };
+    const go = (n: number) => {
+      cur = (cur + n + cards.length) % cards.length;
+      show();
+    };
+    cards.forEach((c, i) =>
+      c.addEventListener('click', () => {
+        cur = i;
+        mode = innerWidth < 760 ? 'm' : 'd';
+        show();
+        box.showModal();
+        scroll.focus({ preventScroll: true });
+      }),
+    );
+    modes.forEach((b) =>
+      b.addEventListener('click', () => {
+        mode = b.dataset.mode as 'd' | 'm';
+        show();
+      }),
+    );
+    box.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))));
+    box.querySelector('[data-close]')!.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => e.target === box && box.close());
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    });
+    box.addEventListener('close', () => cards[cur].focus({ preventScroll: false }));
+  }
+</script>

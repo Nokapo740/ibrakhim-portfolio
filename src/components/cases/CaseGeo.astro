@@ -1,0 +1,464 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import Shot from '../Shot.astro';
+import type { Lang } from '../../content/i18n';
+import s1 from '../../assets/geopro/01-onboarding.png';
+import s2 from '../../assets/geopro/02-home.png';
+import s3 from '../../assets/geopro/03-profile.png';
+import s4 from '../../assets/geopro/04-object.png';
+import s5 from '../../assets/geopro/05-params.png';
+import s6 from '../../assets/geopro/06-offers.png';
+import s7 from '../../assets/geopro/07-chat.png';
+import s8 from '../../assets/geopro/08-order.png';
+import e1 from '../../assets/geopro/10-exec-map.png';
+import e2 from '../../assets/geopro/11-exec-offer.png';
+import d6 from '../../assets/geopro/06-offers-dark.png';
+import d7 from '../../assets/geopro/07-chat-dark.png';
+import d8 from '../../assets/geopro/08-order-dark.png';
+import web from '../../assets/geopro/web.png';
+import admin from '../../assets/geopro/admin.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+const t = (a: string, b: string) => (ru ? a : b);
+
+/* Подписи взяты из пояснений к экранам в самом Figma-файле. */
+const flow: [ImageMetadata, string, string][] = [
+  [s1, t('Роль', 'Role'), t('Изолинии и метки с ценами сразу объясняют, о чём продукт. Заказчик или исполнитель, выбор в один тап.', 'Contour lines and price pins explain the product at once. Client or surveyor, one tap.')],
+  [s2, t('Карта', 'Map'), t('Цена стоит прямо на метке. Вместо домашнего адреса исполнителя показана зона, адрес откроется после заказа.', 'The price is on the pin. Instead of a home address the map shows an area, the address opens after the order.')],
+  [s3, t('Специалист', 'Specialist'), t('Проверенные документы, рейтинг и опыт видны в первом экране. Ниже услуги с ценами.', 'Verified documents, rating and experience are on the first screen. Services with prices follow.')],
+  [s4, t('Участок', 'Plot'), t('Контур рисуется пальцем поверх карты. Площадь и периметр считаются сразу.', 'Draw the outline on the map with a finger. The area and perimeter are counted at once.')],
+  [s5, t('Параметры', 'Parameters'), t('Всё выбирается чипами. Рядом с бюджетом виден диапазон цен по рынку.', 'Everything is picked with chips. The market price range sits next to the budget.')],
+  [s6, t('Предложения', 'Offers'), t('Сравнение без таблицы: метки «Оптимально», «Лучшая цена» и «Быстрее всех» делают работу за неё.', 'Comparison without a table: the tags for best overall, best price and fastest do the job.')],
+  [s7, t('Чат', 'Chat'), t('Новая цена приходит карточкой внутри переписки. Принять её можно там же.', 'A new price arrives as a card in the chat and can be accepted right there.')],
+  [s8, t('Заказ', 'Order'), t('Все этапы сделки с датами, текущий выделен. Внизу одно действие, которое нужно сейчас.', 'Every stage of the deal with dates, the current one is marked. One action at the bottom.')],
+];
+
+/* Токены из плагина geopro-dark: имя, светлое значение, тёмное значение. */
+const tokens: [string, string, string][] = [
+  ['bg/canvas', '#F4F2EC', '#0B1219'],
+  ['bg/surface', '#FFFFFF', '#141E28'],
+  ['bg/sunken', '#ECE8DF', '#1E2A36'],
+  ['bg/inverse', '#0F1A24', '#F4F2EC'],
+  ['text/primary', '#0F1A24', '#F2F0EA'],
+  ['text/secondary', '#5A6571', '#A3ADB8'],
+  ['text/tertiary', '#8C95A0', '#6E7985'],
+  ['accent/signal', '#FF5B1F', '#FF6A33'],
+  ['accent/signal-soft', '#FFE8DD', '#3A1E14'],
+  ['accent/signal-ink', '#C2410C', '#FF9A70'],
+  ['status/success', '#139A5B', '#2BBF7A'],
+  ['status/warning', '#E3A008', '#F2B53A'],
+  ['status/danger', '#E5484D', '#F2686C'],
+  ['status/info', '#2D6BF0', '#6B98FF'],
+  ['map/land', '#F7F5EF', '#121B24'],
+  ['map/block', '#E8E4D9', '#1B2631'],
+  ['map/water', '#C9DCE6', '#16304A'],
+  ['map/park', '#D6E4CB', '#16281D'],
+];
+const themes = [
+  { k: 'light', i: 1, shots: [s6, s7, s8], name: t('Светлая', 'Light') },
+  { k: 'dark', i: 2, shots: [d6, d7, d8], name: t('Тёмная', 'Dark') },
+] as const;
+const alts = [t('Сравнение предложений', 'Comparing offers'), t('Чат', 'Chat'), t('Статус заказа', 'Order status')];
+---
+
+<section class="gx" data-scene="geopaper">
+  <div class="wrap">
+    <div class="grid gx__head">
+      <h2 class="h2 halo">{t('Путь заказчика', 'The client’s path')}</h2>
+      <p class="lead halo">
+        {t(
+          'Человеку нужна топосъёмка, но он не знает, кто работает рядом, сколько это стоит и есть ли у исполнителя документы. Восемь экранов отвечают на эти вопросы по очереди.',
+          'A person needs a topographic survey but does not know who works nearby, what it costs and whether the surveyor has the papers. Eight screens answer these questions one by one.',
+        )}
+      </p>
+    </div>
+    <div class="flow" data-flow>
+      <div class="flow__stage" aria-hidden="true">
+        <div class="phone">
+          <div class="flow__deck">
+            {flow.map(([src, title], i) => (
+              <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[400, 720]} sizes="380px" quality={80} alt="" pictureAttributes={{ class: i ? '' : 'on' }} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <ol class="flow__steps">
+        {flow.map(([src, title, text], i) => (
+          <li data-step class:list={[{ on: i === 0 }]}>
+            <div class="phone flow__inline">
+              <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[400, 720]} sizes="70vw" quality={80} alt={title} />
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="grid gx__exec">
+      <div class="gx__et">
+        <h2 class="h2">{t('Путь исполнителя', 'The surveyor’s path')}</h2>
+        <p class="lead">
+          {t(
+            'Вторая роль живёт на той же карте, но видит заказы. Процент совпадения показывает, подходит ли работа, а шкала рынка подсказывает, проходит ли цена.',
+            'The second role lives on the same map but sees orders. A match percentage shows whether the job fits, a market scale shows whether the price will pass.',
+          )}
+        </p>
+      </div>
+      <Shot class="gx__e1" src={e1} phone alt={t('Карта заказов исполнителя', 'Order map of the surveyor')} title={t('Биржа заказов', 'Order exchange')} text={t('Бюджет и совпадение на карточке.', 'Budget and match on the card.')} />
+      <Shot class="gx__e2" src={e2} phone alt={t('Отправка предложения', 'Sending an offer')} title={t('Отклик', 'Offer')} text={t('Цена сравнивается с рынком до отправки.', 'The price is compared with the market before sending.')} />
+    </div>
+  </div>
+</section>
+
+<section class="th" data-scene="geopaper" data-theme-split style="--p:56%">
+  {
+    themes.map((th) => (
+      <div class={`th__layer th__${th.k}`} aria-hidden={th.k === 'dark' ? 'true' : undefined}>
+        <div class="wrap">
+          <div class="th__head">
+            <h2 class="h2">{t('Тема меняется целиком', 'The theme switches as a whole')}</h2>
+            <p class="lead">
+              {t(
+                'У каждого цвета есть имя и два значения. Слои привязаны к именам, поэтому тёмные экраны собрал плагин: он подставил вторую колонку токенов.',
+                'Every colour has a name and two values. Layers are bound to names, so a plugin made the dark screens by swapping in the second column of tokens.',
+              )}
+            </p>
+          </div>
+          <div class="th__phones">
+            {th.shots.map((src, i) => (
+              <div class="phone">
+                <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[300, 480, 720]} sizes="(max-width: 860px) 60vw, 300px" quality={80} alt={th.k === 'light' ? alts[i] : ''} />
+              </div>
+            ))}
+          </div>
+          <ul class="th__tokens">
+            {tokens.map((tk) => (
+              <li>
+                <i style={`background:${tk[th.i]}`} />
+                <span>{tk[0]}</span>
+                <code>{tk[th.i]}</code>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))
+  }
+  <div class="th__bar" aria-hidden="true"><i></i></div>
+  <input class="th__range" type="range" min="0" max="100" value="56" step="0.5" id="theme-split" aria-label={t('Граница между светлой и тёмной темой', 'Border between the light and dark theme')} />
+</section>
+
+<section class="gw" data-scene="geonight">
+  <div class="wrap gw__in">
+    <div class="grid">
+      <h2 class="h2">{t('Веб и админ-панель', 'Web and admin panel')}</h2>
+      <p class="lead">
+        {t('Те же компоненты на большом экране. На вебе ищут специалиста, в панели проверяют документы и разбирают споры.', 'The same components on a large screen. On the web people look for a specialist, in the panel the team checks documents and settles disputes.')}
+      </p>
+    </div>
+    <Shot src={web} alt={t('Веб-платформа: список специалистов и карта', 'Web platform: list of specialists and a map')} title={t('Список и карта синхронны', 'The list and the map are in sync')} text={t('Наведение на карточку подсвечивает метку. Цены, услуги и заказ доступны в поповере, без перехода в профиль.', 'Hovering a card highlights its pin. Prices, services and the order are in the popover, no need to open the profile.')} />
+    <Shot src={admin} alt={t('Админ-панель с метриками', 'Admin panel with metrics')} title={t('Счётчики показывают, где нужна реакция', 'Counters show where action is needed')} text={t('Очередь проверки с действиями в строке, споры со статусами. Данные на экране демонстрационные.', 'Verification queue with inline actions, disputes with statuses. The data on screen is sample data.')} />
+  </div>
+</section>
+
+<style>
+  .gx,
+  .gw {
+    padding-block: clamp(84px, 13vh, 160px);
+  }
+  .gx__head {
+    row-gap: 22px;
+    align-items: end;
+  }
+  .gx__head h2,
+  .gw h2 {
+    grid-column: 1 / span 6;
+  }
+  .gx__head p,
+  .gw .grid p {
+    grid-column: 7 / -1;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(40px, 8vw, 140px);
+    margin-top: clamp(20px, 4vh, 48px);
+  }
+  .flow__stage {
+    position: sticky;
+    top: calc(var(--header) + 2vh);
+    height: calc(96vh - var(--header));
+    display: grid;
+    place-items: center end;
+    align-self: start;
+  }
+  .flow__stage .phone {
+    width: min(100%, 390px, (94vh - var(--header)) * 0.47);
+  }
+  .flow__deck {
+    display: grid;
+  }
+  .flow__deck :global(picture) {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .flow__deck :global(picture.on) {
+    opacity: 1;
+    z-index: 1;
+  }
+  .flow__steps {
+    padding-block: 24vh 30vh;
+  }
+  .flow__steps li {
+    min-height: 46vh;
+    display: grid;
+    align-content: center;
+    gap: 14px;
+    transition:
+      color 0.4s,
+      translate 0.5s var(--ease);
+  }
+  :global(.js) .flow__steps li {
+    color: var(--muted);
+    translate: 22px 0;
+  }
+  :global(.js) .flow__steps li.on {
+    color: var(--fg);
+    translate: 0 0;
+  }
+  .flow__steps h3 {
+    font-size: var(--s3);
+    line-height: 0.95;
+  }
+  .flow__steps p {
+    font-size: var(--s1);
+    line-height: 1.4;
+    max-width: 23em;
+  }
+  .flow__inline {
+    display: none;
+  }
+
+  .gx__exec {
+    margin-top: clamp(40px, 8vh, 100px);
+    row-gap: 40px;
+    align-items: start;
+  }
+  .gx__et {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: 24px;
+    position: sticky;
+    top: calc(var(--header) + 40px);
+  }
+  .gx :global(.gx__e1) {
+    grid-column: 7 / span 3;
+  }
+  .gx :global(.gx__e2) {
+    grid-column: 10 / span 3;
+    margin-top: clamp(40px, 7vw, 110px);
+  }
+
+  .th {
+    position: relative;
+    display: grid;
+    overflow: clip;
+    touch-action: pan-y;
+  }
+  .th__layer {
+    grid-area: 1 / 1;
+    padding-block: clamp(84px, 13vh, 150px);
+  }
+  .th__light {
+    background: #f4f2ec;
+    color: #0f1a24;
+    --muted: #5a6571;
+    --rule: #dcd6c8;
+  }
+  .th__dark {
+    background: #0b1219;
+    color: #f2f0ea;
+    --muted: #a3adb8;
+    --rule: #26323e;
+    clip-path: inset(0 0 0 var(--p));
+  }
+  .th__head {
+    display: grid;
+    gap: 22px;
+    max-width: 900px;
+  }
+  .th__phones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 292px));
+    justify-content: space-between;
+    gap: clamp(16px, 3vw, 48px);
+    margin-block: clamp(44px, 7vh, 84px);
+    padding-inline: clamp(0px, 5vw, 110px);
+  }
+  .th__tokens {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 22px clamp(12px, 1.6vw, 24px);
+  }
+  .th__tokens li {
+    display: grid;
+    gap: 1px;
+    font-size: 0.86rem;
+    line-height: 1.35;
+    min-width: 0;
+  }
+  .th__tokens i {
+    height: 64px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+  }
+  .th__tokens code {
+    font: inherit;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .th__bar {
+    position: absolute;
+    inset-block: 0;
+    left: var(--p);
+    width: 2px;
+    margin-left: -1px;
+    background: #ff5b1f;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .th__bar i {
+    position: sticky;
+    top: 50vh;
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin-left: -31px;
+    border-radius: 50%;
+    background:
+      linear-gradient(90deg, transparent 44%, #fff 44% 48%, transparent 48% 52%, #fff 52% 56%, transparent 56%) center / 100% 22px no-repeat,
+      #ff5b1f;
+    box-shadow: 0 10px 26px rgb(5 12 10 / 0.35);
+  }
+  .th__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 3;
+    touch-action: pan-y;
+  }
+  .th:has(.th__range:focus-visible) .th__bar i {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .gw__in {
+    display: grid;
+    gap: clamp(48px, 8vh, 100px);
+  }
+  .gw .grid {
+    row-gap: 22px;
+    align-items: end;
+  }
+
+  @media (max-width: 860px) {
+    .gx__head h2,
+    .gx__head p,
+    .gw h2,
+    .gw .grid p,
+    .gx__et {
+      grid-column: 1 / -1;
+    }
+    .gx__et {
+      position: static;
+    }
+    .gx :global(.gx__e1) {
+      grid-column: 1 / span 6;
+    }
+    .gx :global(.gx__e2) {
+      grid-column: 7 / span 6;
+    }
+    .flow {
+      display: block;
+      margin-top: 40px;
+    }
+    .flow__stage {
+      display: none;
+    }
+    .flow__inline {
+      display: block;
+      width: min(74%, 300px);
+      margin-bottom: 10px;
+    }
+    .flow__steps {
+      padding: 0;
+      display: grid;
+      gap: 56px;
+    }
+    .flow__steps li,
+    :global(.js) .flow__steps li {
+      min-height: 0;
+      color: var(--fg);
+      translate: none;
+    }
+    .flow__steps h3 {
+      font-size: var(--s2);
+    }
+    .flow__steps p {
+      font-size: var(--s0);
+    }
+    .th__phones {
+      grid-template-columns: minmax(0, 270px);
+      justify-content: center;
+    }
+    .th__phones .phone:nth-child(n + 2) {
+      display: none;
+    }
+    .th__tokens {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .th__tokens li {
+      font-size: 0.75rem;
+    }
+    .th__tokens i {
+      height: 52px;
+    }
+  }
+</style>
+
+<script>
+  // экран телефона меняется вслед за шагом
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach((root) => {
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    const pics = [...root.querySelectorAll<HTMLElement>('.flow__deck picture')];
+    const io = new IntersectionObserver(
+      (list) => {
+        for (const e of list) {
+          if (!e.isIntersecting) continue;
+          const i = steps.indexOf(e.target as HTMLElement);
+          steps.forEach((s, k) => s.classList.toggle('on', k === i));
+          pics.forEach((s, k) => s.classList.toggle('on', k === i));
+        }
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    steps.forEach((s) => io.observe(s));
+  });
+  // граница тем
+  document.querySelectorAll<HTMLElement>('[data-theme-split]').forEach((root) => {
+    const r = root.querySelector<HTMLInputElement>('input[type=range]')!;
+    r.addEventListener('input', () => root.style.setProperty('--p', `${r.value}%`));
+  });
+</script>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пена — клининг (макет)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0b3b46;--a:#9fe1e3;--l:#e6f8f7;--p:#ff6f91;--w:#fff;--t:'Wix Madefor Display',sans-serif}
+*{box-sizing:border-box;margin:0}body{font:400 18px/1.5 var(--t);color:var(--k);background:#fff;overflow-x:hidden}
+.w{width:min(1264px,100% - 48px);margin-inline:auto}h1,h2{font-weight:800;line-height:.98;letter-spacing:-.045em}h2{font-size:68px}h3{font:700 23px/1.2 var(--t)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:62px;padding:0 32px;border-radius:31px;background:var(--p);color:#fff;font-weight:700}
+.hero{background:linear-gradient(180deg,#7fd4da,#b9ebea 55%,#fff);position:relative;overflow:hidden;padding-bottom:120px}
+.hero>img{position:absolute;left:200px;top:-70px;width:1160px;max-width:none}
+.hd{display:flex;align-items:center;height:92px;gap:32px;position:relative}.logo{font-weight:800;font-size:34px;letter-spacing:-.06em}.logo i{display:inline-block;width:17px;height:17px;border-radius:50%;background:var(--p);margin-left:3px}
+.hd nav{display:flex;gap:28px;margin-left:auto;font-weight:500}.hd .btn{height:48px;padding:0 24px;font-size:16px}
+.in{position:relative;display:grid;grid-template-columns:1fr 440px;gap:50px;align-items:center;padding-top:34px}h1{font-size:118px}.in p{font-size:21px;margin:28px 0 34px;max-width:21em}
+.calc{background:#fff;border-radius:34px;padding:34px;box-shadow:0 40px 70px -30px rgb(10 90 100/.5);display:grid;gap:20px}.calc label{font-size:15.5px;color:#4d7780}.seg{display:flex;gap:6px;margin-top:8px}.seg b{flex:1;height:50px;border-radius:16px;background:var(--l);display:grid;place-items:center;font-weight:600;font-size:16px}.seg .on{background:var(--k);color:#fff}
+.st{display:flex;justify-content:space-between;align-items:center}.st span:last-child{display:flex;gap:16px;align-items:center;font:700 22px var(--t)}.st u{width:44px;height:44px;border-radius:50%;background:var(--l);display:grid;place-items:center;text-decoration:none}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--l);padding-top:18px}.tot b{font:800 44px/1 var(--t);letter-spacing:-.04em;white-space:nowrap}
+.sec{padding:104px 0}.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}.rm{background:var(--l);border-radius:30px;padding:28px;min-height:360px;display:flex;flex-direction:column}.rm:nth-child(2){background:#ffe3ea}.rm:nth-child(3){background:#fff4cf}.rm svg{height:120px;margin-bottom:22px}.rm ul{list-style:none;padding:0;margin-top:12px;color:#38626b;font-size:16.5px}.rm li{padding:4px 0}
+.how{background:var(--k);color:#fff}.hg{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:50px}.hg b{position:relative;display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 31% 27%,#fff 0 5%,transparent 6.5%),radial-gradient(circle at 68% 74%,rgb(255 255 255/.5) 0 2.5%,transparent 4%),radial-gradient(circle,transparent 44%,rgb(159 225 227/.35) 56%,rgb(255 226 120/.5) 62%,rgb(255 111 145/.7) 66%,rgb(140 160 255/.85) 70%);font:800 46px var(--t)}.hg h3{margin:22px 0 6px}.hg p{color:#a8cdd1}
+table{width:100%;border-collapse:collapse;margin-top:44px}td,th{padding:19px 20px;text-align:left;border-top:2px solid var(--l);font-weight:500}th{font-weight:700;font-size:20px}thead th{border:0}td:nth-child(3),th:nth-child(3){background:var(--l)}
+.cta{background:linear-gradient(#fff,#b9ebea 30%,#7fd4da);position:relative;overflow:hidden;padding:130px 0}.cta h2{font-size:110px;max-width:7.4em}.cta img{position:absolute;right:-160px;top:-30px;width:820px}.cta .btn{margin-top:36px}
+footer{background:var(--k);color:#a8cdd1;padding:52px 0}footer .w{display:flex;gap:60px;align-items:baseline;flex-wrap:wrap}footer .logo{color:#fff;margin-right:auto}
+@media(max-width:760px){body{font-size:16px}.w{width:calc(100% - 36px)}h2{font-size:40px}.hd{height:70px}.hd nav,.hd .btn{display:none}.hero>img{left:-120px;top:40px;width:700px}.in{grid-template-columns:minmax(0,1fr);padding-top:20px}h1{font-size:68px}.in p{font-size:17px;margin:18px 0 22px}.btn{width:100%}.calc{padding:24px}.sec{padding:64px 0}.rooms{grid-template-columns:1fr 1fr;gap:10px}.rm{padding:18px;min-height:0}.rm svg{height:74px}.hg{grid-template-columns:1fr 1fr}table{font-size:14px}td,th{padding:12px 8px}th{font-size:15px}.cta{padding:80px 0}.cta h2{font-size:56px}.cta img{opacity:.6;width:520px}}
+.gt{margin-top:48px;display:grid;grid-template-columns:150px repeat(8,1fr);row-gap:10px;position:relative}
+.gt>i{font-style:normal;color:#5d858d;font-size:16px;padding-bottom:8px;border-left:2px solid var(--l);padding-left:10px}
+.gt>b{font-weight:600;align-self:center}
+.gt>span{height:74px;border-radius:22px;display:flex;align-items:center;padding:0 22px;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden}
+.gt .k{background:var(--a)}.gt .v{background:#ffb9c8}.gt .r{background:#ffe08a}.gt .w2{background:#c9f2ef}.gt .p2{background:var(--k);color:#fff}
+.fq{background:var(--l)}.fq .w{display:grid;grid-template-columns:1fr 1.35fr;gap:70px}.fq div div{background:#fff;border-radius:26px;padding:24px 28px;margin-bottom:10px}.fq p{margin-top:10px;color:#38626b}.fq h3{display:flex;justify-content:space-between;gap:20px}.fq h3::after{content:"+";color:var(--p);font-size:30px;line-height:.9}.fq .on h3::after{content:"–"}
+@media(max-width:760px){.hd::after{content:"";margin-left:auto;width:28px;height:12px;border-block:3px solid var(--k)}.hg b{width:104px;height:104px;font-size:38px}.gt{grid-template-columns:repeat(8,1fr);row-gap:6px;margin-top:28px}.gt>b:empty,.gt>i:nth-of-type(even){display:none}.gt>i{font-size:12px;grid-column:span 2}.gt>b{grid-column:1/-1;margin-top:8px}.gt>span{height:52px;padding:0 12px;font-size:13px;border-radius:16px}.fq .w{grid-template-columns:minmax(0,1fr);gap:28px}footer .w{gap:14px 30px}}
+</style>
+</head>
+<body>
+<section class="hero"><img src="bubbles.webp" alt=""><div class="w"><header class="hd"><span class="logo">пена<i></i></span><nav><a>Услуги</a><a>Цены</a><a>Как проходит</a><a>Вопросы</a></nav><a class="btn">Позвонить</a></header>
+<div class="in"><div><h1>Дома чисто уже к вечеру</h1><p>Приезжаем со своими средствами и пылесосом. Цена известна до приезда и не меняется.</p><a class="btn">Выбрать день уборки</a></div>
+<div class="calc"><div><label>Уборка</label><div class="seg"><b>Обычная</b><b class="on">Генеральная</b><b>Ремонт</b></div></div><div class="st"><span>Комнаты</span><span><u>–</u>2<u>+</u></span></div><div class="st"><span>Санузлы</span><span><u>–</u>1<u>+</u></span></div><div><label>Добавить</label><div class="seg"><b class="on">Окна</b><b>Духовка</b><b class="on">Балкон</b></div></div><div class="tot"><span>4 часа, 2 человека</span><b>42 000 ₸</b></div><a class="btn">Заказать на завтра</a></div></div></div></section>
+<section class="sec"><div class="w"><h2>Что отмываем</h2><div class="rooms">
+<div class="rm"><svg viewBox="0 0 160 120" fill="none" stroke="#0b3b46" stroke-width="5" stroke-linejoin="round"><path d="M20 50h120v60H20zM20 70h120M66 70v40"/><circle cx="44" cy="30" r="10" fill="#ff6f91"/><path d="M92 50V22h34"/></svg><h3>Кухня</h3><ul><li>фартук и столешница</li><li>плита и вытяжка</li><li>фасады и ручки</li></ul></div>
+<div class="rm"><svg viewBox="0 0 160 120" fill="none" stroke="#0b3b46" stroke-width="5" stroke-linejoin="round"><path d="M14 62h132c0 30-16 46-40 46H54c-24 0-40-16-40-46zM30 62V28a14 14 0 0 1 28 0"/><circle cx="92" cy="44" r="13" fill="#fff"/><circle cx="118" cy="30" r="8" fill="#fff"/></svg><h3>Ванная</h3><ul><li>плитка и швы</li><li>сантехника</li><li>зеркала без разводов</li></ul></div>
+<div class="rm"><svg viewBox="0 0 160 120" fill="none" stroke="#0b3b46" stroke-width="5" stroke-linejoin="round"><path d="M18 108V56a14 14 0 0 1 28 0v18h68V56a14 14 0 0 1 28 0v52zM46 60V30h68v30" fill="#fff"/></svg><h3>Комнаты</h3><ul><li>пыль сверху вниз</li><li>полы и плинтусы</li><li>мебель снаружи</li></ul></div>
+<div class="rm"><svg viewBox="0 0 160 120" fill="none" stroke="#0b3b46" stroke-width="5"><path d="M26 10h108v100H26zM80 10v100M26 60h108" fill="#fff"/><path d="m40 46 18-20m38 72 22-24" stroke="#ff6f91"/></svg><h3>Окна</h3><ul><li>стёкла с двух сторон</li><li>рамы и подоконники</li><li>сетки</li></ul></div></div></div></section>
+<section class="sec how"><div class="w"><h2>Как проходит</h2><div class="hg"><div><b>1</b><h3>Заявка</h3><p>Считаете цену и выбираете время</p></div><div><b>2</b><h3>Приезд</h3><p>Двое клинеров в бахилах, по договору</p></div><div><b>3</b><h3>Уборка</h3><p>Идём по чек-листу, фото до и после</p></div><div><b>4</b><h3>Приёмка</h3><p>Смотрите вместе, оплата на месте</p></div></div></div></section>
+<section class="sec"><div class="w"><h2>Четыре часа по минутам</h2><div class="gt"><b></b><i>9:00</i><i>9:30</i><i>10:00</i><i>10:30</i><i>11:00</i><i>11:30</i><i>12:00</i><i>12:30</i>
+<b>Кухня</b><span class="k" style="grid-column:2/span 3">плита, вытяжка, фасады</span><span style="grid-column:span 5"></span>
+<b>Ванная</b><span style="grid-column:2/span 1"></span><span class="v" style="grid-column:3/span 3">плитка, швы, сантехника</span><span style="grid-column:span 4"></span>
+<b>Комнаты</b><span style="grid-column:2/span 3"></span><span class="r" style="grid-column:5/span 4">пыль, мебель, полы</span><span></span>
+<b>Окна</b><span style="grid-column:2/span 4"></span><span class="w2" style="grid-column:6/span 3">шесть створок</span><span class="p2">приёмка</span></div></div></section>
+<section class="sec" style="padding-top:20px"><div class="w"><h2>Цены</h2><table><thead><tr><th></th><th>Обычная</th><th>Генеральная</th><th>После ремонта</th></tr></thead><tbody><tr><td>1 комната</td><td>18 000 ₸</td><td>28 000 ₸</td><td>36 000 ₸</td></tr><tr><td>2 комнаты</td><td>22 000 ₸</td><td>34 000 ₸</td><td>46 000 ₸</td></tr><tr><td>3 комнаты</td><td>27 000 ₸</td><td>42 000 ₸</td><td>58 000 ₸</td></tr><tr><td>Окна, створка</td><td>2 000 ₸</td><td>2 000 ₸</td><td>3 000 ₸</td></tr></tbody></table></div></section>
+<section class="sec fq"><div class="w"><h2>Вопросы</h2><div><div class="on"><h3>Нужно ли быть дома?</h3><p>Нет. Можно встретить нас в начале и вернуться к приёмке, ключи передаются по акту.</p></div><div><h3>Чем вы моете?</h3></div><div><h3>Что если что-то сломается?</h3></div><div><h3>Можно ли перенести уборку?</h3></div></div></div></section>
+<section class="cta"><img src="bubbles.webp" alt=""><div class="w"><h2>Завтра можно не убирать</h2><a class="btn">Заказать уборку</a></div></section>
+<footer><div class="w"><span class="logo">пена<i></i></span><span>Алматы, 8:00–22:00</span><span>+7 700 000 00 00</span></div></footer>
+</body>
+</html>

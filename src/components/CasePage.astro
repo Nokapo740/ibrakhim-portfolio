@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from './Arrow.astro';
+import Facts from './Facts.astro';
+import CaseGeo from './cases/CaseGeo.astro';
+import CaseTranslator from './cases/CaseTranslator.astro';
+import CaseQadam from './cases/CaseQadam.astro';
+import CaseGF from './cases/CaseGF.astro';
+import { UI, PERSON } from '../content/site';
+import { PROJECTS, bySlug, type Slug } from '../content/projects';
+import { tx, url, type Lang } from '../content/i18n';
+
+interface Props {
+  slug: Slug;
+  lang: Lang;
+}
+const { slug, lang } = Astro.props;
+const p = bySlug(slug);
+const next = PROJECTS[(PROJECTS.findIndex((x) => x.slug === slug) + 1) % PROJECTS.length];
+---
+
+<Base
+  lang={lang}
+  path={`/work/${slug}`}
+  scene={p.scene}
+  og={`og/${slug}`}
+  title={`${p.title}, ${tx(PERSON.name, lang)}`}
+  description={tx(p.meta, lang)}
+>
+  <section class="cs" data-scene={p.scene} id="top">
+    <div class="figure-track"><div class:list={['figure', `fig-${p.figure}`]} data-figure={p.figure}></div></div>
+    <div class="wrap cs__in">
+      <a class="link cs__back" href={url(`/#${slug}`, lang)}><Arrow back /> {UI.case.back[lang]}</a>
+      <h1 style={`view-transition-name:t-${slug}`}>{p.title}</h1>
+      <div class="grid cs__intro">
+        <div class="cs__sum">
+          <p class="lead halo">{tx(p.summary, lang)}</p>
+          {p.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{tx(l.label, lang)} <Arrow out /></a>)}
+        </div>
+        <div class="cs__facts"><Facts project={p} lang={lang} /></div>
+      </div>
+    </div>
+  </section>
+
+  <div data-case>
+    {slug === 'geopro' && <CaseGeo lang={lang} />}
+    {slug === 'translator' && <CaseTranslator lang={lang} />}
+    {slug === 'qadam' && <CaseQadam lang={lang} />}
+    {slug === 'global-friends' && <CaseGF lang={lang} />}
+  </div>
+
+  <section class="nx" data-scene={next.scene}>
+    <div class="figure-track"><div class:list={['figure', `fig-${next.figure}`]} data-figure={next.figure}></div></div>
+    <a class="wrap nx__a" href={url(`/work/${next.slug}`, lang)}>
+      <span>{UI.case.next[lang]}</span>
+      <b style={`view-transition-name:t-${next.slug}`}>{next.title}</b>
+      <i>{tx(next.kind, lang)} <Arrow /></i>
+    </a>
+  </section>
+</Base>
+
+<style>
+  .cs {
+    padding-block: 28px clamp(64px, 11vh, 130px);
+    overflow: clip;
+  }
+  .cs__in {
+    min-height: calc(86svh - var(--header));
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .cs__back {
+    justify-self: start;
+    align-self: start;
+  }
+  h1,
+  .nx b {
+    font-family: var(--display);
+    font-variation-settings: 'SHRP' 100;
+    font-size: clamp(3.1rem, 0.8rem + 10.6vw, 12rem);
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.05em;
+  }
+  h1 {
+    align-self: end;
+    justify-self: start;
+    margin-block: clamp(48px, 10vh, 120px) clamp(28px, 5vh, 56px);
+    margin-inline-start: -0.04em;
+  }
+  h1,
+  .nx b {
+    max-width: 6.2em;
+  }
+  :global([data-case] .h2) {
+    font-size: clamp(2.1rem, 1.25rem + 2.9vw, 4.4rem);
+  }
+  .cs__intro {
+    row-gap: 32px;
+  }
+  .cs__sum {
+    grid-column: 1 / span 7;
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+    align-content: start;
+  }
+  .cs__facts {
+    grid-column: 9 / -1;
+  }
+
+  .figure {
+    --figure-line: var(--ink);
+    top: 0;
+    height: 100vh;
+    width: 100%;
+  }
+  .fig-contours {
+    --figure-line: #0f1a24;
+    --figure-accent: #0f1a24;
+    --figure-alpha: 0.6;
+  }
+  .fig-waves {
+    --figure-line: #46c9ee;
+    --figure-alpha: 0.85;
+  }
+  .fig-steps {
+    --figure-line: #c2521f;
+    --figure-accent: #c2521f;
+    --figure-alpha: 0.95;
+    top: 0;
+    width: min(66vw, 1100px);
+    height: 64vh;
+    margin-inline-start: auto;
+  }
+  .fig-globe {
+    --figure-line: #cfe3d4;
+    --figure-accent: #f4d58d;
+    --figure-alpha: 0.95;
+    width: min(78vh, 60vw);
+    height: min(78vh, 60vw);
+    top: -3vh;
+    margin-inline-start: auto;
+    translate: 4% 0;
+  }
+
+  .nx {
+    min-height: 92svh;
+    display: grid;
+    align-items: end;
+    overflow: clip;
+  }
+  .nx__a {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    padding-block: 18vh clamp(48px, 8vh, 90px);
+    text-decoration: none;
+  }
+  .nx i {
+    font-style: normal;
+    font-size: var(--s1);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nx i :global(svg) {
+    width: 24px;
+    transition: translate 0.35s var(--ease);
+  }
+  .nx__a:hover i :global(svg) {
+    translate: 8px 0;
+  }
+  @media (max-width: 860px) {
+    .cs__sum,
+    .cs__facts {
+      grid-column: 1 / -1;
+    }
+    .cs__in {
+      min-height: 0;
+    }
+    .fig-waves {
+      --figure-alpha: 0.5;
+    }
+    .fig-steps {
+      width: 112vw;
+      height: 46vh;
+      --figure-alpha: 0.5;
+    }
+    .fig-globe {
+      width: 118vw;
+      height: 118vw;
+      translate: 26% 0;
+      --figure-alpha: 0.5;
+    }
+  }
+</style>
