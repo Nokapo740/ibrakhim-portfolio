@@ -312,6 +312,10 @@
   section[data-scene] {
     position: relative;
   }
+  /* секции ниже первого экрана не участвуют в первой раскладке, их включает скрипт в Base.astro */
+  .later main > section:nth-of-type(n + 3):not(.now) {
+    display: none;
+  }
   /* фон секции под линиями, содержимое над ними */
   section[data-scene] > :not(.figure-track, dialog) {
     position: relative;

@@ -63,13 +63,17 @@ const person = {
     {
       home && (
         <>
-          <link rel="preload" as="image" href={asset('lines/portrait.webp')} media="(prefers-color-scheme: light)" fetchpriority="high" />
-          <link rel="preload" as="image" href={asset('lines/portrait-dark.webp')} media="(prefers-color-scheme: dark)" fetchpriority="high" />
+          <link rel="preload" as="image" href={asset('lines/portrait.webp')} media="(prefers-color-scheme: light)" fetchpriority="high" crossorigin />
+          <link rel="preload" as="image" href={asset('lines/portrait-dark.webp')} media="(prefers-color-scheme: dark)" fetchpriority="high" crossorigin />
         </>
       )
     }
     <script is:inline>
       document.documentElement.classList.add('js');
+      // новый заход сверху страницы: нижние секции раскладываются после первого показа
+      try {
+        if (!location.hash && performance.getEntriesByType('navigation')[0].type === 'navigate') document.documentElement.classList.add('later');
+      } catch {}
       try {
         const t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
@@ -85,6 +89,29 @@ const person = {
       <slot />
     </main>
     <Footer lang={lang} scene={foot} />
+    <script is:inline>
+      (() => {
+        const r = document.documentElement;
+        if (!r.classList.contains('later')) return;
+        const s = [...document.querySelectorAll('main > section')].slice(2);
+        let done = false;
+        const all = () => {
+          done = true;
+          r.classList.remove('later');
+        };
+        const step = () => {
+          if (done) return;
+          const x = s.shift();
+          if (!x) return all();
+          x.classList.add('now');
+          (window.requestIdleCallback || setTimeout)(step, { timeout: 250 });
+        };
+        addEventListener('load', () => setTimeout(step, 250));
+        setTimeout(step, 3500);
+        addEventListener('scroll', () => scrollY > 40 && !done && all(), { passive: true });
+        for (const e of ['keydown', 'hashchange', 'beforeprint', 'click']) addEventListener(e, () => done || all(), { once: true, capture: true });
+      })();
+    </script>
     <script>
       import '../scripts/main';
     </script>

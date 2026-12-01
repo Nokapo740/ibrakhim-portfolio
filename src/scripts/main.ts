@@ -103,18 +103,23 @@ if (links.length && matchMedia('(min-width: 861px)').matches) {
 
 const canvas = document.getElementById('lines') as HTMLCanvasElement | null;
 const base = root.dataset.base ?? '/';
-const lite = matchMedia('(max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce)').matches;
+const phone = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+/** Без видеокарты и при просьбе «меньше движения» фигуры рисуются один раз. */
+async function still() {
+  root.classList.add('lite');
+  root.classList.remove('lines-ready');
+  (await import('./lines/static')).mountStatic(base);
+}
 
 async function lines() {
-  if (lite) {
-    root.classList.add('lite');
-    (await import('./lines/static')).mountStatic(base);
-    return;
-  }
-  if (!canvas) return;
-  const { LineField } = await import('./lines/engine');
-  const field = new LineField(canvas);
-  void field.start();
+  if (!canvas || calm) return still();
+  if (phone) root.classList.add('lite');
+  const { LineField } = await import('./lines/field');
+  const field = LineField.create(canvas, phone);
+  if (!field || !(await field.start(() => void still()))) return still();
+  if (phone) return;
   // список проектов на первом экране показывает их фигуры
   let off = 0;
   document.querySelectorAll<HTMLElement>('[data-preview]').forEach((el) => {
