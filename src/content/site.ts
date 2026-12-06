@@ -163,7 +163,7 @@ export const UI = {
       { t: { ru: 'Экспорт рыбы и рыбной продукции', en: 'Fish and fish products export' }, d: { ru: 'руководитель группы продаж', en: 'sales team lead' }, y: { ru: 'Китай и Россия', en: 'China and Russia' } },
       { t: { ru: '2ГИС', en: '2GIS' }, d: { ru: 'ключевой менеджер', en: 'key account manager' }, y: { ru: '2023–2025', en: '2023–2025' } },
       { t: { ru: 'Аутсорс', en: 'Outsourcing' }, d: { ru: 'продукт-менеджер', en: 'product manager' }, y: { ru: '', en: '' } },
-      { t: { ru: 'ORDA: INVEST', en: 'ORDA: INVEST' }, d: { ru: 'IT-специалист', en: 'IT specialist' }, y: { ru: 'практика, 2 месяца', en: 'internship, 2 months' } },
+      { t: { ru: 'ORDA: INVEST', en: 'ORDA: INVEST' }, d: { ru: 'IT-специалист', en: 'IT specialist' }, y: { ru: 'практика, 4 месяца', en: 'internship, 4 months' } },
     ],
     prizesTitle: { ru: 'Конкурсы', en: 'Competitions' },
     prizes: [
