@@ -26,11 +26,11 @@ const abs = (p: string) => new URL(p, Astro.site).href;
 const image = abs(asset(`${og}-${lang}.png`));
 const person = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
+  '@type': 'Organization',
   name: tx(PERSON.name, lang),
-  jobTitle: tx(PERSON.role, lang),
+  description: tx(PERSON.role, lang),
   address: { '@type': 'PostalAddress', addressLocality: tx(PERSON.city, lang), addressCountry: 'KZ' },
-  sameAs: [PERSON.instagram.href],
+  sameAs: [PERSON.instagram.href].filter(Boolean),
 };
 ---
 

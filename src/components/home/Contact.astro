@@ -15,7 +15,7 @@ const groups = [
 ];
 const direct = [
   PERSON.telegram && { t: 'Telegram', v: `@${PERSON.telegram}`, href: `https://t.me/${PERSON.telegram}` },
-  { t: 'Instagram', v: PERSON.instagram.label, href: PERSON.instagram.href },
+  PERSON.instagram.href && { t: 'Instagram', v: PERSON.instagram.label, href: PERSON.instagram.href },
 ].filter(Boolean) as { t: string; v: string; href: string }[];
 ---
 

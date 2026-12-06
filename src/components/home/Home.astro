@@ -23,7 +23,7 @@ const { lang } = Astro.props;
   path="/"
   home
   foot="night"
-  title={`${tx(PERSON.name, lang)}, ${tx(PERSON.role, lang)}`}
+  title={`${tx(PERSON.name, lang)} — ${tx(PERSON.role, lang)}`}
   description={UI.hero.lead[lang]}
 >
   <Hero lang={lang} />

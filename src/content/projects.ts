@@ -26,8 +26,8 @@ export const PROJECTS: Project[] = [
     title: 'GeoPro',
     kind: { ru: 'Маркетплейс геодезистов', en: 'Marketplace for surveyors' },
     summary: {
-      ru: 'Маркетплейс геодезистов и инженеров для Казахстана. Заказчик отмечает участок на карте и получает предложения с ценой и сроком. Я спроектировал приложение для двух ролей, веб-платформу и админ-панель.',
-      en: 'A marketplace of surveyors and engineers for Kazakhstan. The client marks a plot on the map and gets offers with a price and a date. I designed the app for two roles, the web platform and the admin panel.',
+      ru: 'Маркетплейс геодезистов и инженеров для Казахстана. Заказчик отмечает участок на карте и получает предложения с ценой и сроком. Мы спроектировали приложение для двух ролей, веб-платформу и админ-панель.',
+      en: 'A marketplace of surveyors and engineers for Kazakhstan. The client marks a plot on the map and gets offers with a price and a date. We designed the app for two roles, the web platform and the admin panel.',
     },
     meta: {
       ru: 'GeoPro: UX/UI мобильного приложения, веб-платформы и админ-панели для маркетплейса геодезистов.',

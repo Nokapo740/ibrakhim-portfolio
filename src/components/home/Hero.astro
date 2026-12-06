@@ -23,7 +23,7 @@ const index = [
   </div>
   <div class="wrap hero__in">
     <div class="hero__text">
-      <h1>{PERSON.first[lang]}<br />{PERSON.last[lang]}</h1>
+      <h1>{PERSON.name[lang]}</h1>
       <p class="lead halo">{UI.hero.lead[lang]}</p>
       <div class="hero__cta">
         <a class="btn" href="#work">{UI.hero.work[lang]}</a>
@@ -98,7 +98,8 @@ const index = [
     max-width: 620px;
   }
   h1 {
-    font-size: var(--s4);
+    font-size: min(var(--s4), 9.4vw);
+    white-space: nowrap;
     font-weight: 800;
     line-height: 0.86;
     letter-spacing: -0.045em;
@@ -221,7 +222,7 @@ const index = [
       max-width: none;
     }
     h1 {
-      font-size: clamp(3.2rem, 17.2vw, 5.4rem);
+      font-size: clamp(2.8rem, 15.6vw, 5.4rem);
       line-height: 0.9;
     }
     .lead {

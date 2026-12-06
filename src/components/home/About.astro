@@ -1,17 +1,12 @@
 ---
 import { UI } from '../../content/site';
 import type { Lang } from '../../content/i18n';
-import { ROUTE_PROFILE } from '../../scripts/lines/formations';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const A = UI.about;
-// положение городов на профиле высот: x — доля ширины, низ черты лежит на линии рельефа
-const pos = [0.04, 0.5, 0.79];
-const foot = pos.map((u) => 90 - ROUTE_PROFILE(u, 1) * 86);
-const head = [60, 45, 25];
 ---
 
 <section class="ab" data-scene="base" id="about">
@@ -23,21 +18,8 @@ const head = [60, 45, 25];
   </div>
   <div class="ab__route">
     <div class="figure" data-figure="strata"></div>
-    <ol>
-      {
-        A.stops.map((s, i) => (
-          <li class:list={[{ last: i === A.stops.length - 1 }]} style={`--x:${pos[i] * 100}%;--top:${head[i]}%;--h:${foot[i] - head[i]}%`}>
-            <b>{s.city[lang]}</b>
-            <span class="ab__alt">{s.alt[lang]}</span>
-            <span>{s.what[lang]}</span>
-            <span class="muted">{s.when[lang]}</span>
-          </li>
-        ))
-      }
-    </ol>
   </div>
   <div class="wrap">
-    <p class="muted ab__note">{A.route[lang]}</p>
     <div class="grid ab__cols halo">
       <div class="ab__col ab__col--jobs">
         <h3>{A.jobsTitle[lang]}</h3>

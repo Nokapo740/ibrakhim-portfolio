@@ -1,15 +1,14 @@
 import type { Txt } from './i18n';
 
-/** Контакты и личные данные. Меняются здесь, обновляются на всех страницах. */
+/** Название, контакты и город студии. Меняются здесь, обновляются на всех страницах. */
 export const PERSON = {
-  name: { ru: 'Ибрахим Нурым', en: 'Ibrakhim Nurym' } as Txt,
-  first: { ru: 'Ибрахим', en: 'Ibrakhim' } as Txt,
-  last: { ru: 'Нурым', en: 'Nurym' } as Txt,
-  role: { ru: 'UX/UI-дизайнер и веб-разработчик', en: 'UX/UI designer and web developer' } as Txt,
+  name: { ru: 'BIZCORE', en: 'BIZCORE' } as Txt,
+  role: { ru: 'студия дизайна и разработки', en: 'design and development studio' } as Txt,
   city: { ru: 'Алматы', en: 'Almaty' } as Txt,
   /** Сюда ведут все кнопки связи и заявка с сайта. */
   whatsapp: 'https://wa.me/77788330311',
-  instagram: { label: '@_n.ibrakhim_', href: 'https://www.instagram.com/_n.ibrakhim_/' },
+  /** Пустая ссылка: строки Instagram нет. */
+  instagram: { label: '', href: '' },
   /** Имя в Telegram без @. Пустая строка: кнопки нет. */
   telegram: '',
 };
@@ -19,7 +18,7 @@ export const UI = {
   nav: {
     work: { ru: 'Проекты', en: 'Projects' },
     sites: { ru: 'Сайты', en: 'Websites' },
-    about: { ru: 'Обо мне', en: 'About' },
+    about: { ru: 'О студии', en: 'Studio' },
     contact: { ru: 'Контакты', en: 'Contact' },
     menu: { ru: 'Меню', en: 'Menu' },
     close: { ru: 'Закрыть', en: 'Close' },
@@ -28,15 +27,15 @@ export const UI = {
   },
   hero: {
     lead: {
-      ru: 'UX/UI-дизайнер и веб-разработчик из Алматы. Проектирую приложения и сайты, собираю их в код и довожу до запуска.',
-      en: 'UX/UI designer and web developer in Almaty. I design apps and websites, build them in code and take them live.',
+      ru: 'Студия дизайна и разработки из Алматы. Проектируем приложения и сайты, собираем их в код и доводим до запуска.',
+      en: 'A design and development studio in Almaty. We design apps and websites, build them in code and take them live.',
     },
     work: { ru: 'Смотреть проекты', en: 'See the projects' },
     talk: { ru: 'Обсудить задачу', en: 'Discuss a project' },
     index: { ru: 'Список проектов', en: 'Project list' },
     portrait: {
-      ru: 'Портрет Ибрахима Нурыма из горизонтальных линий разной толщины',
-      en: 'Portrait of Ibrakhim Nurym made of horizontal lines of varying thickness',
+      ru: 'Знак BIZCORE: буква B из горизонтальных линий разной толщины',
+      en: 'The BIZCORE mark: the letter B made of horizontal lines of varying thickness',
     },
   },
   chapter: {
@@ -49,8 +48,8 @@ export const UI = {
   sites: {
     title: { ru: 'Сайты для бизнеса', en: 'Websites for business' },
     intro: {
-      ru: 'Делал сайты для визовых центров, учебных центров и клининговых компаний. Исходники не сохранились, поэтому здесь новые макеты главных страниц для тех же сфер. Названия, цены и цифры в них условные.',
-      en: 'I have made websites for visa centres, education centres and cleaning companies. The original files are lost, so these are new home page mock-ups for the same fields. Names, prices and figures in them are placeholders.',
+      ru: 'Делали сайты для визовых центров, учебных центров и клининговых компаний. Исходники не сохранились, поэтому здесь новые макеты главных страниц для тех же сфер. Названия, цены и цифры в них условные.',
+      en: 'We have made websites for visa centres, education centres and cleaning companies. The original files are lost, so these are new home page mock-ups for the same fields. Names, prices and figures in them are placeholders.',
     },
     all: { ru: 'Все', en: 'All' },
     visa: { ru: 'Визовые центры', en: 'Visa centres' },
@@ -64,13 +63,13 @@ export const UI = {
     next: { ru: 'Следующий макет', en: 'Next mock-up' },
   },
   services: {
-    title: { ru: 'Что делаю', en: 'What I do' },
+    title: { ru: 'Что делаем', en: 'What we do' },
     rows: [
       {
         t: { ru: 'Структура и прототип', en: 'Structure and prototype' },
         d: {
-          ru: 'Разбираюсь, кто придёт на сайт и с каким вопросом. Собираю карту экранов и кликабельный прототип в Figma, чтобы проверить путь до заявки.',
-          en: 'I work out who will come to the site and what they need to know. Then I map the screens and make a clickable Figma prototype to test the way to an enquiry.',
+          ru: 'Разбираемся, кто придёт на сайт и с каким вопросом. Собираем карту экранов и кликабельный прототип в Figma, чтобы проверить путь до заявки.',
+          en: 'We work out who will come to the site and what they need to know. Then we map the screens and make a clickable Figma prototype to test the way to an enquiry.',
         },
         k: { ru: 'Figma, карта экранов, сценарии', en: 'Figma, screen maps, user flows' },
       },
@@ -106,8 +105,8 @@ export const UI = {
       {
         t: { ru: 'Разговор', en: 'Call' },
         d: {
-          ru: 'Созваниваемся: что продаёте, кому и откуда приходят люди. После звонка присылаю список экранов, сроки и цену.',
-          en: 'We talk about what you sell, to whom and where people come from. After the call I send a list of screens, dates and a price.',
+          ru: 'Созваниваемся: что продаёте, кому и откуда приходят люди. После звонка присылаем список экранов, сроки и цену.',
+          en: 'We talk about what you sell, to whom and where people come from. After the call we send a list of screens, dates and a price.',
         },
       },
       {
@@ -120,67 +119,59 @@ export const UI = {
       {
         t: { ru: 'Дизайн', en: 'Design' },
         d: {
-          ru: 'Стиль, все состояния экранов, телефон и десктоп. Показываю по частям и правлю по ходу.',
-          en: 'The look, every state, phone and desktop. I show it in parts and adjust along the way.',
+          ru: 'Стиль, все состояния экранов, телефон и десктоп. Показываем по частям и правим по ходу.',
+          en: 'The look, every state, phone and desktop. We show it in parts and adjust along the way.',
         },
       },
       {
         t: { ru: 'Сборка и запуск', en: 'Build and launch' },
         d: {
-          ru: 'Рабочая ссылка есть с первого дня сборки. В конце подключаю домен и проверяю сайт на телефонах.',
-          en: 'There is a working link from the first day of the build. At the end I connect the domain and test on phones.',
+          ru: 'Рабочая ссылка есть с первого дня сборки. В конце подключаем домен и проверяем сайт на телефонах.',
+          en: 'There is a working link from the first day of the build. At the end we connect the domain and test on phones.',
         },
       },
     ],
   },
   about: {
-    title: { ru: 'Обо мне', en: 'About me' },
+    title: { ru: 'О студии', en: 'About the studio' },
     p: [
       {
-        ru: 'Вырос в Атырау, окончил AITU в Астане. Сейчас учусь в Narxoz в Алматы и ищу опыт в бизнесе.',
-        en: 'I grew up in Atyrau and graduated from AITU in Astana. Now I study at Narxoz in Almaty and am looking for business experience.',
+        ru: 'BIZCORE — студия дизайна и разработки в Алматы. Делаем сайты, приложения и интерфейсы для малого бизнеса и стартапов: от первого звонка до запуска.',
+        en: 'BIZCORE is a design and development studio in Almaty. We make websites, apps and interfaces for small businesses and startups, from the first call to the launch.',
       },
       {
-        ru: 'Работал ключевым менеджером в 2ГИС и продукт-менеджером в аутсорсе. Долгое время был руководителем группы продаж в компании, которая отправляет рыбу и рыбную продукцию в Китай и Россию.',
-        en: 'I was a key account manager at 2GIS and a product manager in outsourcing. For a long time I led a sales team at a company that ships fish and fish products to China and Russia.',
+        ru: 'В команде есть опыт продаж и управления продуктом: работа с ключевыми клиентами в 2ГИС, экспорт в Китай и Россию, продукт-менеджмент в аутсорсе.',
+        en: 'The team has a background in sales and product management: key accounts at 2GIS, exports to China and Russia, product management in outsourcing.',
       },
       {
-        ru: 'Поэтому смотрю на сайт и глазами продавца: какой вопрос задаст клиент, где засомневается и когда напишет.',
-        en: 'So I look at a site as a salesperson too: what the client will ask, where they will hesitate and when they will write.',
+        ru: 'Поэтому смотрим на сайт и глазами продавца: какой вопрос задаст клиент, где засомневается и когда напишет.',
+        en: 'So we look at a site as salespeople too: what the client will ask, where they will hesitate and when they will write.',
       },
     ],
-    route: {
-      ru: 'Путь от Каспия к горам. Высоты городов примерные.',
-      en: 'From the Caspian Sea to the mountains. Elevations are approximate.',
-    },
-    stops: [
-      { city: { ru: 'Атырау', en: 'Atyrau' }, alt: { ru: '−20 м', en: '−20 m' }, when: { ru: '2013–2022', en: '2013–2022' }, what: { ru: 'Школа № 22', en: 'School No. 22' } },
-      { city: { ru: 'Астана', en: 'Astana' }, alt: { ru: '350 м', en: '350 m' }, when: { ru: '2022–2025', en: '2022–2025' }, what: { ru: 'AITU', en: 'AITU' } },
-      { city: { ru: 'Алматы', en: 'Almaty' }, alt: { ru: '800 м', en: '800 m' }, when: { ru: 'сейчас', en: 'now' }, what: { ru: 'Narxoz', en: 'Narxoz' } },
-    ],
-    jobsTitle: { ru: 'Опыт', en: 'Experience' },
+    jobsTitle: { ru: 'С кем работаем', en: 'Who we work with' },
     jobs: [
-      { t: { ru: 'Экспорт рыбы и рыбной продукции', en: 'Fish and fish products export' }, d: { ru: 'руководитель группы продаж', en: 'sales team lead' }, y: { ru: 'Китай и Россия', en: 'China and Russia' } },
-      { t: { ru: '2ГИС', en: '2GIS' }, d: { ru: 'ключевой менеджер', en: 'key account manager' }, y: { ru: '2023–2025', en: '2023–2025' } },
-      { t: { ru: 'Аутсорс', en: 'Outsourcing' }, d: { ru: 'продукт-менеджер', en: 'product manager' }, y: { ru: '', en: '' } },
-      { t: { ru: 'ORDA: INVEST', en: 'ORDA: INVEST' }, d: { ru: 'IT-специалист', en: 'IT specialist' }, y: { ru: 'практика, 4 месяца', en: 'internship, 4 months' } },
+      { t: { ru: 'Визы и туризм', en: 'Visas and travel' }, d: { ru: 'визовые центры, Global Friends', en: 'visa centres, Global Friends' }, y: { ru: '', en: '' } },
+      { t: { ru: 'Образование', en: 'Education' }, d: { ru: 'учебные центры', en: 'education centres' }, y: { ru: '', en: '' } },
+      { t: { ru: 'Клининг и услуги', en: 'Cleaning and services' }, d: { ru: 'цена и заявка в первом экране', en: 'price and enquiry on the first screen' }, y: { ru: '', en: '' } },
+      { t: { ru: 'Стартапы', en: 'Startups' }, d: { ru: 'GeoPro, Qadam, Realtime Translator', en: 'GeoPro, Qadam, Realtime Translator' }, y: { ru: '', en: '' } },
     ],
-    prizesTitle: { ru: 'Конкурсы', en: 'Competitions' },
+    prizesTitle: { ru: 'Форматы', en: 'Formats' },
     prizes: [
-      { t: { ru: 'Mama Pro Social Impact Hackathon', en: 'Mama Pro Social Impact Hackathon' }, d: { ru: 'проект Qadam, команда Fearless', en: 'Qadam, team Fearless' }, y: { ru: '2026', en: '2026' } },
-      { t: { ru: '«Я — предприниматель»', en: '“I Am an Entrepreneur”' }, d: { ru: '1 место в AITU, 3 место по Астане', en: '1st place at AITU, 3rd place in Astana' }, y: { ru: '2022–2024', en: '2022–2024' } },
-      { t: { ru: 'WorldSkills, веб-дизайн', en: 'WorldSkills, web design' }, d: { ru: '2 место в AITU', en: '2nd place at AITU' }, y: { ru: '2023', en: '2023' } },
+      { t: { ru: 'Сайт или лендинг', en: 'Website or landing page' }, d: { ru: 'главная и страницы услуг', en: 'home page and service pages' }, y: { ru: '', en: '' } },
+      { t: { ru: 'Приложение', en: 'App' }, d: { ru: 'iOS и Android на Expo', en: 'iOS and Android with Expo' }, y: { ru: '', en: '' } },
+      { t: { ru: 'Telegram Mini App', en: 'Telegram Mini App' }, d: { ru: 'тот же код, что и у сайта', en: 'the same code as the website' }, y: { ru: '', en: '' } },
+      { t: { ru: 'Дизайн-система', en: 'Design system' }, d: { ru: 'токены, компоненты, тёмная тема', en: 'tokens, components, dark theme' }, y: { ru: '', en: '' } },
     ],
     toolsTitle: { ru: 'Инструменты', en: 'Tools' },
     tools: {
-      ru: 'Figma, HTML и CSS, TypeScript, React, Next.js, Expo, Python, PostgreSQL, Solidity',
-      en: 'Figma, HTML and CSS, TypeScript, React, Next.js, Expo, Python, PostgreSQL, Solidity',
+      ru: 'Figma, HTML и CSS, TypeScript, React, Next.js, Astro, Expo, Python, PostgreSQL',
+      en: 'Figma, HTML and CSS, TypeScript, React, Next.js, Astro, Expo, Python, PostgreSQL',
     },
     langsTitle: { ru: 'Языки', en: 'Languages' },
-    langs: { ru: 'Русский, казахский, английский', en: 'Russian, Kazakh, English' },
+    langs: { ru: 'Работаем на русском, казахском и английском', en: 'We work in Russian, Kazakh and English' },
   },
   contact: {
-    title: { ru: 'Расскажите о задаче', en: 'Tell me about your project' },
+    title: { ru: 'Расскажите о задаче', en: 'Tell us about your project' },
     lead: {
       ru: 'Отметьте, что нужно. Из ответов сложится короткое сообщение, останется отправить его в WhatsApp.',
       en: 'Pick what you need. The answers turn into a short message, all you have to do is send it on WhatsApp.',
@@ -212,17 +203,17 @@ export const UI = {
       en: 'For example: a visa centre in Almaty, a home page and five country pages',
     },
     preview: { ru: 'Текст сообщения', en: 'Your message' },
-    hello: { ru: 'Здравствуйте, Ибрахим!', en: 'Hello Ibrakhim,' },
+    hello: { ru: 'Здравствуйте!', en: 'Hello,' },
     send: { ru: 'Отправить в WhatsApp', en: 'Send on WhatsApp' },
     copy: { ru: 'Скопировать текст', en: 'Copy the text' },
     copied: { ru: 'Скопировано', en: 'Copied' },
     direct: { ru: 'Напрямую', en: 'Directly' },
-    write: { ru: 'Написать в WhatsApp', en: 'Message me on WhatsApp' },
+    write: { ru: 'Написать в WhatsApp', en: 'Message us on WhatsApp' },
   },
   footer: {
     made: {
-      ru: 'Портрет и все фигуры на сайте рисуют одни и те же 120 линий.',
-      en: 'The portrait and every figure here are drawn by the same 120 lines.',
+      ru: 'Знак и все фигуры на сайте рисуют одни и те же 120 линий.',
+      en: 'The mark and every figure here are drawn by the same 120 lines.',
     },
     top: { ru: 'Наверх', en: 'Back to top' },
   },
