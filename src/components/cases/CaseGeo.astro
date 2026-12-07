@@ -17,7 +17,6 @@ import d6 from '../../assets/geopro/06-offers-dark.png';
 import d7 from '../../assets/geopro/07-chat-dark.png';
 import d8 from '../../assets/geopro/08-order-dark.png';
 import web from '../../assets/geopro/web.png';
-import admin from '../../assets/geopro/admin.png';
 
 interface Props {
   lang: Lang;
@@ -156,13 +155,12 @@ const alts = [t('Сравнение предложений', 'Comparing offers')
 <section class="gw" data-scene="geonight">
   <div class="wrap gw__in">
     <div class="grid">
-      <h2 class="h2">{t('Веб и админ-панель', 'Web and admin panel')}</h2>
+      <h2 class="h2">{t('Веб-платформа', 'Web platform')}</h2>
       <p class="lead">
-        {t('Те же компоненты на большом экране. На вебе ищут специалиста, в панели проверяют документы и разбирают споры.', 'The same components on a large screen. On the web people look for a specialist, in the panel the team checks documents and settles disputes.')}
+        {t('Те же компоненты на большом экране. На вебе ищут специалиста: список и карта работают вместе.', 'The same components on a large screen. On the web people look for a specialist, with the list and the map working together.')}
       </p>
     </div>
     <Shot src={web} alt={t('Веб-платформа: список специалистов и карта', 'Web platform: list of specialists and a map')} title={t('Список и карта синхронны', 'The list and the map are in sync')} text={t('Наведение на карточку подсвечивает метку. Цены, услуги и заказ доступны в поповере, без перехода в профиль.', 'Hovering a card highlights its pin. Prices, services and the order are in the popover, no need to open the profile.')} />
-    <Shot src={admin} alt={t('Админ-панель с метриками', 'Admin panel with metrics')} title={t('Счётчики показывают, где нужна реакция', 'Counters show where action is needed')} text={t('Очередь проверки с действиями в строке, споры со статусами. Данные на экране демонстрационные.', 'Verification queue with inline actions, disputes with statuses. The data on screen is sample data.')} />
   </div>
 </section>
 

@@ -26,17 +26,17 @@ export const PROJECTS: Project[] = [
     title: 'GeoPro',
     kind: { ru: 'Маркетплейс геодезистов', en: 'Marketplace for surveyors' },
     summary: {
-      ru: 'Маркетплейс геодезистов и инженеров для Казахстана. Заказчик отмечает участок на карте и получает предложения с ценой и сроком. Мы спроектировали приложение для двух ролей, веб-платформу и админ-панель.',
-      en: 'A marketplace of surveyors and engineers for Kazakhstan. The client marks a plot on the map and gets offers with a price and a date. We designed the app for two roles, the web platform and the admin panel.',
+      ru: 'Маркетплейс геодезистов и инженеров для Казахстана. Заказчик отмечает участок на карте и получает предложения с ценой и сроком. Мы спроектировали приложение для двух ролей и веб-платформу.',
+      en: 'A marketplace of surveyors and engineers for Kazakhstan. The client marks a plot on the map and gets offers with a price and a date. We designed the app for two roles and the web platform.',
     },
     meta: {
-      ru: 'GeoPro: UX/UI мобильного приложения, веб-платформы и админ-панели для маркетплейса геодезистов.',
-      en: 'GeoPro: UX/UI of the mobile app, web platform and admin panel for a marketplace of surveyors.',
+      ru: 'GeoPro: UX/UI мобильного приложения и веб-платформы для маркетплейса геодезистов.',
+      en: 'GeoPro: UX/UI of the mobile app and web platform for a marketplace of surveyors.',
     },
     facts: [
       { k: 'year', v: { ru: '2026', en: '2026' } },
       { k: 'role', v: { ru: 'UX/UI-дизайн', en: 'UX/UI design' } },
-      { k: 'format', v: { ru: 'Концепция MVP: приложение, веб, админ-панель', en: 'MVP concept: app, web, admin panel' } },
+      { k: 'format', v: { ru: 'Концепция MVP: приложение и веб', en: 'MVP concept: app and web' } },
       { k: 'stack', v: { ru: 'Figma, токены, прототип', en: 'Figma, tokens, prototype' } },
     ],
     links: [],
